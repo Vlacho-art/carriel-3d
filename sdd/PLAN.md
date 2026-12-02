@@ -254,6 +254,7 @@ Entrada del usuario → validación de parámetros en la vista → servicio lee 
 | D-17 | La fórmula de `score` se define antes de T08 y no se presenta como opinión de usuarios; T14 se completa antes de cerrar T08 | El filtro de precio depende de ML-02 | 02/12/2026 |
 | D-18 | Muestras de respuesta de las 4 APIs en `backend/data/seed/api_samples.json` | Evidencia de T03 dentro del árbol aprobado | 02/12/2026 |
 | D-19 | Dos repositorios independientes, cada uno con su `.gitignore` y CI | Pedido del responsable; reemplaza el monorepo | 02/12/2026 |
+| D-20 | Subregiones desde las relaciones `admin_level=5` de OSM; en `subregions.json` se excluyen 6 relaciones mal clasificadas y se corrige Caicedo a Occidente, con motivo y fuente | OSM da 131 «municipios» y difiere de la división oficial en un caso | 02/12/2026 |
 
 ## 17. Resultado esperado
 

@@ -64,7 +64,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RF-02, RF-04, RN-01 · **Módulo:** `geodata` · **Archivos:** `BE/apps/geodata/services/boundaries.py`, `…/management/commands/build_geodata.py`, `BE/data/seed/subregions.json`, `BE/data/processed/boundaries.geojson`
 **Actividades:** consultar límites con API-01; simplificar con shapely; asociar cada municipio a su subregión (`subregions.json`); exponer `boundaries/` y `municipalities/`.
 **Finalización:** 125 municipios en 9 subregiones y `boundaries/` ≤1,7 MB comprimido.
-**Evidencia:** prueba que cuenta municipios y tamaño de la respuesta · **Responsable:** Vladimir Durango Vargas · **Estado:** Pendiente
+**Evidencia:** prueba que cuenta municipios y tamaño de la respuesta · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
 
 ### T07. Geodata: terreno real
 **Objetivo:** rejilla de elevación de Antioquia a partir de Terrain Tiles.
@@ -263,7 +263,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 | T03 | Contratos de APIs gratuitas | 1 | Completada | 4 pruebas de contrato OK; `api_samples.json` |
 | T04 | Esqueleto backend y Render | 1 | Completada | https://carriel-3d-api.onrender.com: `health/` 200, página de estado, errores JSON y CORS verificados |
 | T05 | Esqueleto frontend y Vercel | 1 | Completada | https://carriel-3d-two.vercel.app: `/` y `/mapa` cargan; otra ruta vuelve a `/` |
-| T06 | Geodata: límites | 2 | Pendiente | — |
+| T06 | Geodata: límites | 2 | Completada | 22 pruebas OK; 125 municipios, 9 subregiones, 317 KB comprimidos (local, sin subir) |
 | T07 | Geodata: terreno | 2 | Pendiente | — |
 | T08 | Places: ETL y filtros | 2 | Pendiente | — |
 | T09 | Places: refresco en vivo | 2 | Pendiente | — |
