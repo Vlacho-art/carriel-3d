@@ -48,14 +48,14 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RNF-02, RNF-04 · **Archivos:** `BE/carriel/settings.py`, `BE/apps/core/*`, `BE/templates/base.html`, `BE/templates/core/status.html`, `BE/render.yaml`
 **Actividades:** crear proyecto con `DATABASES = {}` y sin `auth`/`admin`/`sessions`; implementar `core` (cliente HTTP, caché, manejador de errores, throttle); crear la plantilla de estado; configurar whitenoise, gunicorn, CORS y variables; desplegar en Render.
 **Finalización:** `GET /api/v1/health/` responde 200 en Render y `/` muestra la página de estado.
-**Evidencia:** URL de Render y captura · **Responsable:** Vladimir Durango Vargas · **Estado:** Bloqueada
+**Evidencia:** URL de Render y captura · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
 
 ### T05. Esqueleto del frontend y despliegue en Vercel
 **Objetivo:** Next.js con las dos rutas `/` y `/mapa`, tema MUI y layout, desplegado.
 **Requisitos:** RF-01 (base), RNF-04 · **Archivos:** `FE/app/layout.jsx`, `FE/app/page.jsx`, `FE/app/mapa/page.jsx`, `FE/app/not-found.jsx`, `FE/shared/styles/theme.js`
 **Actividades:** crear app Next.js; crear `app/` según PLAN §5; definir tema y layout; hacer que `not-found` redirija a `/`; desplegar en Vercel con `NEXT_PUBLIC_API_BASE_URL`.
 **Finalización:** `/` y `/mapa` cargan en producción y cualquier otra ruta vuelve a `/`.
-**Evidencia:** URL de Vercel y captura · **Responsable:** Vladimir Durango Vargas · **Estado:** Bloqueada
+**Evidencia:** URL de Vercel y captura · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
 
 ## 5. Fase 2. Desarrollo del backend (datos y ML)
 
@@ -261,8 +261,8 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 | T01 | Repositorio y estructura base | 1 | Completada | github.com/Vlacho-art/carriel-3d y carriel-3d-backend, ramas `main` y `develop` |
 | T02 | Entornos, calidad y CI | 1 | Completada | CI en verde: Actions 46979441986 (frontend) y 46979476744 (backend) |
 | T03 | Contratos de APIs gratuitas | 1 | Completada | 4 pruebas de contrato OK; `api_samples.json` |
-| T04 | Esqueleto backend y Render | 1 | Bloqueada | 9 pruebas OK en local; falta Render |
-| T05 | Esqueleto frontend y Vercel | 1 | Bloqueada | Lint, 2 pruebas y build OK; falta Vercel |
+| T04 | Esqueleto backend y Render | 1 | Completada | https://carriel-3d-api.onrender.com: `health/` 200, página de estado, errores JSON y CORS verificados |
+| T05 | Esqueleto frontend y Vercel | 1 | Completada | https://carriel-3d-two.vercel.app: `/` y `/mapa` cargan; otra ruta vuelve a `/` |
 | T06 | Geodata: límites | 2 | Pendiente | — |
 | T07 | Geodata: terreno | 2 | Pendiente | — |
 | T08 | Places: ETL y filtros | 2 | Pendiente | — |
