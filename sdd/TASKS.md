@@ -27,14 +27,14 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RNF-04 · **Archivos:** `README.md`, `frontend/sdd/*.md`, `.gitignore`, carpetas vacías con `.gitkeep`
 **Actividades:** crear repo en GitHub; crear árbol de carpetas; copiar los 4 SDD a `frontend/sdd/`; crear ramas `main` y `develop`.
 **Finalización:** el árbol coincide con PLAN §5 y los 4 SDD están en `frontend/sdd/`.
-**Evidencia:** enlace al repositorio y captura del árbol · **Responsable:** Vladimir Durango Vargas · **Estado:** Bloqueada
+**Evidencia:** enlace al repositorio y captura del árbol · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
 
 ### T02. Configurar entornos, calidad y CI
 **Objetivo:** entornos reproducibles con versiones fijadas y verificación automática.
 **Requisitos:** RNF-04 · **Archivos:** `frontend/package.json`, `backend/requirements*.txt`, `.github/workflows/ci.yml`, `.env.example`
 **Actividades:** crear entorno virtual de Python y `package.json` (Next.js, Three.js, MUI, Jest); fijar versiones; configurar ESLint, Prettier y Ruff; escribir `ci.yml` (lint + pruebas + auditoría de dependencias).
 **Finalización:** `npm run lint`, `npm test`, `ruff check` y `manage.py test` corren sin error en local y en CI.
-**Evidencia:** ejecución verde de CI · **Responsable:** Vladimir Durango Vargas · **Estado:** En revisión
+**Evidencia:** ejecución verde de CI · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
 
 ### T03. Verificar contratos de las APIs gratuitas
 **Objetivo:** confirmar que API-01 a API-04 responden sin clave y fijar sus formatos.
@@ -258,8 +258,8 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 
 | ID | Tarea | Fase | Estado | Evidencia |
 |---|---|---|---|---|
-| T01 | Repositorio y estructura base | 1 | Bloqueada | Falta crear el repositorio en GitHub |
-| T02 | Entornos, calidad y CI | 1 | En revisión | Verde en local; CI sin ejecutar |
+| T01 | Repositorio y estructura base | 1 | Completada | github.com/Vlacho-art/carriel-3d y carriel-3d-backend, ramas `main` y `develop` |
+| T02 | Entornos, calidad y CI | 1 | Completada | CI en verde: Actions 46979441986 (frontend) y 46979476744 (backend) |
 | T03 | Contratos de APIs gratuitas | 1 | Completada | 4 pruebas de contrato OK; `api_samples.json` |
 | T04 | Esqueleto backend y Render | 1 | Bloqueada | 9 pruebas OK en local; falta Render |
 | T05 | Esqueleto frontend y Vercel | 1 | Bloqueada | Lint, 2 pruebas y build OK; falta Vercel |
