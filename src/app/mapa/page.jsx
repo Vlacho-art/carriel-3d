@@ -1,4 +1,5 @@
 import MapPage from '@/features/map3d/pages/MapPage';
+import SearchToolbar from '@/features/search/components/SearchToolbar';
 import { MapStateProvider } from '@/shared/contexts/MapStateContext';
 
 export const metadata = { title: 'Mapa 3D · Carriel 3D' };
@@ -7,7 +8,7 @@ export const metadata = { title: 'Mapa 3D · Carriel 3D' };
 export default function MapRoute() {
   return (
     <MapStateProvider>
-      <MapPage />
+      <MapPage toolbar={<SearchToolbar />} />
     </MapStateProvider>
   );
 }
