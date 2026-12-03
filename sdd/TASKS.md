@@ -331,3 +331,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 ### T35. Rediseño de Inicio, imágenes por categoría y calificaciones de solo lectura
 **Requisitos:** RF-01, RF-11, RF-16, RF-19 · **Reemplaza:** la reseña propia de T24
 **Evidencia:** pruebas y capturas en 1440 y 390 px · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
+
+### T36. Mapa sin franja, carrusel continuo y SearchApi
+**Requisitos:** RF-11, RF-16, RN-08 · **Archivos:** `BE/apps/places/services/searchapi.py`, `FE/features/map3d/components/MapInfo.jsx`
+**Evidencia:** pruebas y capturas · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada

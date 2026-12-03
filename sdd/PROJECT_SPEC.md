@@ -303,4 +303,5 @@ Al terminar, Carriel 3D abre en una página de bienvenida y, desde ella, en un m
 | 1.5 | 03/12/2026 | RF-17 (destacados y fotos). SerpApi como fuente de enriquecimiento (CONSTITUTION 1.3). Se retiran los moteles. CA-11 precisado. Decisiones D-34 a D-36 | Vladimir Durango Vargas |
 | 1.6 | 03/12/2026 | RF-18 (fotos de municipios). El carrusel de Inicio avanza solo, con pausa. Decisiones D-37 y D-38 | Vladimir Durango Vargas |
 | 1.7 | 03/12/2026 | RF-11 pasa a solo lectura (CP-11). RF-19. Inicio rediseñado (se retiran «cómo se usa» y «cómo leer los datos» de RF-01). Decisiones D-39 a D-41 | Vladimir Durango Vargas |
+| 1.8 | 03/12/2026 | SearchApi para calificaciones y precios (CONSTITUTION 1.4). Leyenda y créditos del mapa en ventana. El carrusel avanza siempre. Decisiones D-42 a D-44 | Vladimir Durango Vargas |
 | 1.2 | 02/12/2026 | El monorepo se separa en dos repositorios (CONSTITUTION 1.1 §8, PLAN D-19) | Vladimir Durango Vargas |

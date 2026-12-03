@@ -1,5 +1,7 @@
 import { render, screen, act, fireEvent } from '@testing-library/react';
 
+import MapInfo from '@/features/map3d/components/MapInfo';
+
 import HomePage from './page';
 import MapRoute from './mapa/page';
 
@@ -26,21 +28,36 @@ describe('rutas base', () => {
   });
 });
 
+describe('mapa sin franja inferior', () => {
+  it('la leyenda y los créditos se abren desde un botón (RN-08)', () => {
+    render(<MapInfo />);
+    expect(screen.queryByRole('list', { name: 'Subregiones' })).toBeNull();
+    expect(screen.getByRole('link', { name: '© OpenStreetMap' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Leyenda y créditos' }));
+    expect(screen.getByRole('list', { name: 'Marcadores' })).toBeTruthy();
+    expect(screen.getByRole('list', { name: 'Subregiones' })).toBeTruthy();
+    expect(screen.getByText('Créditos de fotos y textos')).toBeTruthy();
+  });
+});
+
 describe('Inicio con imágenes', () => {
-  it('el carrusel avanza solo, sin botones, y se detiene con el cursor (RF-16)', () => {
+  it('el carrusel avanza solo cada 3,5 s sin botones, aun con el cursor o «reducir movimiento» (RF-16)', () => {
     jest.useFakeTimers();
     const scrollTo = jest.fn();
     HTMLElement.prototype.scrollTo = scrollTo;
     const size = jest
       .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
       .mockReturnValue({ width: 300 });
+    window.matchMedia = jest.fn().mockReturnValue({ matches: true });
     render(<HomePage />);
-    act(() => jest.advanceTimersByTime(4000));
+    act(() => jest.advanceTimersByTime(3500));
     expect(scrollTo).toHaveBeenCalledTimes(1);
+    expect(scrollTo.mock.calls[0][0].behavior).toBe('auto');
     expect(screen.queryByRole('button')).toBeNull();
     fireEvent.mouseEnter(screen.getByRole('list', { name: 'Carrusel de lugares emblemáticos' }));
-    act(() => jest.advanceTimersByTime(20000));
-    expect(scrollTo).toHaveBeenCalledTimes(1);
+    act(() => jest.advanceTimersByTime(3500));
+    expect(scrollTo).toHaveBeenCalledTimes(2);
+    delete window.matchMedia;
     size.mockRestore();
     jest.useRealTimers();
   });

@@ -1,7 +1,7 @@
 # CONSTITUTION.md — Carriel 3D
 
 **Proyecto:** Carriel 3D · Atlas turístico 3D de Antioquia
-**Versión:** 1.3
+**Versión:** 1.4
 **Responsable:** Vladimir Durango Vargas
 **Fecha:** 02/12/2026
 **Estado:** Aprobado
@@ -54,7 +54,7 @@ El proyecto **NO** debe:
 - **NN-01** Usar base de datos (ni SQLite, ni ORM, ni migraciones). Los datos viven en archivos versionados y en caché de memoria.
 - **NN-02** Mostrar información de otros departamentos: solo Antioquia.
 - **NN-03** Tener más de dos pantallas: *Inicio* (explica la página) y *Mapa 3D* (toda la información).
-- **NN-04** Usar APIs o servicios que exijan registro o clave (Tripadvisor, Mapbox, Cesium Ion y similares). **Excepción autorizada** (v1.2, aprobada por la profesora según informa el responsable): Google Places y Booking, solo desde el backend, con la clave en `.env` y cumpliendo las condiciones de cada proveedor (PLAN D-31). **SerpApi** (v1.3) se usa solo en la carga offline de destacados, con caché y tope de consultas (PLAN D-34); ninguna visita la llama.
+- **NN-04** Usar APIs o servicios que exijan registro o clave (Tripadvisor, Mapbox, Cesium Ion y similares). **Excepción autorizada** (v1.2, aprobada por la profesora según informa el responsable): Google Places y Booking, solo desde el backend, con la clave en `.env` y cumpliendo las condiciones de cada proveedor (PLAN D-31). **SerpApi** (v1.3) se usa solo en la carga offline de destacados, con caché y tope de consultas (PLAN D-34); ninguna visita la llama. **SearchApi** (v1.4): igual que SerpApi, solo en la carga offline (PLAN D-42).
 - **NN-05** Escribir lógica de servidor en otro lenguaje que no sea Python; el backend es solo Python con Machine Learning.
 - **NN-06** Mezclar frameworks de interfaz: se usa Next.js/React; Vue.js queda excluido.
 - **NN-07** Reutilizar el HTML de referencia ni mapas 3D de terceros: el mapa se construye desde cero (la referencia solo orienta el diseño).
@@ -64,7 +64,7 @@ El proyecto **NO** debe:
 
 ## 6. Reglas de seguridad y privacidad
 
-- **Proteger:** `.env` fuera de Git (solo `.env.example`, sin valores). Variables permitidas: `DJANGO_SECRET_KEY`, orígenes CORS, User-Agent, URL de Overpass y las claves de la excepción de NN-04 (`GOOGLE_PLACES_API_KEY`, `BOOKING_API_TOKEN`, `BOOKING_AFFILIATE_ID`), solo en el backend. Desde v1.3 también `SERPAPI_API_KEY`.
+- **Proteger:** `.env` fuera de Git (solo `.env.example`, sin valores). Variables permitidas: `DJANGO_SECRET_KEY`, orígenes CORS, User-Agent, URL de Overpass y las claves de la excepción de NN-04 (`GOOGLE_PLACES_API_KEY`, `BOOKING_API_TOKEN`, `BOOKING_AFFILIATE_ID`), solo en el backend. Desde v1.3 también `SERPAPI_API_KEY`. Desde v1.4 también `SEARCHAPI_API_KEY`.
 - **No almacenar:** datos personales, ubicación del usuario ni cuentas. Solo `localStorage` para las reseñas propias y preferencias de capas.
 - **Validar:** todos los parámetros de consulta (tipos, rangos y listas permitidas) en el backend; contenido externo escapado antes de mostrarse (prohibido `dangerouslySetInnerHTML`).
 - **Servicios externos:** solo los listados en PROJECT_SPEC §7, llamados desde el backend con User-Agent identificado, caché con vigencia y atribución visible (OSM ODbL, Wikipedia CC BY-SA, Open-Meteo CC BY 4.0).
