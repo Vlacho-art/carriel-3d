@@ -104,10 +104,14 @@ Radio de 4 px en controles. Los tableros son rectos con marco `6px double`.
 - **Tablero:** papel, marco doble del color de su familia, ícono, título y texto.
 - **Estados:** `LoadingState`, `ErrorState`, `EmptyState` y `DataFreshnessBadge` en `shared`.
 - **Movimiento:** una entrada del mapa (600 ms, solo opacidad y escala); se omite con movimiento
-  reducido. Sin animación para acciones de teclado.
+  reducido. Sin animación de interfaz para acciones de teclado (salvo la cámara del mapa).
 
 - **Mapa 3D:** subregiones pintadas sobre el relieve, límites en papel, terreno vecino en gris
   verdoso, luz del noroeste; leyenda con texto debajo.
+
+- **Controles de cámara:** barra de papel abajo a la derecha, botones de 44 px y «Reiniciar» con
+  texto. La cámara se mueve con suavizado también con teclado (continuidad espacial); con
+  movimiento reducido salta directo.
 
 ## Do's and Don'ts
 
