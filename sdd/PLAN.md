@@ -260,6 +260,7 @@ Entrada del usuario → validación de parámetros en la vista → servicio lee 
 | D-23 | `Place` incluye `description` (de OSM, opcional) | RF-08 pide descripción breve y la entidad no la tenía | 02/12/2026 |
 | D-24 | Los datos que requieren pandas o scikit-learn se generan con el flujo `Generar datos` (GitHub Actions, rama `data-build`) y se revisan antes de integrarlos | Windows bloquea esas librerías en el equipo de desarrollo (BUG-03); aprobado por el responsable | 02/12/2026 |
 | D-25 | ML-02 estima solo alojamiento; comida, actividades y transporte usan la mediana de referencia | En esos rubros no hay variables que expliquen el precio; aprobado por el responsable | 02/12/2026 |
+| D-26 | ML-01 ordena por similitud coseno más puntaje de información disponible | Solo con similitud encabezaban lugares sin datos y mal etiquetados en OpenStreetMap | 02/12/2026 |
 
 ## 17. Resultado esperado
 
