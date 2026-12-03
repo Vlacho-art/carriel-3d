@@ -3,6 +3,7 @@
 import Box from '@mui/material/Box';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
+import Typography from '@mui/material/Typography';
 import { useState } from 'react';
 
 import EmptyState from '@/shared/components/EmptyState';
@@ -66,6 +67,11 @@ export default function MunicipalityTabs({ municipality, filters, filtered, extr
         sx={{ px: 2, pb: 2 }}
       >
         {extra}
+        {extra && active.type && (
+          <Typography variant="h3" component="h3" sx={{ pt: 2 }}>
+            Restaurantes y cafés
+          </Typography>
+        )}
         {excluded && (
           <EmptyState title="El filtro de tipo oculta esta pestaña" headingLevel="h3">
             Cambia el tipo en «Filtros» o pulsa «Limpiar».
