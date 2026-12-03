@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { createProjection, decodeElevations } from '../engine/geo';
 import { paintRegions } from '../engine/regionTexture';
@@ -10,6 +10,14 @@ import { createTerrain, terrainGeometry } from '../engine/terrainMesh';
 /** Monta la escena cuando llegan los datos y libera todo al desmontar. */
 export function useThreeScene(containerRef, terrain, boundaries) {
   const [status, setStatus] = useState('waiting');
+  const viewRef = useRef(null);
+  /** Aplica una orden a la cámara y vuelve a dibujar. */
+  const command = useCallback((action) => {
+    const view = viewRef.current;
+    if (!view) return;
+    action(view.rig);
+    view.render();
+  }, []);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -30,6 +38,7 @@ export function useThreeScene(containerRef, terrain, boundaries) {
         const anisotropy = view.renderer.capabilities.getMaxAnisotropy();
         view.scene.add(createTerrain(geometry, canvas, anisotropy));
         view.resize();
+        viewRef.current = view;
         container.dataset.readyMs = String(Math.round(performance.now()));
         setStatus('ready');
       } catch (error) {
@@ -39,9 +48,10 @@ export function useThreeScene(containerRef, terrain, boundaries) {
     });
     return () => {
       cancelAnimationFrame(frame);
+      viewRef.current = null;
       view?.dispose();
     };
   }, [containerRef, terrain, boundaries]);
 
-  return status;
+  return { status, command };
 }
