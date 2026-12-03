@@ -262,6 +262,7 @@ Entrada del usuario → validación de parámetros en la vista → servicio lee 
 | D-25 | ML-02 estima solo alojamiento; comida, actividades y transporte usan la mediana de referencia | En esos rubros no hay variables que expliquen el precio; aprobado por el responsable | 02/12/2026 |
 | D-26 | ML-01 ordena por similitud coseno más puntaje de información disponible | Solo con similitud encabezaban lugares sin datos y mal etiquetados en OpenStreetMap | 02/12/2026 |
 | D-27 | `places/` admite `page_size` hasta 2000 solo con `view=map` (campos mínimos); las tarjetas siguen en 100 y el mapa agrupa marcadores cercanos (T20) | Medellín tiene 1808 lugares; aprobado por el responsable | 02/12/2026 |
+| D-28 | Dirección visual «Puertas y balcones de Jardín»; `DESIGN.md` se genera desde la primera interfaz construida | Elegida por el responsable entre las propuestas, antes de T16 | 02/12/2026 |
 
 ## 17. Resultado esperado
 
