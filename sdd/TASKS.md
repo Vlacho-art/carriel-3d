@@ -178,7 +178,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RF-08, RF-09, RF-14 · **Archivos:** `FE/features/places/components/{PlaceCard,PlaceDetail,MunicipalityTabs,FreshnessBadge}.jsx`, `FE/features/places/hooks/usePlaces.js`
 **Actividades:** `PlaceCard` con precio «Estimado», puntaje, fuente y vigencia; panel lateral y hoja inferior en móvil; 7 pestañas; estados vacío/error.
 **Finalización:** CA-03 y CA-06 se cumplen para Medellín.
-**Evidencia:** captura y CP-08, CP-09 · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
+**Evidencia:** captura y CP-08, CP-09 · **Responsable:** Vladimir Durango Vargas · **Estado:** En revisión
 
 ### T23. Culture: cultura, platos y clima
 **Objetivo:** pestañas Cultura, Gastronomía y Clima.
@@ -280,7 +280,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 | T19 | Map3d: selección | 3 | Completada | Pruebas de geo y selección; CP-04 con clic en Medellín en Chrome; la ficha es de T23 y la elección por teclado llega con el buscador |
 | T20 | Map3d: marcadores y capas | 3 | Completada | CP-05 y CP-15 en Chrome con 4.275 lugares; 60 FPS en GPU integrada (computador); celular solo emulado |
 | T21 | Search: buscador y filtros | 3 | En revisión | CP-06, CP-07 y CA-04 en Chrome; CA-05 pendiente: sin precios estimados (T14) ni tarjetas (T22) |
-| T22 | Places: tarjetas y ficha | 3 | Completada | CA-03, CA-06, CP-08 y CP-09 en Chrome para Medellín; precios «aún no disponible» hasta T14; vigencia con DataFreshnessBadge de shared |
+| T22 | Places: tarjetas y ficha | 3 | En revisión | CA-06, CP-08 y CP-09 en Chrome para Medellín; CA-03 parcial: faltan platos, cultura, clima (T23) y presupuesto; precios «aún no disponible» hasta T14 |
 | T23 | Culture: UI | 3 | Pendiente | — |
 | T24 | Reviews: UI | 3 | Pendiente | — |
 | T25 | Budget: UI | 3 | Pendiente | — |
