@@ -1,9 +1,8 @@
 import { renderHook } from '@testing-library/react';
 
 import { initialState, mapReducer } from '@/shared/contexts/mapState';
-import { apiGet } from '@/shared/services/apiClient';
+import { placeParams } from '@/shared/services/placesApi';
 
-import { placeParams } from '../hooks/useMapPlaces';
 import { STORAGE_KEY, useStoredLayers } from '../hooks/useStoredLayers';
 import { cellSize, clusterPoints } from './clusters';
 import { createProjection } from './geo';
@@ -67,7 +66,6 @@ describe('alturas y consulta', () => {
       type: 'lodging',
       subregion: 'oriente',
     });
-    expect(typeof apiGet).toBe('function');
   });
 });
 

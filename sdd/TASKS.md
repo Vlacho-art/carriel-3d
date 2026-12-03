@@ -171,7 +171,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RF-06, RF-07 · **Archivos:** `FE/features/search/components/{SearchBar,FilterPanel}.jsx`, `FE/features/search/hooks/useFilters.js`, `FE/features/search/services/searchApi.js`
 **Actividades:** autocompletado local sin tildes (≤300 ms); filtros de tipo, subregión, precio, puntaje e intereses; contador y «Limpiar»; serializar en la URL.
 **Finalización:** CA-04 y CA-05 se cumplen.
-**Evidencia:** pruebas del reductor y CP-06, CP-07 · **Responsable:** Vladimir Durango Vargas · **Estado:** Pendiente
+**Evidencia:** pruebas del reductor y CP-06, CP-07 · **Responsable:** Vladimir Durango Vargas · **Estado:** En revisión
 
 ### T22. Places: tarjetas, panel y ficha
 **Objetivo:** tarjetas de lugares y ficha con pestañas.
@@ -279,7 +279,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 | T18 | Map3d: cámara | 3 | Completada | CP-03 en Chrome (arrastre, rueda, flechas, pellizco emulado, «Reiniciar»), 60 FPS en GPU integrada; falta celular real |
 | T19 | Map3d: selección | 3 | Completada | Pruebas de geo y selección; CP-04 con clic en Medellín en Chrome; la ficha es de T23 y la elección por teclado llega con el buscador |
 | T20 | Map3d: marcadores y capas | 3 | Completada | CP-05 y CP-15 en Chrome con 4.275 lugares; 60 FPS en GPU integrada (computador); celular solo emulado |
-| T21 | Search: buscador y filtros | 3 | Pendiente | — |
+| T21 | Search: buscador y filtros | 3 | En revisión | CP-06, CP-07 y CA-04 en Chrome; CA-05 pendiente: sin precios estimados (T14) ni tarjetas (T22) |
 | T22 | Places: tarjetas y ficha | 3 | Pendiente | — |
 | T23 | Culture: UI | 3 | Pendiente | — |
 | T24 | Reviews: UI | 3 | Pendiente | — |

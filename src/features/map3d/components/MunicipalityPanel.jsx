@@ -6,7 +6,7 @@ import Typography from '@mui/material/Typography';
 import { SUBREGIONS } from '@/shared/styles/colors';
 
 /** Encabezado del municipio elegido. La ficha con sus pestañas llega desde places (T23). */
-export default function MunicipalityPanel({ municipality, onClose }) {
+export default function MunicipalityPanel({ municipality, place, onClose }) {
   const [subregion, color] = SUBREGIONS[municipality.subregion_id] ?? [];
   return (
     <Box
@@ -46,6 +46,7 @@ export default function MunicipalityPanel({ municipality, onClose }) {
             <CloseIcon />
           </IconButton>
         </Box>
+        {place && <Typography sx={{ mt: 1 }}>Lugar buscado: {place.name}</Typography>}
         <Typography variant="body2" sx={{ mt: 1, color: 'text.secondary' }}>
           La ficha con hospedaje, sitios, comida, cultura y clima todavía no está disponible.
         </Typography>

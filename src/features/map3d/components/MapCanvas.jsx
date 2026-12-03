@@ -1,7 +1,7 @@
 'use client';
 
 import Box from '@mui/material/Box';
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 
 import { useMapState } from '@/shared/contexts/MapStateContext';
 import { useApi } from '@/shared/hooks/useApi';
@@ -27,11 +27,11 @@ export default function MapCanvas() {
   const terrain = useApi('terrain/', undefined, { ttl: DAY });
   const boundaries = useApi('boundaries/', undefined, { ttl: DAY });
   const tooltipRef = useRef(null);
-  const [selected, setSelected] = useState(null);
   const { state, dispatch } = useMapState();
   const select = (id) => dispatch({ type: 'selectMunicipality', id });
   const places = useMapPlaces(state);
   useStoredLayers(state.layers, dispatch);
+  const place = useApi(state.placeId ? `places/${state.placeId}/` : null);
 
   /** El nombre sigue al cursor sin volver a renderizar React. */
   const showName = (found, x, y) => {
@@ -46,19 +46,22 @@ export default function MapCanvas() {
 
   const { status, command } = useThreeScene(containerRef, terrain.data, boundaries.data, {
     selectedId: state.municipalityId,
+    focusKey: state.focusKey,
+    focused: place.data,
     layers: state.layers,
     places: places.places,
-    onSelect: (found) => {
-      setSelected(found);
-      select(found.id);
-    },
+    onSelect: (found) => select(found.id),
     onHover: showName,
   });
   const close = () => {
     select(null);
     containerRef.current?.focus();
   };
-  const panel = selected?.id === state.municipalityId ? selected : null;
+  // Sale de los límites: el municipio puede venir de un clic, del buscador o de la URL.
+  const panel = boundaries.data?.features.find(
+    ({ properties }) =>
+      properties.kind === 'municipality' && properties.id === state.municipalityId,
+  )?.properties;
   const failed = [terrain, boundaries].filter((query) => query.status === 'error');
   const steps = [terrain.data, boundaries.data, status === 'ready'].filter(Boolean).length;
 
@@ -102,7 +105,7 @@ export default function MapCanvas() {
         }}
       />
       <div aria-live="polite">
-        {panel && <MunicipalityPanel municipality={panel} onClose={close} />}
+        {panel && <MunicipalityPanel municipality={panel} place={place.data} onClose={close} />}
       </div>
       {status === 'ready' && (
         <>
