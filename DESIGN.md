@@ -1,0 +1,109 @@
+---
+name: Carriel 3D
+description: Atlas turístico 3D de Antioquia, abierto por compartimentos
+colors:
+  primary: "#0f6b5c"
+  secondary: "#1f4e9c"
+  ochre: "#e2a31b"
+  red: "#b4342b"
+  amber: "#8a5a00"
+  wall: "#f4f6f2"
+  paper: "#fbfcfa"
+  ink: "#14231f"
+  muted: "#47594f"
+  line: "#c9d5cd"
+typography:
+  display:
+    fontFamily: "Alegreya, Georgia, serif"
+    fontSize: "clamp(2.5rem, 6vw, 4.25rem)"
+    fontWeight: 800
+    lineHeight: 1.05
+    letterSpacing: "-0.015em"
+  headline:
+    fontFamily: "Alegreya, Georgia, serif"
+    fontSize: "2rem"
+    fontWeight: 700
+    lineHeight: 1.2
+  title:
+    fontFamily: "Alegreya, Georgia, serif"
+    fontSize: "1.3125rem"
+    fontWeight: 700
+    lineHeight: 1.3
+  body:
+    fontFamily: "Alegreya Sans, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.55
+rounded:
+  sm: "4px"
+spacing:
+  sm: "8px"
+  md: "16px"
+  lg: "32px"
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "#ffffff"
+    rounded: "{rounded.sm}"
+    height: "52px"
+---
+
+# Design System: Carriel 3D
+
+## Overview
+
+**Creative North Star: «Antioquia, puerta por puerta».** Cada municipio se abre por
+compartimentos, como las puertas pintadas de Jardín y los bolsillos del carriel.
+
+No es un panel de datos frío, un videojuego ni una agencia de viajes genérica.
+
+- Color pintado en superficies completas (barra y franja verdes).
+- Tableros con marco doble.
+- Honestidad visible: estimado, vigencia y vacíos dichos con texto.
+
+## Colors
+
+- **Verde puerta** `#0f6b5c`: barra, franjas, acción principal y foco.
+- **Azul postigo** `#1f4e9c`: enlaces y tablero de «ver y hacer».
+- **Rojo balcón** `#b4342b`: errores y tablero de «comer».
+- **Ámbar** `#8a5a00`: vigencia y tablero de «cultura y clima».
+- **Ocre** `#e2a31b`: solo rellenos. No alcanza contraste como texto (2,04:1).
+- **Neutros:** muro `#f4f6f2`, papel `#fbfcfa`, tinta `#14231f`, secundario `#47594f`,
+  línea `#c9d5cd`.
+
+La paleta vive en `src/shared/styles/colors.js`. El mapa de Inicio usa además nueve tonos por
+subregión, definidos en `features/home/components/AntioquiaMap.jsx` y en su SVG.
+
+## Typography
+
+Alegreya para títulos y Alegreya Sans para texto y controles, de Juan Pablo del Peral. Se sirven
+desde el propio sitio con `next/font`. Líneas de lectura de máximo 65 caracteres.
+
+## Layout
+
+Contenedor `lg`. En escritorio, dos columnas 6/5; en celular, una. Los tableros pasan de 4 a 2 y
+a 1 columna. Ancho mínimo 360 px. El pie de atribuciones queda siempre al final.
+
+## Elevation & Depth
+
+Sin sombras. La profundidad viene del color de la superficie y del marco.
+
+## Shapes
+
+Radio de 4 px en controles. Los tableros son rectos con marco `6px double`.
+
+## Components
+
+- **Botón:** relleno verde, mínimo 44 px, escala 0,97 al presionar, anillo de foco de 3 px.
+- **Tablero:** papel, marco doble del color de su familia, ícono, título y texto.
+- **Estados:** `LoadingState`, `ErrorState`, `EmptyState` y `DataFreshnessBadge` en `shared`.
+- **Movimiento:** una entrada del mapa (600 ms, solo opacidad y escala); se omite con movimiento
+  reducido. Sin animación para acciones de teclado.
+
+## Do's and Don'ts
+
+- Sí: decir con texto lo que falta; el color nunca es la única señal.
+- Sí: rotular «Estimado» todo precio.
+- No: usar el marco doble como adorno sin contenido propio.
+- No: sombras, degradados, vidrio ni rótulos pequeños sobre los títulos.
+- No: ocre como color de texto.

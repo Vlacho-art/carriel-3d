@@ -2,25 +2,14 @@
 
 import { createTheme } from '@mui/material/styles';
 
+import { colors } from './colors';
+import { body, display } from './fonts';
+
 /*
- * Dirección visual «Puertas y balcones de Jardín» (PLAN D-28). La tipografía propia llega
- * con Inicio (T16); DESIGN.md se genera a partir de la primera interfaz construida.
+ * Dirección visual «Puertas y balcones de Jardín» (PLAN D-28). Ver DESIGN.md.
  */
 export const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
 export const EASE_IN_OUT = 'cubic-bezier(0.77, 0, 0.175, 1)';
-
-export const colors = {
-  door: '#0f6b5c', // verde: barra y acciones principales
-  shutter: '#1f4e9c', // azul: enlaces e información
-  ochre: '#e2a31b', // solo fondos y adornos: no alcanza contraste como texto
-  red: '#b4342b',
-  amber: '#8a5a00', // avisos de vigencia
-  wall: '#f4f6f2',
-  paper: '#fbfcfa',
-  ink: '#14231f',
-  muted: '#47594f',
-  line: '#c9d5cd',
-};
 
 const theme = createTheme({
   palette: {
@@ -35,10 +24,29 @@ const theme = createTheme({
   },
   shape: { borderRadius: 4 },
   typography: {
-    fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
-    h1: { fontSize: 'clamp(2.25rem, 5vw, 3.5rem)', fontWeight: 700, lineHeight: 1.1 },
-    h2: { fontSize: '1.375rem', fontWeight: 650, lineHeight: 1.3 },
-    button: { textTransform: 'none', fontWeight: 600 },
+    fontFamily: `${body.style.fontFamily}, system-ui, sans-serif`,
+    fontSize: 15,
+    h1: {
+      fontFamily: `${display.style.fontFamily}, Georgia, serif`,
+      fontSize: 'clamp(2.5rem, 6vw, 4.25rem)',
+      fontWeight: 800,
+      lineHeight: 1.05,
+      letterSpacing: '-0.015em',
+    },
+    h2: {
+      fontFamily: `${display.style.fontFamily}, Georgia, serif`,
+      fontSize: '2rem',
+      fontWeight: 700,
+      lineHeight: 1.2,
+    },
+    h3: {
+      fontFamily: `${display.style.fontFamily}, Georgia, serif`,
+      fontSize: '1.3125rem',
+      fontWeight: 700,
+      lineHeight: 1.3,
+    },
+    body1: { fontSize: '1.0625rem', lineHeight: 1.55 },
+    button: { textTransform: 'none', fontWeight: 700, fontSize: '1rem' },
   },
   transitions: { easing: { easeOut: EASE_OUT, easeInOut: EASE_IN_OUT } },
   components: {

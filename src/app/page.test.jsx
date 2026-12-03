@@ -10,6 +10,14 @@ describe('rutas base', () => {
     expect(link.getAttribute('href')).toBe('/mapa');
   });
 
+  it('Inicio explica qué incluye y cómo se usa (RF-01)', () => {
+    render(<HomePage />);
+    ['Lo que guarda cada municipio', 'Cómo se usa', 'Cómo leer los datos'].forEach((name) => {
+      expect(screen.getByRole('heading', { level: 2, name })).toBeTruthy();
+    });
+    expect(screen.getByRole('img', { name: /125 municipios/ })).toBeTruthy();
+  });
+
   it('el mapa permite volver a Inicio', () => {
     render(<MapRoute />);
     expect(screen.getByRole('link', { name: 'Volver a Inicio' }).getAttribute('href')).toBe('/');
