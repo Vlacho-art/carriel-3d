@@ -113,8 +113,11 @@ Radio de 4 px en controles. Los tableros son rectos con marco `6px double`.
   texto. La cámara se mueve con suavizado también con teclado (continuidad espacial); con
   movimiento reducido salta directo.
 
-- **Municipio elegido:** aclarado, con doble contorno tinta y ocre sobre el terreno; encabezado en
-  un tablero de marco doble del color de su subregión. El nombre sigue al cursor.
+- **Municipio elegido:** aclarado, con doble contorno tinta y ocre sobre el terreno; el nombre sigue
+  al cursor.
+- **Ficha:** panel lateral de 400 px en computador y hoja inferior en celular, sin tapar el mapa;
+  encabezado en tablero de marco doble del color de su subregión, siete pestañas y tarjetas planas
+  separadas por una línea. La vigencia es una nota discreta con ícono.
 
 - **Marcadores:** disco del color del tipo con ícono blanco, de tamaño constante en pantalla; los
   grupos son discos de papel con su número. Nunca se montan: lo cercano se agrupa y un nombre que
