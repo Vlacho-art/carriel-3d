@@ -149,6 +149,8 @@ Radio de 4 px en controles. Los tableros son rectos con marco `6px double`.
 
 - **Inicio (v2):** portada con foto, tarjetas de foto con el nombre encima y créditos plegados. Reemplaza las reglas anteriores de Inicio.
 
+- **Mapa (v2):** sin leyenda fija; botón «Leyenda y créditos» arriba a la derecha.
+
 ## Do's and Don'ts
 
 - Sí: decir con texto lo que falta; el color nunca es la única señal.

@@ -1,4 +1,5 @@
 import HomePage from '@/features/home/pages/HomePage';
+import AttributionFooter from '@/shared/components/AttributionFooter';
 import Prewarm from '@/shared/components/Prewarm';
 
 export default function Home() {
@@ -6,6 +7,7 @@ export default function Home() {
     <>
       <Prewarm />
       <HomePage />
+      <AttributionFooter />
     </>
   );
 }

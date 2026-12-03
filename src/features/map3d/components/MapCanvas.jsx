@@ -12,6 +12,7 @@ import { useThreeScene } from '../hooks/useThreeScene';
 import CameraControls from './CameraControls';
 import LayersPanel from './LayersPanel';
 import ListFallback from './ListFallback';
+import MapInfo from './MapInfo';
 import MapStatus, { PlacesStatus } from './MapStatus';
 
 export const MAP_HELP =
@@ -62,7 +63,8 @@ export default function MapCanvas() {
         position: 'relative',
         flex: { md: 1 },
         minWidth: 0,
-        height: { xs: '45dvh', md: 'auto' },
+        // En celular, sin municipio elegido el mapa usa la pantalla; con él, deja sitio.
+        height: { xs: state.municipalityId ? '45dvh' : 'calc(100dvh - 130px)', md: 'auto' },
         minHeight: 300,
       }}
       onKeyDown={(event) => event.key === 'Escape' && state.municipalityId && select(null)}
@@ -113,6 +115,7 @@ export default function MapCanvas() {
         </>
       )}
       {status === 'unsupported' && <ListFallback features={boundaries.data.features} />}
+      <MapInfo />
       <MapStatus failed={failed} status={status} steps={steps} />
     </Box>
   );

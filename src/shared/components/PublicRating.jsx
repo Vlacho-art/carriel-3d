@@ -25,7 +25,7 @@ export default function PublicRating({ rating, detailed }) {
       )}
       {detailed && (
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          Google (vía SerpApi), consultado el {formatDate(rating.as_of)}
+          {rating.source}, consultado el {formatDate(rating.as_of)}
           {price && `; precio de la noche del ${formatDate(rating.check_in)}`}.
         </Typography>
       )}

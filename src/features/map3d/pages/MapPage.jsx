@@ -4,14 +4,15 @@ import Typography from '@mui/material/Typography';
 
 import LinkButton from '@/shared/components/LinkButton';
 
-import Legend from '../components/Legend';
 import MapCanvas from '../components/MapCanvas';
-import SubregionLegend from '../components/SubregionLegend';
 
 /** Pantalla Mapa 3D. La búsqueda y la ficha se componen desde app/mapa (PLAN D-13). */
 export default function MapPage({ toolbar, panel }) {
   return (
-    <Box component="main" sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+    <Box
+      component="main"
+      sx={{ height: { md: '100dvh' }, display: 'flex', flexDirection: 'column' }}
+    >
       <Box
         component="header"
         sx={{
@@ -43,14 +44,14 @@ export default function MapPage({ toolbar, panel }) {
         sx={{
           display: 'flex',
           flexDirection: { xs: 'column', md: 'row' },
-          height: { md: 'max(560px, calc(100dvh - 240px))' },
+          // Ocupa todo lo que dejan el encabezado y el buscador.
+          flex: { md: 1 },
+          minHeight: { md: 480 },
         }}
       >
         <MapCanvas />
         {panel}
       </Box>
-      <Legend />
-      <SubregionLegend />
     </Box>
   );
 }

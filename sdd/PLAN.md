@@ -276,6 +276,9 @@ Entrada del usuario → validación de parámetros en la vista → servicio lee 
 | D-39 | Platos e imágenes por categoría: archivos libres de Commons elegidos a mano (`data/seed/gallery.json`), alojados en `public/galeria/`; créditos reunidos y plegados | Casi ningún lugar tiene foto libre propia | 03/12/2026 |
 | D-40 | Se retira la reseña propia; la calificación sale de `featured.json` solo para lugares emparejados con el catálogo | Pedido del responsable; sin gastar más cuota | 03/12/2026 |
 | D-41 | El mapa no muestra pantalla de carga: aviso pequeño en una esquina, y Inicio pide antes relieve y límites | Pedido del responsable | 03/12/2026 |
+| D-42 | SearchApi (`build_ratings`): una consulta `google_hotels` por cada uno de los 24 municipios con más hospedajes, con caché y tope. Solo se guardan hechos en `ratings.json`; sin fotos ni textos | 100 consultas de cortesía; las fotos son de terceros | 03/12/2026 |
+| D-43 | El carrusel avanza cada 3,5 s también con «reducir movimiento» (sin deslizar) y con el cursor encima; reemplaza a D-38 | Pedido del responsable para la sustentación. **Se aparta de WCAG 2.2.2** | 03/12/2026 |
+| D-44 | Sin franja bajo el mapa: botón «Leyenda y créditos» y «© OpenStreetMap» visible en una esquina | Más altura de mapa y RN-08 | 03/12/2026 |
 
 ## 17. Resultado esperado
 
