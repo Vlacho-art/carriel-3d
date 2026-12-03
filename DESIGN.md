@@ -121,6 +121,9 @@ Radio de 4 px en controles. Los tableros son rectos con marco `6px double`.
   choca no se muestra. La leyenda une color, ícono y palabra.
 - **Capas:** menú «Capas» junto a la cámara; en celular, «Reiniciar» y «Capas» quedan solo con ícono.
 
+- **Buscador y filtros:** franja de papel bajo el encabezado; campo con borde y botón «Filtros (n)»
+  con «Limpiar» visible solo si hay filtros. Un filtro sin datos se desactiva y dice por qué.
+
 ## Do's and Don'ts
 
 - Sí: decir con texto lo que falta; el color nunca es la única señal.
