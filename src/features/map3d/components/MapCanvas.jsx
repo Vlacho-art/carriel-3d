@@ -10,6 +10,12 @@ import ErrorState from '@/shared/components/ErrorState';
 import { useApi } from '@/shared/hooks/useApi';
 
 import { useThreeScene } from '../hooks/useThreeScene';
+import CameraControls from './CameraControls';
+
+export const MAP_HELP =
+  'Mapa 3D de Antioquia con sus nueve subregiones. Arrastra para girar; con Mayúsculas o el ' +
+  'botón derecho, desplaza. Teclado: flechas para desplazar, más y menos para acercar, ' +
+  'Q y E para girar, W y S para inclinar, R para reiniciar.';
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -26,7 +32,7 @@ export default function MapCanvas() {
   const containerRef = useRef(null);
   const terrain = useApi('terrain/', undefined, { ttl: DAY });
   const boundaries = useApi('boundaries/', undefined, { ttl: DAY });
-  const status = useThreeScene(containerRef, terrain.data, boundaries.data);
+  const { status, command } = useThreeScene(containerRef, terrain.data, boundaries.data);
   const failed = [terrain, boundaries].filter((query) => query.status === 'error');
   const steps = [terrain.data, boundaries.data, status === 'ready'].filter(Boolean).length;
 
@@ -34,10 +40,20 @@ export default function MapCanvas() {
     <Box sx={{ position: 'relative', flex: 1, minHeight: { xs: 360, md: 520 } }}>
       <Box
         ref={containerRef}
-        role="img"
-        aria-label="Relieve de Antioquia en tres dimensiones, con las nueve subregiones en colores"
-        sx={{ position: 'absolute', inset: 0, overflow: 'hidden' }}
+        role="application"
+        aria-label={MAP_HELP}
+        tabIndex={0}
+        sx={{
+          position: 'absolute',
+          inset: 0,
+          overflow: 'hidden',
+          touchAction: 'none',
+          cursor: 'grab',
+          '&:active': { cursor: 'grabbing' },
+          '&:focus-visible': { outlineOffset: -4 },
+        }}
       />
+      {status === 'ready' && <CameraControls onCommand={command} />}
       {failed.length > 0 && (
         <Overlay>
           <ErrorState

@@ -10,8 +10,11 @@ import {
 
 import { colors } from '@/shared/styles/colors';
 
+import { attachCameraInput } from './cameraInput';
+import { createRig, HOME_TILT } from './cameraRig';
+
 const FOV = 35;
-const TILT = (52 * Math.PI) / 180; // ángulo sobre el horizonte, mirando desde el sur
+const TILT = HOME_TILT; // ángulo sobre el horizonte, mirando desde el sur
 
 const FILL = 0.95; // fracción de la vista que ocupa el mapa
 
@@ -39,7 +42,7 @@ export function fitCamera(camera, width, depth) {
       distance *= extent / FILL;
     }
   }
-  return distance;
+  return { distance, targetZ };
 }
 
 /** Escena que solo dibuja cuando algo cambia. Lanza un error si no hay WebGL. */
@@ -57,24 +60,46 @@ export function createScene(container, size) {
   scene.add(sun);
   const camera = new PerspectiveCamera(FOV, 1, 1, 2000);
 
-  const render = () => renderer.render(scene, camera);
+  const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const rig = createRig({ width: size.width, depth: size.depth, instant: still });
+  let frame = null;
+  let last = 0;
+
+  const draw = (time) => {
+    const moving = rig.step(last ? Math.min(time - last, 64) : 16);
+    last = moving ? time : 0;
+    rig.place(camera);
+    renderer.render(scene, camera);
+    container.dataset.camera = JSON.stringify(rig.current);
+    frame = moving ? requestAnimationFrame(draw) : null;
+  };
+  /** Dibuja en el próximo cuadro; solo sigue mientras la cámara se mueva. */
+  const render = () => {
+    frame ??= requestAnimationFrame(draw);
+  };
   const resize = () => {
     const { clientWidth, clientHeight } = container;
     if (!clientWidth || !clientHeight) return;
     renderer.setSize(clientWidth, clientHeight);
     camera.aspect = clientWidth / clientHeight;
-    fitCamera(camera, size.width, size.depth);
+    const { distance, targetZ } = fitCamera(camera, size.width, size.depth);
+    rig.setHome(distance, targetZ);
+    rig.place(camera);
+    camera.updateProjectionMatrix();
     render();
   };
   const observer = new ResizeObserver(resize);
   observer.observe(container);
+  const detach = attachCameraInput(container, rig, render);
 
   const dispose = () => {
     observer.disconnect();
+    detach();
+    cancelAnimationFrame(frame);
     scene.children.forEach((child) => child.userData.dispose?.());
     renderer.dispose();
     renderer.forceContextLoss();
     renderer.domElement.remove();
   };
-  return { renderer, scene, camera, resize, render, dispose };
+  return { renderer, scene, camera, rig, resize, render, dispose };
 }
