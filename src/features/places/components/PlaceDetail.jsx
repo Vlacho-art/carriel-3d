@@ -14,7 +14,7 @@ import { formatDate } from '@/shared/utils/format';
 import PlaceCard from './PlaceCard';
 
 /** Ficha de un lugar elegido en una tarjeta o en el buscador. */
-export default function PlaceDetail({ placeId, municipalityName, onBack }) {
+export default function PlaceDetail({ placeId, municipalityName, onBack, renderExtra }) {
   const place = useApi(`places/${placeId}/`);
   const backRef = useRef(null);
 
@@ -40,6 +40,7 @@ export default function PlaceDetail({ placeId, municipalityName, onBack }) {
               Última actualización en OpenStreetMap: {checked}
             </Typography>
           )}
+          {renderExtra?.(place.data)}
         </>
       )}
     </Box>

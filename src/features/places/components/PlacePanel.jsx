@@ -52,7 +52,7 @@ function Header({ municipality, onClose }) {
 }
 
 /** Panel lateral en computador y hoja inferior en celular. */
-export default function PlacePanel({ extras = {} }) {
+export default function PlacePanel({ extras = {}, detailExtra }) {
   const { state, dispatch } = useMapState();
   const id = state.municipalityId;
   const detail = useApi(id ? `municipalities/${id}/` : null);
@@ -105,6 +105,7 @@ export default function PlacePanel({ extras = {} }) {
           {/* La lista sigue montada para volver a la misma pestaña. */}
           {state.placeId && (
             <PlaceDetail
+              renderExtra={detailExtra}
               placeId={state.placeId}
               municipalityName={municipality.name}
               onBack={back}
