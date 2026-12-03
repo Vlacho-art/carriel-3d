@@ -64,11 +64,14 @@ export function createScene(container, size) {
   const rig = createRig({ width: size.width, depth: size.depth, instant: still });
   let frame = null;
   let last = 0;
+  const beforeRender = [];
 
   const draw = (time) => {
     const moving = rig.step(last ? Math.min(time - last, 64) : 16);
     last = moving ? time : 0;
     rig.place(camera);
+    camera.updateMatrixWorld();
+    beforeRender.forEach((task) => task(camera, rig.current));
     renderer.render(scene, camera);
     container.dataset.camera = JSON.stringify(rig.current);
     frame = moving ? requestAnimationFrame(draw) : null;
@@ -101,5 +104,5 @@ export function createScene(container, size) {
     renderer.forceContextLoss();
     renderer.domElement.remove();
   };
-  return { renderer, scene, camera, rig, resize, render, dispose };
+  return { renderer, scene, camera, rig, beforeRender, resize, render, dispose };
 }

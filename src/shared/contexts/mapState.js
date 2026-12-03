@@ -16,7 +16,7 @@ export const initialState = {
   municipalityId: null,
   placeId: null,
   ...initialFilters,
-  layers: { boundaries: true, markers: true, labels: true, exaggeratedRelief: false },
+  layers: { boundaries: true, markers: true, labels: true, exaggeratedRelief: true },
 };
 
 export function mapReducer(state, action) {
@@ -30,6 +30,12 @@ export function mapReducer(state, action) {
       return { ...state, [action.name]: action.value };
     case 'clearFilters':
       return { ...state, ...initialFilters };
+    case 'setLayers': {
+      const known = Object.entries(action.layers ?? {}).filter(
+        ([name, value]) => Object.hasOwn(state.layers, name) && typeof value === 'boolean',
+      );
+      return { ...state, layers: { ...state.layers, ...Object.fromEntries(known) } };
+    }
     case 'toggleLayer':
       if (!Object.hasOwn(state.layers, action.name)) return state;
       return {

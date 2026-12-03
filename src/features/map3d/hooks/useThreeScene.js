@@ -2,35 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { createProjection, decodeElevations } from '../engine/geo';
-import { attachPicking, createPicker, municipalityIndex } from '../engine/picking';
-import { paintRegions } from '../engine/regionTexture';
-import { createScene } from '../engine/sceneSetup';
-import { createSelection } from '../engine/selection';
-import { createTerrain, terrainGeometry } from '../engine/terrainMesh';
-
-function build(container, terrain, boundaries, handlers) {
-  const projection = createProjection(terrain.bbox);
-  const view = createScene(container, projection);
-  const grid = decodeElevations(terrain);
-  const geometry = terrainGeometry(grid, terrain.width, terrain.height, projection);
-  const canvas = paintRegions(document.createElement('canvas'), boundaries, projection);
-  const mesh = createTerrain(geometry, canvas, view.renderer.capabilities.getMaxAnisotropy());
-  view.scene.add(mesh);
-  view.resize();
-  const index = municipalityIndex(boundaries);
-  const pick = createPicker(container, view.camera, mesh, projection, index);
-  const detach = attachPicking(container, pick, handlers);
-  const select = createSelection({ view, mesh, index, projection });
-  const dispose = () => {
-    detach();
-    view.dispose();
-  };
-  return { rig: view.rig, render: view.render, index, select, dispose };
-}
+import { createMapView } from '../engine/mapView';
 
 /** Monta la escena cuando llegan los datos y libera todo al desmontar. */
-export function useThreeScene(containerRef, terrain, boundaries, { selectedId, ...handlers }) {
+export function useThreeScene(containerRef, terrain, boundaries, options) {
+  const { selectedId, layers, places, ...handlers } = options;
   const [status, setStatus] = useState('waiting');
   const viewRef = useRef(null);
   const handlersRef = useRef(handlers);
@@ -53,7 +29,7 @@ export function useThreeScene(containerRef, terrain, boundaries, { selectedId, .
     // Un cuadro de espera para que la barra de progreso alcance a pintarse.
     const frame = requestAnimationFrame(() => {
       try {
-        viewRef.current = build(container, terrain, boundaries, {
+        viewRef.current = createMapView(container, terrain, boundaries, {
           onSelect: (found) => handlersRef.current.onSelect(found),
           onHover: (...args) => handlersRef.current.onHover(...args),
         });
@@ -74,6 +50,14 @@ export function useThreeScene(containerRef, terrain, boundaries, { selectedId, .
   useEffect(() => {
     if (status === 'ready') viewRef.current?.select(selectedId);
   }, [status, selectedId]);
+
+  useEffect(() => {
+    if (status === 'ready') viewRef.current?.setLayers(layers);
+  }, [status, layers]);
+
+  useEffect(() => {
+    if (status === 'ready') viewRef.current?.setPlaces(places);
+  }, [status, places]);
 
   return { status, command };
 }
