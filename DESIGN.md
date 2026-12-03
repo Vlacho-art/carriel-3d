@@ -130,6 +130,9 @@ Radio de 4 px en controles. Los tableros son rectos con marco `6px double`.
 - **Cultura, platos y clima:** texto de lectura con fuente y licencia justo debajo; platos como
   desplegables nativos; el pronóstico es una tabla, sin iconografía decorativa.
 
+- **Reseñas:** dentro de la ficha de un hospedaje; lista plana con estrellas, texto y origen en
+  palabras; el formulario avisa que se guarda solo en el navegador.
+
 ## Do's and Don'ts
 
 - Sí: decir con texto lo que falta; el color nunca es la única señal.

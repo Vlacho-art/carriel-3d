@@ -192,7 +192,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RF-11, RN-07 · **Archivos:** `FE/features/reviews/components/{ReviewList,ReviewForm}.jsx`, `FE/features/reviews/services/localReviews.js`
 **Actividades:** lista con fuente, fecha y etiqueta DEMO/local; formulario validado; guardado en `localStorage` con manejo de bloqueo.
 **Finalización:** CP-11 se cumple y sin `localStorage` no se rompe la UI.
-**Evidencia:** pruebas de `localReviews` y CP-11 · **Responsable:** Vladimir Durango Vargas · **Estado:** Pendiente
+**Evidencia:** pruebas de `localReviews` y CP-11 · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
 
 ### T25. Budget: presupuesto estimado
 **Objetivo:** formulario y desglose del presupuesto.
@@ -282,7 +282,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 | T21 | Search: buscador y filtros | 3 | En revisión | CP-06, CP-07 y CA-04 en Chrome; CA-05 pendiente: sin precios estimados (T14) ni tarjetas (T22) |
 | T22 | Places: tarjetas y ficha | 3 | En revisión | CA-06, CP-08 y CP-09 en Chrome; CA-03 parcial: falta presupuesto; precios «aún no disponible» hasta T14 |
 | T23 | Culture: UI | 3 | Completada | CP-10 y clima en vivo en Chrome para Medellín (computador y celular emulado); el navegador solo contacta nuestros dominios |
-| T24 | Reviews: UI | 3 | Pendiente | — |
+| T24 | Reviews: UI | 3 | Completada | Pruebas de localReviews (incluido almacenamiento bloqueado) y CP-11 en Chrome; faltan las reseñas del servidor (T12) |
 | T25 | Budget: UI | 3 | Pendiente | — |
 | T26 | Integración y respaldos | 3 | Pendiente | — |
 | T27 | Pruebas backend | 4 | Pendiente | — |
