@@ -18,8 +18,12 @@ export const range = (low, high) =>
 
 /** De dónde sale cada cifra, en palabras. */
 export const basis = (part) =>
-  `Mediana ${formatCop(part.unit_median)} × ${part.units} (${part.assumption}); ` +
-  `${part.records} tarifas ${SCOPES[part.scope]}.`;
+  part.lodging
+    ? `${part.lodging.name}: ${formatCop(part.unit_price)} × ${part.nights} ` +
+      `${part.nights === 1 ? 'noche' : 'noches'} × ${part.rooms} ` +
+      `${part.rooms === 1 ? 'habitación' : 'habitaciones'} (2 personas por habitación).`
+    : `Mediana ${formatCop(part.unit_median)} × ${part.units} (${part.assumption}); ` +
+      `${part.records} tarifas ${SCOPES[part.scope]}.`;
 
 /** `referencia-2026-12-02` -> «2 de diciembre de 2026». */
 export const modelDate = (version) => formatDate(String(version).replace('referencia-', ''));

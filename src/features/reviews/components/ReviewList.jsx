@@ -20,13 +20,17 @@ function origin(review) {
 export default function ReviewList({ reviews }) {
   const counted = reviews.filter((review) => !review.is_demo).length;
   const mean = average(reviews)?.toLocaleString('es-CO', { maximumFractionDigits: 1 });
+  // Con fragmentos filtrados un promedio engañaría: manda la calificación publicada.
+  const partial = reviews.some((review) => review.source.startsWith('Google'));
   return (
     <>
-      <Typography role="status">
-        {mean
-          ? `Promedio: ${mean} de 5 (${counted === 1 ? '1 reseña' : `${counted} reseñas`})`
-          : 'Solo hay reseñas DEMO, sin promedio.'}
-      </Typography>
+      {!partial && (
+        <Typography role="status">
+          {mean
+            ? `Promedio: ${mean} de 5 (${counted === 1 ? '1 reseña' : `${counted} reseñas`})`
+            : 'Solo hay reseñas DEMO, sin promedio.'}
+        </Typography>
+      )}
       <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0 }}>
         {reviews.map((review) => (
           <Box

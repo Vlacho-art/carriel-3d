@@ -26,7 +26,7 @@ export function validate({ days, people }) {
 
 /** Consulta `budget/estimate/` solo cuando el formulario se envía y es válido. */
 export function useBudget(municipalityId) {
-  const [values, setValues] = useState({ days: '3', people: '2', level: 'standard' });
+  const [values, setValues] = useState({ days: '3', people: '2', level: 'standard', lodging: '' });
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(null);
   const result = useApi(
@@ -34,14 +34,23 @@ export function useBudget(municipalityId) {
     sent ? { municipality: municipalityId, ...sent } : undefined,
   );
 
-  const setValue = (name, value) => setValues((current) => ({ ...current, [name]: value }));
+  const setValue = (name, value) => {
+    setValues((current) => ({ ...current, [name]: value }));
+    // Elegir hospedaje actualiza un cálculo ya hecho.
+    if (name === 'lodging') setSent((current) => current && { ...current, lodging: value });
+  };
   const submit = () => {
     const found = validate(values);
     setErrors(found);
     setSent(
       Object.keys(found).length
         ? null
-        : { days: Number(values.days), people: Number(values.people), level: values.level },
+        : {
+            days: Number(values.days),
+            people: Number(values.people),
+            level: values.level,
+            lodging: values.lodging,
+          },
     );
   };
   return { values, errors, setValue, submit, result };

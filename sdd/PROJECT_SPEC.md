@@ -46,15 +46,15 @@
 | RF-08 | Mostrar tarjetas (cards) de lugares con datos esenciales | Municipio o búsqueda | Card con nombre, tipo, municipio, descripción, precio estimado, puntaje y vigencia |
 | RF-09 | Ficha del municipio con pestañas: Hospedaje, Sitios, Actividades, Gastronomía, Cultura, Clima, Presupuesto | Municipio seleccionado | Contenido de cada pestaña en tarjetas; los restaurantes van en «Gastronomía», junto a los platos |
 | RF-10 | Mostrar cultura y platos típicos del municipio o su subregión | Municipio | Resumen cultural con fuente y lista de platos con descripción |
-| RF-11 | Mostrar, solo para lectura, la calificación, el número de reseñas y el precio público de referencia de un hospedaje | Card y ficha | Con fuente y fecha; sin formulario. Sin dato: «Sin calificaciones públicas disponibles» |
-| RF-12 | Calcular presupuesto estimado del viaje | Municipio, días, personas, nivel | Rango en COP desglosado (alojamiento, comida, actividades, transporte), rotulado «Estimado» |
+| RF-11 | Mostrar, solo para lectura, calificación y fragmentos de reseñas públicas de hospedajes; primero los que los tienen | Card y ficha | Fragmentos de 4 y 5 estrellas, sin autor, con fuente y fecha; sin formulario. Sin datos: «No hay reseñas públicas disponibles» |
+| RF-12 | Calcular presupuesto estimado del viaje | Municipio, días, personas, nivel | Rango en COP desglosado (alojamiento, comida, actividades, transporte), rotulado «Estimado» . Hospedaje opcional con tarifa publicada que se suma al total |
 | RF-13 | Recomendar lugares similares o según intereses | Lugar o intereses elegidos | Lista de lugares con motivo de la recomendación |
 | RF-14 | Actualizar datos y señalar vigencia; excluir lugares cerrados | Consulta de un municipio | Datos recientes o snapshot con fecha; insignia «Verificar vigencia» cuando aplique |
 | RF-15 | Controlar capas (límites, marcadores, etiquetas, relieve exagerado) y mostrar atribuciones | Interruptores | Capas visibles u ocultas; atribuciones siempre visibles |
 | RF-16 | Mostrar en Inicio un carrusel de lugares emblemáticos y una galería de pueblos | Pantalla Inicio | Fotos reales con autor y licencia, descripción breve con fuente y acceso al mapa |
 | RF-17 | Destacar de 3 a 5 hospedajes y sitios más reseñados de cada subregión y mostrar fotos de los lugares | Panel del municipio (Hospedaje y Sitios) | Hasta 5 por tipo, con fuente y fecha; foto o respaldo «Sin foto disponible». Si la fuente trae menos de 3, se muestran las que haya |
 | RF-18 | Mostrar una foto libre de cada municipio en su panel, y como apoyo rotulado en lugares sin foto propia | Panel del municipio, ficha, destacados | Foto alojada en nuestro sitio con autor y licencia, o «Sin foto disponible» |
-| RF-19 | Mostrar fotos de los platos típicos e imágenes ilustrativas por categoría | Tarjetas y pestañas | Toda imagen que no sea del lugar se rotula «Imagen ilustrativa»; créditos en «Créditos de fotos y textos» |
+| RF-19 | Mostrar fotos de platos y de categorías | Tarjetas y pestañas | Sin rótulo sobre la imagen; los créditos aclaran que sin foto propia la imagen es de la categoría |
 
 ## 6. Requisitos no funcionales
 
@@ -304,4 +304,5 @@ Al terminar, Carriel 3D abre en una página de bienvenida y, desde ella, en un m
 | 1.6 | 03/12/2026 | RF-18 (fotos de municipios). El carrusel de Inicio avanza solo, con pausa. Decisiones D-37 y D-38 | Vladimir Durango Vargas |
 | 1.7 | 03/12/2026 | RF-11 pasa a solo lectura (CP-11). RF-19. Inicio rediseñado (se retiran «cómo se usa» y «cómo leer los datos» de RF-01). Decisiones D-39 a D-41 | Vladimir Durango Vargas |
 | 1.8 | 03/12/2026 | SearchApi para calificaciones y precios (CONSTITUTION 1.4). Leyenda y créditos del mapa en ventana. El carrusel avanza siempre. Decisiones D-42 a D-44 | Vladimir Durango Vargas |
+| 1.9 | 03/12/2026 | RF-11 con reseñas públicas, RF-12 con hospedaje elegido, RF-19 sin rótulo. Decisiones D-45 a D-47 | Vladimir Durango Vargas |
 | 1.2 | 02/12/2026 | El monorepo se separa en dos repositorios (CONSTITUTION 1.1 §8, PLAN D-19) | Vladimir Durango Vargas |
