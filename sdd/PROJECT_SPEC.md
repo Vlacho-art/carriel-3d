@@ -46,7 +46,7 @@
 | RF-08 | Mostrar tarjetas (cards) de lugares con datos esenciales | Municipio o búsqueda | Card con nombre, tipo, municipio, descripción, precio estimado, puntaje y vigencia |
 | RF-09 | Ficha del municipio con pestañas: Hospedaje, Sitios, Actividades, Gastronomía, Cultura, Clima, Presupuesto | Municipio seleccionado | Contenido de cada pestaña en tarjetas; los restaurantes van en «Gastronomía», junto a los platos |
 | RF-10 | Mostrar cultura y platos típicos del municipio o su subregión | Municipio | Resumen cultural con fuente y lista de platos con descripción |
-| RF-11 | Mostrar, solo para lectura, calificación y fragmentos de reseñas públicas de hospedajes; primero los que los tienen | Card y ficha | Fragmentos de 4 y 5 estrellas, sin autor, con fuente y fecha; sin formulario. Sin datos: «No hay reseñas públicas disponibles» |
+| RF-11 | Mostrar, solo para lectura, calificación y hasta 3 opiniones públicas de hoteles y sitios; primero los que las tienen | Card, ficha y destacados | Autor abreviado, estrellas, fecha relativa, texto y fuente; solo 4 y 5 estrellas, y se dice. Sin formulario. Sin datos: «No hay reseñas públicas disponibles» |
 | RF-12 | Calcular presupuesto estimado del viaje | Municipio, días, personas, nivel | Rango en COP desglosado (alojamiento, comida, actividades, transporte), rotulado «Estimado» . Hospedaje opcional con tarifa publicada que se suma al total |
 | RF-13 | Recomendar lugares similares o según intereses | Lugar o intereses elegidos | Lista de lugares con motivo de la recomendación |
 | RF-14 | Actualizar datos y señalar vigencia; excluir lugares cerrados | Consulta de un municipio | Datos recientes o snapshot con fecha; insignia «Verificar vigencia» cuando aplique |
@@ -305,4 +305,5 @@ Al terminar, Carriel 3D abre en una página de bienvenida y, desde ella, en un m
 | 1.7 | 03/12/2026 | RF-11 pasa a solo lectura (CP-11). RF-19. Inicio rediseñado (se retiran «cómo se usa» y «cómo leer los datos» de RF-01). Decisiones D-39 a D-41 | Vladimir Durango Vargas |
 | 1.8 | 03/12/2026 | SearchApi para calificaciones y precios (CONSTITUTION 1.4). Leyenda y créditos del mapa en ventana. El carrusel avanza siempre. Decisiones D-42 a D-44 | Vladimir Durango Vargas |
 | 1.9 | 03/12/2026 | RF-11 con reseñas públicas, RF-12 con hospedaje elegido, RF-19 sin rótulo. Decisiones D-45 a D-47 | Vladimir Durango Vargas |
+| 2.0 | 03/12/2026 | RF-11: opiniones con autor en hoteles y sitios. Decisión D-48 | Vladimir Durango Vargas |
 | 1.2 | 02/12/2026 | El monorepo se separa en dos repositorios (CONSTITUTION 1.1 §8, PLAN D-19) | Vladimir Durango Vargas |

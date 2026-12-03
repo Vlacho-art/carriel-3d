@@ -282,6 +282,7 @@ Entrada del usuario → validación de parámetros en la vista → servicio lee 
 | D-45 | Fotos y fragmentos de reseñas de hoteles desde Google vía SearchApi, solo en `google_extras.json`: sin autor, 4 y 5 estrellas, máximo 200 caracteres | Pedido del responsable. Las reseñas negativas pueden acusar a personas identificables. **Riesgo:** contenido de terceros en un repositorio público; borrar el archivo lo retira. Reemplaza en esto a D-42 | 03/12/2026 |
 | D-46 | El presupuesto suma el hospedaje elegido: precio × (días − 1, mínimo 1) × habitaciones de 2 | El precio es de una sola noche de referencia | 03/12/2026 |
 | D-47 | Se quita el rótulo «Imagen ilustrativa»; la aclaración queda en los créditos | Pedido del responsable. **Riesgo:** la imagen puede parecer del lugar | 03/12/2026 |
+| D-48 | Opiniones de hoteles y sitios con SerpApi (más cuota), caché en disco y autor abreviado (nombre e inicial); solo 4 y 5 estrellas | Pedido del responsable para la sustentación. **Riesgo:** contenido y nombres de terceros en un repositorio público; borrar `google_extras.json` al dar de baja. Amplía D-45 | 03/12/2026 |
 
 ## 17. Resultado esperado
 

@@ -6,9 +6,9 @@ import Typography from '@mui/material/Typography';
 import PublicRating from '@/shared/components/PublicRating';
 import { useApi } from '@/shared/hooks/useApi';
 
-import ReviewList from './ReviewList';
+import ReviewList from '@/shared/components/ReviewList';
 
-/** Calificación pública y reseñas publicadas de un hospedaje. Solo lectura. */
+/** Calificación y opiniones públicas de un hotel o sitio. Solo lectura. */
 export default function PlaceReviews({ place }) {
   const server = useApi(`places/${place.id}/reviews/`);
   const reviews = server.data?.results ?? [];
@@ -22,7 +22,7 @@ export default function PlaceReviews({ place }) {
       {!place.public_rating && <Typography>Sin calificación pública disponible.</Typography>}
       {reviews.some((review) => review.source.startsWith('Google')) && (
         <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-          Fragmentos de reseñas de 4 y 5 estrellas; la calificación incluye todas.
+          Opiniones de 4 y 5 estrellas; la calificación incluye todas.
         </Typography>
       )}
       {reviews.length > 0 && <ReviewList reviews={reviews} />}

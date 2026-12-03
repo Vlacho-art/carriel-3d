@@ -3,7 +3,9 @@
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
+import { useState } from 'react';
 
+import ReviewList from '@/shared/components/ReviewList';
 import PublicRating from '@/shared/components/PublicRating';
 import { useMapState } from '@/shared/contexts/MapStateContext';
 import { useApi } from '@/shared/hooks/useApi';
@@ -19,6 +21,8 @@ function FeaturedCard({ place, index, onOpen }) {
   const { state } = useMapState();
   // Sin ficha propia solo queda ir a su municipio; si ya estamos en él, no hay botón.
   const canOpen = place.place_id || place.municipality_id !== state.municipalityId;
+  const comments = place.comments ?? [];
+  const [open, setOpen] = useState(false);
   return (
     <Box component="li" sx={{ flex: '0 0 80%', scrollSnapAlign: 'start', minWidth: 0 }}>
       <PlacePhoto
@@ -45,7 +49,13 @@ function FeaturedCard({ place, index, onOpen }) {
             {place.place_id ? 'Ver ficha' : 'Ir al municipio'}
           </Button>
         )}
+        {comments.length > 0 && (
+          <Button size="small" aria-expanded={open} onClick={() => setOpen(!open)}>
+            {open ? 'Ocultar opiniones' : `Ver opiniones (${comments.length})`}
+          </Button>
+        )}
       </Box>
+      {open && <ReviewList reviews={comments} />}
     </Box>
   );
 }
@@ -73,6 +83,7 @@ export default function FeaturedPlaces({ subregionId, type, onOpen }) {
         aria-label="Lista de destacados"
         sx={{
           display: 'flex',
+          alignItems: 'flex-start',
           gap: 2,
           overflowX: 'auto',
           scrollSnapType: 'x mandatory',
@@ -87,7 +98,8 @@ export default function FeaturedPlaces({ subregionId, type, onOpen }) {
         ))}
       </Box>
       <Typography variant="body2" sx={muted}>
-        Calificaciones, precios y fotos: Google (vía SerpApi y SearchApi), {formatDate(data.as_of)}.
+        Calificaciones, precios, fotos y opiniones (solo de 4 y 5 estrellas): Google (vía SerpApi y
+        SearchApi), {formatDate(data.as_of)}.
         {type === 'lodging' && ` Precios de la noche del ${formatDate(data.check_in)}.`}
       </Typography>
     </Box>

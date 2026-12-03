@@ -3,6 +3,8 @@ import { render, screen } from '@testing-library/react';
 
 import { apiGet } from '@/shared/services/apiClient';
 
+import { formatAgo } from '@/shared/utils/format';
+
 import PlaceReviews from './components/PlaceReviews';
 
 jest.mock('@/shared/services/apiClient', () => ({ apiGet: jest.fn() }));
@@ -48,8 +50,8 @@ describe('reseñas públicas de hoteles', () => {
           id: 'g',
           rating: 5,
           text: 'Muy limpio y tranquilo.',
-          author_alias: 'Huésped',
-          date: '2026-11-01',
+          author_alias: 'Ana P.',
+          date: '2020-11-01',
           source: 'Google (vía SearchApi)',
           is_demo: false,
         },
@@ -58,11 +60,23 @@ describe('reseñas públicas de hoteles', () => {
     render(<PlaceReviews place={{ id: 'osm:node/1' }} />);
     expect(await screen.findByText('Muy limpio y tranquilo.')).toBeInTheDocument();
     expect(screen.getByText(/4 y 5 estrellas/)).toBeInTheDocument();
+    expect(screen.getByText('Ana P.')).toBeInTheDocument();
+    expect(screen.getByText(/^hace /)).toBeInTheDocument();
     expect(screen.queryByRole('status')).toBeNull();
   });
 
   it('si no hay, lo dice', async () => {
     render(<PlaceReviews place={{ id: 'osm:node/2' }} />);
     expect(await screen.findByText('No hay reseñas públicas disponibles.')).toBeInTheDocument();
+  });
+});
+
+describe('fecha relativa', () => {
+  it('cuenta en la unidad mayor que quepa', () => {
+    const now = Date.parse('2026-12-03');
+    expect(formatAgo('2026-12-03', now)).toBe('hoy');
+    expect(formatAgo('2026-11-12', now)).toBe('hace 3 semanas');
+    expect(formatAgo('2026-08-01', now)).toBe('hace 4 meses');
+    expect(formatAgo('x', now)).toBeNull();
   });
 });
