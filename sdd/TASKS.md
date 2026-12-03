@@ -1,7 +1,7 @@
 # TASKS.md — Carriel 3D
 
 **Proyecto:** Carriel 3D · Atlas turístico 3D de Antioquia
-**Versión:** 1.2 · **Responsable:** Vladimir Durango Vargas · **Fecha:** 02/12/2026
+**Versión:** 1.3 · **Responsable:** Vladimir Durango Vargas · **Fecha:** 02/12/2026
 **Deriva de:** [PLAN.md](PLAN.md) §10 (fases) y §5 (rutas) · **Requisitos:** [PROJECT_SPEC.md](PROJECT_SPEC.md) · **Reglas:** [CONSTITUTION.md](CONSTITUTION.md)
 
 ## 1. Objetivo
@@ -118,8 +118,8 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 ### T14. Recommender: ML-02 tarifas y presupuesto
 **Objetivo:** estimar tarifas y presupuesto en COP, rotulados «Estimado».
 **Requisitos:** RF-12, RN-06, CA-10 · **Módulo:** `recommender` · **Archivos:** `BE/data/seed/tariffs_reference.csv`, `BE/apps/recommender/ml/tariff_model.py`, `BE/apps/recommender/services/budget.py`
-**Actividades:** reunir ≥100 tarifas con fecha y fuente; entrenar Ridge (tipo, estrellas, subregión, temporada); validación cruzada de 5 particiones; calcular `price_min/max` en `places.json`; exponer `budget/estimate/`.
-**Finalización:** error relativo medio ≤25 % y el desglose suma el total.
+**Actividades:** reunir ≥100 tarifas con fecha y fuente; entrenar Ridge solo para alojamiento (tipo, estrellas, subregión, temporada); mediana de referencia para comida, actividades y transporte (D-25); validación cruzada de 5 particiones; calcular `price_min/max` en `places.json`; exponer `budget/estimate/`.
+**Finalización:** error relativo medio de alojamiento ≤25 % y el desglose suma el total.
 **Evidencia:** MAPE impreso y pruebas de `budget` · **Responsable:** Vladimir Durango Vargas · **Estado:** Pendiente
 
 ## 6. Fase 3. Interfaz e integración

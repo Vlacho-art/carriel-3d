@@ -1,7 +1,7 @@
 # PROJECT_SPEC.md — Carriel 3D
 
 **Proyecto:** Carriel 3D · Atlas turístico 3D de Antioquia
-**Versión:** 1.2 · **Responsable:** Vladimir Durango Vargas · **Fecha:** 02/12/2026 · **Estado:** Aprobado
+**Versión:** 1.3 · **Responsable:** Vladimir Durango Vargas · **Fecha:** 02/12/2026 · **Estado:** Aprobado
 **Deriva de:** [CONSTITUTION.md](CONSTITUTION.md) · **Origina:** [PLAN.md](PLAN.md) → [TASKS.md](TASKS.md)
 
 ## 1. Descripción general
@@ -228,7 +228,7 @@ El sistema **NO** debe: usar base de datos (NN-01); mostrar otros departamentos 
 - **CA-07** Ningún lugar con etiquetas de cierre aparece; los de más de 24 meses sin verificar muestran «Verificar vigencia».
 - **CA-08** Con la API externa desconectada, la app sigue funcionando con snapshot y lo indica.
 - **CA-09** Para el interés «naturaleza», al menos 3 de las 5 primeras recomendaciones tienen esa etiqueta, cada una con su motivo.
-- **CA-10** El modelo de tarifas (ML-02) logra error relativo medio ≤25 % en validación cruzada de 5 particiones sobre ≥100 registros.
+- **CA-10** El modelo de tarifas de alojamiento (ML-02) logra error relativo medio ≤25 % en validación cruzada de 5 particiones sobre ≥100 registros de alojamiento. Comida, actividades y transporte no usan modelo: se calculan con la mediana de las tarifas de referencia, rotulada «Estimado».
 - **CA-11** No existen claves, base de datos ni peticiones del navegador a dominios externos (salvo los propios).
 - **CA-12** El mapa cumple RNF-01 en un portátil con GPU integrada y la interfaz es usable en 360 px.
 
@@ -294,4 +294,5 @@ Al terminar, Carriel 3D abre en una página de bienvenida y, desde ella, en un m
 |---|---|---|---|
 | 1.0 | 02/12/2026 | Creación inicial a partir de CONSTITUTION v1.0 | Vladimir Durango Vargas |
 | 1.1 | 02/12/2026 | RF-09: restaurantes en «Gastronomía». Se quita `thumbnail_url` (P2, CA-11). Decisiones D-13 a D-18 en PLAN §16 | Vladimir Durango Vargas |
+| 1.3 | 02/12/2026 | ML-02 solo estima alojamiento; los demás rubros usan la mediana de referencia (CA-10, PLAN D-25) | Vladimir Durango Vargas |
 | 1.2 | 02/12/2026 | El monorepo se separa en dos repositorios (CONSTITUTION 1.1 §8, PLAN D-19) | Vladimir Durango Vargas |

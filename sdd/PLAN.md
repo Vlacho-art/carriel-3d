@@ -1,7 +1,7 @@
 # PLAN.md — Carriel 3D
 
 **Proyecto:** Carriel 3D · Atlas turístico 3D de Antioquia
-**Versión:** 1.2 · **Responsable:** Vladimir Durango Vargas · **Fecha:** 02/12/2026 · **Estado:** Aprobado
+**Versión:** 1.3 · **Responsable:** Vladimir Durango Vargas · **Fecha:** 02/12/2026 · **Estado:** Aprobado
 **Deriva de:** [CONSTITUTION.md](CONSTITUTION.md) y [PROJECT_SPEC.md](PROJECT_SPEC.md) v1.0 · **Origina:** [TASKS.md](TASKS.md)
 
 ## 1. Objetivo del plan
@@ -121,7 +121,7 @@ Notas: no existen `db.sqlite3`, `migrations/` ni `admin.py` (NN-01). Las pruebas
 | `places` (back) | Overpass por subregión | Limpia, deduplica, calcula vigencia y puntaje (pandas); refresco en vivo | `places.json`, respuestas filtradas | RF-05, 07, 08, 14 |
 | `culture` | Wikipedia, semillas | Resumen y respaldo; platos por subregión | `CultureNote`, `Dish[]` | RF-10 |
 | `reviews` | `reviews_seed.json` | Lee, valida `source`, calcula promedio | `Review[]` | RF-11 |
-| `recommender` | `places.json`, `tariffs_reference.csv`, parámetros | ML-01 TF-IDF + similitud coseno; ML-02 regresión Ridge; suma por rubros | `Recommendation[]`, `BudgetEstimate` | RF-12, 13 |
+| `recommender` | `places.json`, `tariffs_reference.csv`, parámetros | ML-01 TF-IDF + similitud coseno; ML-02 regresión Ridge solo para alojamiento; mediana de referencia en comida, actividades y transporte; suma por rubros | `Recommendation[]`, `BudgetEstimate` | RF-12, 13 |
 
 ## 7. Flujo de procesamiento
 
@@ -243,7 +243,7 @@ Entrada del usuario → validación de parámetros en la vista → servicio lee 
 | D-06 | APIs externas solo desde el backend | User-Agent, caché y límites centralizados | 02/12/2026 |
 | D-07 | `Context + useReducer` en lugar de Redux | Estado pequeño; menos dependencias | 02/12/2026 |
 | D-08 | Reseñas = semilla con `source` + reseñas locales del visitante | No hay API gratuita sin clave con reseñas (NN-09) | 02/12/2026 |
-| D-09 | Presupuesto con Ridge entrenado en `tariffs_reference.csv`, rotulado «Estimado» | Sin API de precios sin clave | 02/12/2026 |
+| D-09 | Presupuesto con tarifas de `tariffs_reference.csv`: Ridge para alojamiento y mediana en los demás rubros (D-25), rotulado «Estimado» | Sin API de precios sin clave | 02/12/2026 |
 | D-10 | Carpeta `frontend/sdd/` fuera de `src`; el backend la referencia | Pedido del responsable | 02/12/2026 |
 | D-11 | Relieve real: backend decodifica Terrarium a rejilla | Menos tráfico y sin CORS en el navegador | 02/12/2026 |
 | D-12 | Jest + RTL (frontend) y runner de Django (backend) | Estándar de cada framework | 02/12/2026 |
@@ -259,6 +259,7 @@ Entrada del usuario → validación de parámetros en la vista → servicio lee 
 | D-22 | `score` = información disponible: contacto 25, horario 15, dirección 10, descripción o Wikipedia 20, verificado en 24 meses 30 (`check_date` o última edición en OSM). Se rotula «Información disponible» | OSM no tiene calificaciones; aprobado por el responsable | 02/12/2026 |
 | D-23 | `Place` incluye `description` (de OSM, opcional) | RF-08 pide descripción breve y la entidad no la tenía | 02/12/2026 |
 | D-24 | Los datos que requieren pandas o scikit-learn se generan con el flujo `Generar datos` (GitHub Actions, rama `data-build`) y se revisan antes de integrarlos | Windows bloquea esas librerías en el equipo de desarrollo (BUG-03); aprobado por el responsable | 02/12/2026 |
+| D-25 | ML-02 estima solo alojamiento; comida, actividades y transporte usan la mediana de referencia | En esos rubros no hay variables que expliquen el precio; aprobado por el responsable | 02/12/2026 |
 
 ## 17. Resultado esperado
 
