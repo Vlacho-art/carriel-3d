@@ -185,7 +185,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RF-09, RF-10, RN-08 · **Archivos:** `FE/features/culture/components/{CulturePanel,DishList,WeatherPanel}.jsx`, `FE/features/culture/hooks/useCulture.js`
 **Actividades:** mostrar resumen con fuente y licencia; lista de platos; clima con atribución; estados de error.
 **Finalización:** CP-10 se cumple.
-**Evidencia:** captura · **Responsable:** Vladimir Durango Vargas · **Estado:** Pendiente
+**Evidencia:** captura · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
 
 ### T24. Reviews: reseñas y reseña propia
 **Objetivo:** ver reseñas con promedio y añadir una reseña local.
@@ -280,8 +280,8 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 | T19 | Map3d: selección | 3 | Completada | Pruebas de geo y selección; CP-04 con clic en Medellín en Chrome; la ficha es de T23 y la elección por teclado llega con el buscador |
 | T20 | Map3d: marcadores y capas | 3 | Completada | CP-05 y CP-15 en Chrome con 4.275 lugares; 60 FPS en GPU integrada (computador); celular solo emulado |
 | T21 | Search: buscador y filtros | 3 | En revisión | CP-06, CP-07 y CA-04 en Chrome; CA-05 pendiente: sin precios estimados (T14) ni tarjetas (T22) |
-| T22 | Places: tarjetas y ficha | 3 | En revisión | CA-06, CP-08 y CP-09 en Chrome para Medellín; CA-03 parcial: faltan platos, cultura, clima (T23) y presupuesto; precios «aún no disponible» hasta T14 |
-| T23 | Culture: UI | 3 | Pendiente | — |
+| T22 | Places: tarjetas y ficha | 3 | En revisión | CA-06, CP-08 y CP-09 en Chrome; CA-03 parcial: falta presupuesto; precios «aún no disponible» hasta T14 |
+| T23 | Culture: UI | 3 | Completada | CP-10 y clima en vivo en Chrome para Medellín (computador y celular emulado); el navegador solo contacta nuestros dominios |
 | T24 | Reviews: UI | 3 | Pendiente | — |
 | T25 | Budget: UI | 3 | Pendiente | — |
 | T26 | Integración y respaldos | 3 | Pendiente | — |
