@@ -151,7 +151,7 @@ El árbol detallado archivo por archivo está en [PLAN.md §5](PLAN.md). No exis
 |---|---|
 | Subregion | `id` (str), `name` (str), `municipality_ids` (list) — 9 subregiones |
 | Municipality | `id` (slug), `name`, `subregion_id`, `centroid` (lat, lon), `elevation_m` (float), `polygon` (GeoJSON) — 125 municipios |
-| Place | `id` (`osm:tipo/número`), `name`, `place_type` (`lodging`\|`attraction`\|`activity`\|`restaurant`), `category`, `municipality_id`, `lat`, `lon`, `tags` (list), `price_min`/`price_max` (COP, estimado), `score` (0-100), `freshness` (`current`\|`verify`\|`closed`), `last_check` (fecha), `source` |
+| Place | `id` (`osm:tipo/número`), `name`, `place_type` (`lodging`\|`attraction`\|`activity`\|`restaurant`), `category`, `municipality_id`, `lat`, `lon`, `tags` (list), `price_min`/`price_max` (COP, estimado), `score` (0-100), `freshness` (`current`\|`verify`\|`closed`), `last_check` (fecha), `source`, `description` (str, opcional) |
 | Dish | `id`, `name`, `municipality_id` o `subregion_id`, `description`, `source`, `license` |
 | CultureNote | `municipality_id`, `title`, `extract`, `source_url`, `license` |
 | Review | `id`, `place_id`, `rating` (1-5), `text`, `author_alias`, `date`, `source` (`seed`\|`local`), `is_demo` (bool) |

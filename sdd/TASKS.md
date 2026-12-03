@@ -78,7 +78,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RF-05, RF-07, RF-08, RF-14, RN-05, RN-09 · **Módulo:** `places` · **Archivos:** `BE/apps/places/services/{overpass_pois,freshness,filters}.py`, `…/management/commands/build_places.py`, `BE/apps/places/{models,views,urls}.py`
 **Actividades:** consultar API-01 por subregión; limpiar y deduplicar con pandas; descartar cerrados y calcular `freshness` y `score`; implementar filtros y `view=map|card` con paginación; validar parámetros.
 **Finalización:** ningún lugar con etiquetas de cierre en `places.json`; los filtros combinados devuelven resultados correctos.
-**Evidencia:** pruebas de `freshness` y `filters` · **Responsable:** Vladimir Durango Vargas · **Estado:** Pendiente
+**Evidencia:** pruebas de `freshness` y `filters` · **Responsable:** Vladimir Durango Vargas · **Estado:** Bloqueada
 
 ### T09. Places: refresco en vivo con respaldo
 **Objetivo:** actualizar lugares de un municipio desde Overpass sin romper los límites de uso.
@@ -253,6 +253,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 |---|---|---|---|
 | BUG-01 | Anillo de foco invisible en el botón relleno | T05 | Corregido |
 | BUG-02 | `color="text.secondary"` ignorado por MUI 9 | T05 | Corregido |
+| BUG-03 | Control de aplicaciones de Windows bloquea las DLL de pandas y scikit-learn | T08, T13, T14 | Pendiente |
 
 ## 10. Registro de avance
 
@@ -264,8 +265,8 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 | T04 | Esqueleto backend y Render | 1 | Completada | https://carriel-3d-api.onrender.com: `health/` 200, página de estado, errores JSON y CORS verificados |
 | T05 | Esqueleto frontend y Vercel | 1 | Completada | https://carriel-3d-two.vercel.app: `/` y `/mapa` cargan; otra ruta vuelve a `/` |
 | T06 | Geodata: límites | 2 | Completada | 125 municipios, 9 subregiones, 317 KB comprimidos; en `develop` |
-| T07 | Geodata: terreno | 2 | Completada | Pruebas OK; rejilla 256×256, 175 KB, −507 a 3785 m (local, sin subir) |
-| T08 | Places: ETL y filtros | 2 | Pendiente | — |
+| T07 | Geodata: terreno | 2 | Completada | Rejilla 256×256, 175 KB, −507 a 3785 m; en `develop` |
+| T08 | Places: ETL y filtros | 2 | Bloqueada | Código en rama local; Control de aplicaciones de Windows bloquea pandas. Además requiere T14 |
 | T09 | Places: refresco en vivo | 2 | Pendiente | — |
 | T10 | Culture: cultura y platos | 2 | Pendiente | — |
 | T11 | Geodata: clima y ficha | 2 | Pendiente | — |

@@ -256,6 +256,8 @@ Entrada del usuario → validación de parámetros en la vista → servicio lee 
 | D-19 | Dos repositorios independientes, cada uno con su `.gitignore` y CI | Pedido del responsable; reemplaza el monorepo | 02/12/2026 |
 | D-20 | Subregiones desde las relaciones `admin_level=5` de OSM; en `subregions.json` se excluyen 6 relaciones mal clasificadas y se corrige Caicedo a Occidente, con motivo y fuente | OSM da 131 «municipios» y difiere de la división oficial en un caso | 02/12/2026 |
 | D-21 | `terrain/` conserva la batimetría (hasta −507 m en el Caribe); el motor 3D dibuja el mar a nivel 0 (T17). `elevation_m` es la altura en el punto representativo del municipio, no en su cabecera | Dato real sin alterar; evita un hueco en el mapa y rótulos engañosos | 02/12/2026 |
+| D-22 | `score` = información disponible: contacto 25, horario 15, dirección 10, descripción o Wikipedia 20, verificado en 24 meses 30 (`check_date` o última edición en OSM). Se rotula «Información disponible» | OSM no tiene calificaciones; aprobado por el responsable | 02/12/2026 |
+| D-23 | `Place` incluye `description` (de OSM, opcional) | RF-08 pide descripción breve y la entidad no la tenía | 02/12/2026 |
 
 ## 17. Resultado esperado
 
