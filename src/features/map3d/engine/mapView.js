@@ -1,4 +1,5 @@
 /** Arma el mapa completo y expone lo que React puede pedirle. */
+import { createFocusMarker } from './focusMarker';
 import { createProjection, decodeElevations } from './geo';
 import { createMarkers } from './markers';
 import { attachPicking, createPicker, municipalityIndex } from './picking';
@@ -13,6 +14,8 @@ import {
   setExaggeration,
   terrainGeometry,
 } from './terrainMesh';
+
+const PLACE_DISTANCE = 9;
 
 export function createMapView(container, terrain, boundaries, handlers) {
   const projection = createProjection(terrain.bbox);
@@ -34,6 +37,9 @@ export function createMapView(container, terrain, boundaries, handlers) {
   const markers = createMarkers({ projection, heightAt, canvas: view.renderer.domElement });
   view.scene.add(markers.object);
   view.beforeRender.push(markers.update);
+  const focus = createFocusMarker({ projection, heightAt, canvas: view.renderer.domElement });
+  view.scene.add(focus.object);
+  view.beforeRender.push(focus.update);
   view.resize();
 
   const index = municipalityIndex(boundaries);
@@ -55,6 +61,7 @@ export function createMapView(container, terrain, boundaries, handlers) {
       exaggeration = relief ? EXAGGERATION : FLAT_EXAGGERATION;
       setExaggeration(geometry, grid, projection, exaggeration);
       markers.refreshHeights();
+      focus.refreshHeights();
     }
     view.render();
   };
@@ -65,6 +72,14 @@ export function createMapView(container, terrain, boundaries, handlers) {
     index,
     select: selection.select,
     setLayers,
+    focusPlace(place) {
+      focus.set(place);
+      if (place) {
+        const { x, z } = projection.toScene(place.lon, place.lat);
+        view.rig.flyTo(x, z, PLACE_DISTANCE);
+      }
+      view.render();
+    },
     setPlaces(places) {
       markers.setPlaces(places);
       view.render();

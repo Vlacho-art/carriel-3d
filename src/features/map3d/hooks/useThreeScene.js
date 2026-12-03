@@ -6,7 +6,7 @@ import { createMapView } from '../engine/mapView';
 
 /** Monta la escena cuando llegan los datos y libera todo al desmontar. */
 export function useThreeScene(containerRef, terrain, boundaries, options) {
-  const { selectedId, layers, places, ...handlers } = options;
+  const { selectedId, focusKey, focused, layers, places, ...handlers } = options;
   const [status, setStatus] = useState('waiting');
   const viewRef = useRef(null);
   const handlersRef = useRef(handlers);
@@ -49,7 +49,11 @@ export function useThreeScene(containerRef, terrain, boundaries, options) {
 
   useEffect(() => {
     if (status === 'ready') viewRef.current?.select(selectedId);
-  }, [status, selectedId]);
+  }, [status, selectedId, focusKey]);
+
+  useEffect(() => {
+    if (status === 'ready') viewRef.current?.focusPlace(focused);
+  }, [status, focused]);
 
   useEffect(() => {
     if (status === 'ready') viewRef.current?.setLayers(layers);

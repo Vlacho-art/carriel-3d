@@ -15,6 +15,7 @@ export const initialFilters = {
 export const initialState = {
   municipalityId: null,
   placeId: null,
+  focusKey: 0, // cambia cada vez que se pide enfocar, aunque sea el mismo municipio
   ...initialFilters,
   layers: { boundaries: true, markers: true, labels: true, exaggeratedRelief: true },
 };
@@ -22,12 +23,17 @@ export const initialState = {
 export function mapReducer(state, action) {
   switch (action.type) {
     case 'selectMunicipality':
-      return { ...state, municipalityId: action.id, placeId: null };
+      return { ...state, municipalityId: action.id, placeId: null, focusKey: state.focusKey + 1 };
     case 'selectPlace':
       return { ...state, placeId: action.id };
     case 'setFilter':
       if (!Object.hasOwn(initialFilters, action.name)) return state;
       return { ...state, [action.name]: action.value };
+    case 'hydrate': {
+      // Solo lo que viaja en la URL; las capas y el lugar elegido no cambian.
+      const shared = ['municipalityId', ...Object.keys(initialFilters)];
+      return { ...state, ...Object.fromEntries(shared.map((name) => [name, action.state[name]])) };
+    }
     case 'clearFilters':
       return { ...state, ...initialFilters };
     case 'setLayers': {
