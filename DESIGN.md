@@ -139,6 +139,9 @@ Radio de 4 px en controles. Los tableros son rectos con marco `6px double`.
 - **Inicio con fotos:** carrusel que solo avanza por la persona y galería de tres pueblos; cada foto
   con su crédito en letra secundaria.
 
+- **Lugares parecidos:** lista bajo la ficha, cada uno con su motivo. **Sin WebGL:** lista de
+  municipios por subregión en el lugar del mapa.
+
 ## Do's and Don'ts
 
 - Sí: decir con texto lo que falta; el color nunca es la única señal.

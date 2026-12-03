@@ -11,6 +11,7 @@ import { useStoredLayers } from '../hooks/useStoredLayers';
 import { useThreeScene } from '../hooks/useThreeScene';
 import CameraControls from './CameraControls';
 import LayersPanel from './LayersPanel';
+import ListFallback from './ListFallback';
 import MapStatus, { PlacesStatus } from './MapStatus';
 
 export const MAP_HELP =
@@ -111,6 +112,7 @@ export default function MapCanvas() {
           <PlacesStatus {...places} hidden={!state.layers.markers} />
         </>
       )}
+      {status === 'unsupported' && <ListFallback features={boundaries.data.features} />}
       <MapStatus failed={failed} status={status} steps={steps} />
     </Box>
   );
