@@ -9,7 +9,7 @@ import MapCanvas from '../components/MapCanvas';
 import SubregionLegend from '../components/SubregionLegend';
 
 /** Pantalla Mapa 3D. La búsqueda y la ficha se componen desde app/mapa (PLAN D-13). */
-export default function MapPage({ toolbar }) {
+export default function MapPage({ toolbar, panel }) {
   return (
     <Box component="main" sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
       <Box
@@ -39,7 +39,16 @@ export default function MapPage({ toolbar }) {
         </LinkButton>
       </Box>
       {toolbar}
-      <MapCanvas />
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: { xs: 'column', md: 'row' },
+          height: { md: 'max(560px, calc(100dvh - 240px))' },
+        }}
+      >
+        <MapCanvas />
+        {panel}
+      </Box>
       <Legend />
       <SubregionLegend />
     </Box>
