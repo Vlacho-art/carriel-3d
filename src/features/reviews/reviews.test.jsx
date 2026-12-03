@@ -1,6 +1,8 @@
 import '@testing-library/jest-dom';
 import { fireEvent, render, screen } from '@testing-library/react';
 
+import { apiGet } from '@/shared/services/apiClient';
+
 import PlaceReviews from './components/PlaceReviews';
 import {
   addReview,
@@ -10,6 +12,10 @@ import {
   STORAGE_KEY,
   validate,
 } from './services/localReviews';
+
+jest.mock('@/shared/services/apiClient', () => ({ apiGet: jest.fn() }));
+
+beforeEach(() => apiGet.mockResolvedValue({ results: [], count: 0, average: null }));
 
 const good = { rating: 4, text: 'Muy tranquilo y limpio.', alias: '' };
 
@@ -52,6 +58,18 @@ describe('localReviews', () => {
     expect(loadReviews('osm:node/1')).toEqual([]);
     window.localStorage.setItem(STORAGE_KEY, 'no es json');
     expect(loadReviews('osm:node/1')).toEqual([]);
+  });
+});
+
+describe('reseñas del servidor', () => {
+  it('las muestra con su fuente y no promedia las DEMO', async () => {
+    const base = { place_id: 'osm:node/1', author_alias: 'Equipo', date: '2026-12-01' };
+    apiGet.mockResolvedValue({
+      results: [{ ...base, id: 'd', rating: 1, text: 'Ejemplo.', source: 'x', is_demo: true }],
+    });
+    render(<PlaceReviews placeId="osm:node/1" />);
+    expect(await screen.findByText(/Fuente: DEMO/)).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('sin promedio');
   });
 });
 

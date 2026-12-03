@@ -18,11 +18,14 @@ export default function ReviewList({ reviews }) {
   if (!reviews.length) {
     return <Typography>Todavía no hay reseñas de este hospedaje.</Typography>;
   }
-  const mean = average(reviews).toLocaleString('es-CO', { maximumFractionDigits: 1 });
+  const counted = reviews.filter((review) => !review.is_demo).length;
+  const mean = average(reviews)?.toLocaleString('es-CO', { maximumFractionDigits: 1 });
   return (
     <>
       <Typography role="status">
-        Promedio: {mean} de 5 ({reviews.length === 1 ? '1 reseña' : `${reviews.length} reseñas`})
+        {mean
+          ? `Promedio: ${mean} de 5 (${counted === 1 ? '1 reseña' : `${counted} reseñas`})`
+          : 'Solo hay reseñas DEMO, sin promedio.'}
       </Typography>
       <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0 }}>
         {reviews.map((review) => (

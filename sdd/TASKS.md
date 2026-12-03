@@ -106,7 +106,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RF-11, RN-07, NN-09 · **Módulo:** `reviews` · **Archivos:** `BE/data/seed/reviews_seed.json`, `BE/apps/reviews/services/seed_reader.py`, `BE/apps/reviews/{models,views,urls}.py`
 **Actividades:** definir esquema con `source` e `is_demo`; cargar reseñas propias del equipo o con licencia abierta (DEMO si no); calcular promedio; exponer `places/{id}/reviews/`.
 **Finalización:** toda reseña tiene `source`; las de prueba están rotuladas DEMO.
-**Evidencia:** prueba de validación del esquema · **Responsable:** Vladimir Durango Vargas · **Estado:** Pendiente
+**Evidencia:** prueba de validación del esquema · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
 
 ### T13. Recommender: ML-01 por contenido
 **Objetivo:** lugares similares y recomendaciones por intereses.
@@ -178,7 +178,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RF-08, RF-09, RF-14 · **Archivos:** `FE/features/places/components/{PlaceCard,PlaceDetail,MunicipalityTabs,FreshnessBadge}.jsx`, `FE/features/places/hooks/usePlaces.js`
 **Actividades:** `PlaceCard` con precio «Estimado», puntaje, fuente y vigencia; panel lateral y hoja inferior en móvil; 7 pestañas; estados vacío/error.
 **Finalización:** CA-03 y CA-06 se cumplen para Medellín.
-**Evidencia:** captura y CP-08, CP-09 · **Responsable:** Vladimir Durango Vargas · **Estado:** En revisión
+**Evidencia:** captura y CP-08, CP-09 · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
 
 ### T23. Culture: cultura, platos y clima
 **Objetivo:** pestañas Cultura, Gastronomía y Clima.
@@ -199,7 +199,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RF-12, RN-06 · **Archivos:** `FE/features/budget/components/{BudgetForm,BudgetBreakdown}.jsx`, `FE/features/budget/hooks/useBudget.js`
 **Actividades:** campos de días, personas y nivel con validación; llamar a `budget/estimate/`; mostrar rango y desglose «Estimado» en COP.
 **Finalización:** CP-12 se cumple.
-**Evidencia:** captura y prueba de validación · **Responsable:** Vladimir Durango Vargas · **Estado:** Pendiente
+**Evidencia:** captura y prueba de validación · **Responsable:** Vladimir Durango Vargas · **Estado:** En revisión
 
 ### T26. Integración: recomendaciones, respaldo sin WebGL y errores
 **Objetivo:** flujo completo de punta a punta y degradación elegante.
@@ -270,9 +270,9 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 | T09 | Places: refresco en vivo | 2 | En revisión | CP-14 y límites probados con Overpass simulado; falta ver una respuesta en vivo real |
 | T10 | Culture: cultura y platos | 2 | Completada | Prueba de los 125 municipios; platos de todo Antioquia (sin distinción por subregión) |
 | T11 | Geodata: clima y ficha | 2 | Completada | Pruebas con respuesta simulada OK y consulta real de Medellín; local, sin subir |
-| T12 | Reviews: semilla | 2 | Pendiente | — |
+| T12 | Reviews: semilla | 2 | Completada | Pruebas del esquema y `places/{id}/reviews/`; lista vacía por decisión del responsable |
 | T13 | ML-01 por contenido | 2 | Completada | CA-09 probada; `train_models`: 4275 lugares |
-| T14 | ML-02 tarifas y presupuesto | 2 | Bloqueada | Camino 1 aprobado: reunir 30 filas de alojamiento comparables y medir antes de rehacer las 100 |
+| T14 | ML-02 tarifas y presupuesto | 2 | Bloqueada | Camino 1 aprobado: reunir 30 filas de alojamiento comparables y medir antes de rehacer las 100; `budget/estimate/` ya responde sin alojamiento (D-30) |
 | T15 | Shared: API, estado, UI | 3 | Completada | Jest 20 pruebas; lint y build; contraste AA y detector de Impeccable sin hallazgos |
 | T16 | Home | 3 | Completada | CP-01 con prueba; capturas 1440, 390 y 360 px; auditoría 16/20 |
 | T17 | Map3d: escena y terreno | 3 | Completada | CP-02 local con GPU integrada: 1,6 s en computador (backend local); falta medir en producción (T29) |
@@ -280,10 +280,10 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 | T19 | Map3d: selección | 3 | Completada | Pruebas de geo y selección; CP-04 con clic en Medellín en Chrome; la ficha es de T23 y la elección por teclado llega con el buscador |
 | T20 | Map3d: marcadores y capas | 3 | Completada | CP-05 y CP-15 en Chrome con 4.275 lugares; 60 FPS en GPU integrada (computador); celular solo emulado |
 | T21 | Search: buscador y filtros | 3 | En revisión | CP-06, CP-07 y CA-04 en Chrome; CA-05 pendiente: sin precios estimados (T14) ni tarjetas (T22) |
-| T22 | Places: tarjetas y ficha | 3 | En revisión | CA-06, CP-08 y CP-09 en Chrome; CA-03 parcial: falta presupuesto; precios «aún no disponible» hasta T14 |
+| T22 | Places: tarjetas y ficha | 3 | Completada | CA-03, CA-06, CP-08 y CP-09 en Chrome; precios «aún no disponible» hasta T14 |
 | T23 | Culture: UI | 3 | Completada | CP-10 y clima en vivo en Chrome para Medellín (computador y celular emulado); el navegador solo contacta nuestros dominios |
 | T24 | Reviews: UI | 3 | Completada | Pruebas de localReviews (incluido almacenamiento bloqueado) y CP-11 en Chrome; faltan las reseñas del servidor (T12) |
-| T25 | Budget: UI | 3 | Pendiente | — |
+| T25 | Budget: UI | 3 | En revisión | CP-12 en Chrome y prueba de validación; el desglose no incluye alojamiento (T14) |
 | T26 | Integración y respaldos | 3 | Pendiente | — |
 | T27 | Pruebas backend | 4 | Pendiente | — |
 | T28 | Pruebas frontend | 4 | Pendiente | — |
