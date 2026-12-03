@@ -136,7 +136,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RF-01, RN-08 · **Archivos:** `FE/features/home/pages/HomePage.jsx`, `FE/features/home/components/*`, `FE/app/page.jsx`
 **Actividades:** hero y lema; 3 pasos y qué incluye; atribuciones; botón «Explorar el mapa 3D»; diseño responsive.
 **Finalización:** CP-01 se cumple en escritorio y móvil.
-**Evidencia:** capturas · **Responsable:** Vladimir Durango Vargas · **Estado:** Pendiente
+**Evidencia:** capturas · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
 
 ### T17. Map3d: escena y terreno con relieve real
 **Objetivo:** escena Three.js con terreno de `terrain/` y subregiones coloreadas.
@@ -274,7 +274,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 | T13 | ML-01 por contenido | 2 | Completada | CA-09 probada; `train_models`: 4275 lugares |
 | T14 | ML-02 tarifas y presupuesto | 2 | Bloqueada | Camino 1 aprobado: reunir 30 filas de alojamiento comparables y medir antes de rehacer las 100 |
 | T15 | Shared: API, estado, UI | 3 | Completada | Jest 20 pruebas; lint y build; contraste AA y detector de Impeccable sin hallazgos |
-| T16 | Home | 3 | Pendiente | — |
+| T16 | Home | 3 | Completada | CP-01 con prueba; capturas 1440, 390 y 360 px; auditoría 16/20 |
 | T17 | Map3d: escena y terreno | 3 | Pendiente | — |
 | T18 | Map3d: cámara | 3 | Pendiente | — |
 | T19 | Map3d: selección | 3 | Pendiente | — |
