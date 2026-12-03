@@ -78,7 +78,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RF-05, RF-07, RF-08, RF-14, RN-05, RN-09 · **Módulo:** `places` · **Archivos:** `BE/apps/places/services/{overpass_pois,freshness,filters}.py`, `…/management/commands/build_places.py`, `BE/apps/places/{models,views,urls}.py`
 **Actividades:** consultar API-01 por subregión; limpiar y deduplicar con pandas; descartar cerrados y calcular `freshness` y `score`; implementar filtros y `view=map|card` con paginación; validar parámetros.
 **Finalización:** ningún lugar con etiquetas de cierre en `places.json`; los filtros combinados devuelven resultados correctos.
-**Evidencia:** pruebas de `freshness` y `filters` · **Responsable:** Vladimir Durango Vargas · **Estado:** Bloqueada
+**Evidencia:** pruebas de `freshness` y `filters` · **Responsable:** Vladimir Durango Vargas · **Estado:** En revisión
 
 ### T09. Places: refresco en vivo con respaldo
 **Objetivo:** actualizar lugares de un municipio desde Overpass sin romper los límites de uso.
@@ -99,7 +99,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RF-09 · **Módulo:** `geodata` · **Archivos:** `BE/apps/geodata/services/weather.py`, `BE/apps/geodata/views.py`
 **Actividades:** consumir API-03 por centroide con caché 1 h; construir `municipalities/{id}/` con conteos; incluir atribución CC BY 4.0.
 **Finalización:** la ficha de Medellín devuelve clima y conteos.
-**Evidencia:** prueba con respuesta simulada · **Responsable:** Vladimir Durango Vargas · **Estado:** Pendiente
+**Evidencia:** prueba con respuesta simulada · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
 
 ### T12. Reviews: reseñas semilla
 **Objetivo:** reseñas de hospedajes con fuente y promedio.
@@ -266,10 +266,10 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 | T05 | Esqueleto frontend y Vercel | 1 | Completada | https://carriel-3d-two.vercel.app: `/` y `/mapa` cargan; otra ruta vuelve a `/` |
 | T06 | Geodata: límites | 2 | Completada | 125 municipios, 9 subregiones, 317 KB comprimidos; en `develop` |
 | T07 | Geodata: terreno | 2 | Completada | Rejilla 256×256, 175 KB, −507 a 3785 m; en `develop` |
-| T08 | Places: ETL y filtros | 2 | Bloqueada | Código en rama local; Control de aplicaciones de Windows bloquea pandas. Además requiere T14 |
+| T08 | Places: ETL y filtros | 2 | En revisión | 4275 lugares; pruebas OK en Linux (Actions). Falta precio (T14) para cerrar |
 | T09 | Places: refresco en vivo | 2 | Pendiente | — |
 | T10 | Culture: cultura y platos | 2 | Pendiente | — |
-| T11 | Geodata: clima y ficha | 2 | Pendiente | — |
+| T11 | Geodata: clima y ficha | 2 | Completada | Pruebas con respuesta simulada OK y consulta real de Medellín; local, sin subir |
 | T12 | Reviews: semilla | 2 | Pendiente | — |
 | T13 | ML-01 por contenido | 2 | Pendiente | — |
 | T14 | ML-02 tarifas y presupuesto | 2 | Pendiente | — |
