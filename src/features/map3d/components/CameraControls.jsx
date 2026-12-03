@@ -16,7 +16,7 @@ const BUTTONS = [
 ];
 
 /** Alternativa con botones a los gestos de arrastre y pellizco. */
-export default function CameraControls({ onCommand }) {
+export default function CameraControls({ onCommand, children }) {
   return (
     <Box
       role="group"
@@ -35,6 +35,11 @@ export default function CameraControls({ onCommand }) {
         borderColor: 'divider',
         borderRadius: 1,
         maxWidth: 'calc(100% - 16px)',
+        // En celular, «Reiniciar» y «Capas» quedan solo con ícono; su nombre sigue accesible.
+        '@media (max-width: 599.95px)': {
+          '& .MuiButton-root': { minWidth: 44, width: 44, height: 44, p: 0, fontSize: 0 },
+          '& .MuiButton-startIcon': { m: 0, '& > *': { fontSize: 24 } },
+        },
       }}
     >
       {BUTTONS.map(([label, Icon, action]) => (
@@ -57,6 +62,7 @@ export default function CameraControls({ onCommand }) {
       <Button startIcon={<ZoomOutMapIcon />} onClick={() => onCommand((rig) => rig.reset())}>
         Reiniciar
       </Button>
+      {children}
     </Box>
   );
 }

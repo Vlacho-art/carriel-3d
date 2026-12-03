@@ -1,17 +1,17 @@
 'use client';
 
 import Box from '@mui/material/Box';
-import LinearProgress from '@mui/material/LinearProgress';
-import Typography from '@mui/material/Typography';
 import { useRef, useState } from 'react';
 
-import EmptyState from '@/shared/components/EmptyState';
-import ErrorState from '@/shared/components/ErrorState';
 import { useMapState } from '@/shared/contexts/MapStateContext';
 import { useApi } from '@/shared/hooks/useApi';
 
+import { useMapPlaces } from '../hooks/useMapPlaces';
+import { useStoredLayers } from '../hooks/useStoredLayers';
 import { useThreeScene } from '../hooks/useThreeScene';
 import CameraControls from './CameraControls';
+import LayersPanel from './LayersPanel';
+import MapStatus, { PlacesStatus } from './MapStatus';
 import MunicipalityPanel from './MunicipalityPanel';
 
 export const MAP_HELP =
@@ -20,14 +20,6 @@ export const MAP_HELP =
   'Q y E para girar, W y S para inclinar, R para reiniciar. Toca un municipio para elegirlo.';
 
 const DAY = 24 * 60 * 60 * 1000;
-
-function Overlay({ children }) {
-  return (
-    <Box sx={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', p: 2 }}>
-      <Box sx={{ width: 'min(420px, 100%)', bgcolor: 'background.paper' }}>{children}</Box>
-    </Box>
-  );
-}
 
 /** Mapa 3D con relieve real y las nueve subregiones (RF-02). */
 export default function MapCanvas() {
@@ -38,6 +30,8 @@ export default function MapCanvas() {
   const [selected, setSelected] = useState(null);
   const { state, dispatch } = useMapState();
   const select = (id) => dispatch({ type: 'selectMunicipality', id });
+  const places = useMapPlaces(state);
+  useStoredLayers(state.layers, dispatch);
 
   /** El nombre sigue al cursor sin volver a renderizar React. */
   const showName = (found, x, y) => {
@@ -52,6 +46,8 @@ export default function MapCanvas() {
 
   const { status, command } = useThreeScene(containerRef, terrain.data, boundaries.data, {
     selectedId: state.municipalityId,
+    layers: state.layers,
+    places: places.places,
     onSelect: (found) => {
       setSelected(found);
       select(found.id);
@@ -108,39 +104,18 @@ export default function MapCanvas() {
       <div aria-live="polite">
         {panel && <MunicipalityPanel municipality={panel} onClose={close} />}
       </div>
-      {status === 'ready' && <CameraControls onCommand={command} />}
-      {failed.length > 0 && (
-        <Overlay>
-          <ErrorState
-            message={failed[0].error.message}
-            onRetry={() => failed.forEach((query) => query.retry())}
-          />
-        </Overlay>
-      )}
-      {status === 'unsupported' && (
-        <Overlay>
-          <EmptyState title="No pudimos mostrar el mapa 3D">
-            Tu navegador no tiene WebGL activo. Prueba con una versión reciente de Chrome, Edge,
-            Firefox o Safari.
-          </EmptyState>
-        </Overlay>
-      )}
-      {failed.length === 0 && status === 'waiting' && (
-        <Overlay>
-          <Box sx={{ p: 3 }}>
-            <Typography id="cargando-mapa">Cargando el relieve de Antioquia…</Typography>
-            <LinearProgress
-              aria-labelledby="cargando-mapa"
-              variant="determinate"
-              value={(steps / 3) * 100}
-              sx={{ mt: 2 }}
+      {status === 'ready' && (
+        <>
+          <CameraControls onCommand={command}>
+            <LayersPanel
+              layers={state.layers}
+              onToggle={(name) => dispatch({ type: 'toggleLayer', name })}
             />
-            <Typography variant="body2" sx={{ mt: 1, color: 'text.secondary' }}>
-              La primera visita puede tardar hasta un minuto mientras despierta el servidor.
-            </Typography>
-          </Box>
-        </Overlay>
+          </CameraControls>
+          <PlacesStatus {...places} hidden={!state.layers.markers} />
+        </>
       )}
+      <MapStatus failed={failed} status={status} steps={steps} />
     </Box>
   );
 }
