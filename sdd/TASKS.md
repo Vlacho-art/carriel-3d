@@ -157,7 +157,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RF-04 · **Archivos:** `FE/features/map3d/engine/{picking,geo}.js`, `FE/features/map3d/hooks/useMapSelection.js`
 **Actividades:** raycast sobre el terreno; convertir a lat/lon; punto en polígono; resaltar repintando la textura; emitir el municipio al contexto; pasar el cursor muestra el nombre.
 **Finalización:** clic en Medellín abre su panel (CP-04).
-**Evidencia:** pruebas de `geo.js` y captura · **Responsable:** Vladimir Durango Vargas · **Estado:** Pendiente
+**Evidencia:** pruebas de `geo.js` y captura · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
 
 ### T20. Map3d: marcadores, agrupación y capas
 **Objetivo:** marcadores por tipo y control de capas.
@@ -277,7 +277,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 | T16 | Home | 3 | Completada | CP-01 con prueba; capturas 1440, 390 y 360 px; auditoría 16/20 |
 | T17 | Map3d: escena y terreno | 3 | Completada | CP-02 local con GPU integrada: 1,6 s en computador (backend local); falta medir en producción (T29) |
 | T18 | Map3d: cámara | 3 | Completada | CP-03 en Chrome (arrastre, rueda, flechas, pellizco emulado, «Reiniciar»), 60 FPS en GPU integrada; falta celular real |
-| T19 | Map3d: selección | 3 | Pendiente | — |
+| T19 | Map3d: selección | 3 | Completada | Pruebas de geo y selección; CP-04 con clic en Medellín en Chrome; la ficha es de T23 y la elección por teclado llega con el buscador |
 | T20 | Map3d: marcadores y capas | 3 | Pendiente | — |
 | T21 | Search: buscador y filtros | 3 | Pendiente | — |
 | T22 | Places: tarjetas y ficha | 3 | Pendiente | — |
