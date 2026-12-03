@@ -12,7 +12,6 @@ import { useThreeScene } from '../hooks/useThreeScene';
 import CameraControls from './CameraControls';
 import LayersPanel from './LayersPanel';
 import MapStatus, { PlacesStatus } from './MapStatus';
-import MunicipalityPanel from './MunicipalityPanel';
 
 export const MAP_HELP =
   'Mapa 3D de Antioquia con sus nueve subregiones. Arrastra para girar; con Mayúsculas o el ' +
@@ -53,22 +52,19 @@ export default function MapCanvas() {
     onSelect: (found) => select(found.id),
     onHover: showName,
   });
-  const close = () => {
-    select(null);
-    containerRef.current?.focus();
-  };
-  // Sale de los límites: el municipio puede venir de un clic, del buscador o de la URL.
-  const panel = boundaries.data?.features.find(
-    ({ properties }) =>
-      properties.kind === 'municipality' && properties.id === state.municipalityId,
-  )?.properties;
   const failed = [terrain, boundaries].filter((query) => query.status === 'error');
   const steps = [terrain.data, boundaries.data, status === 'ready'].filter(Boolean).length;
 
   return (
     <Box
-      sx={{ position: 'relative', flex: 1, minHeight: { xs: 360, md: 520 } }}
-      onKeyDown={(event) => event.key === 'Escape' && panel && close()}
+      sx={{
+        position: 'relative',
+        flex: { md: 1 },
+        minWidth: 0,
+        height: { xs: '45dvh', md: 'auto' },
+        minHeight: 300,
+      }}
+      onKeyDown={(event) => event.key === 'Escape' && state.municipalityId && select(null)}
     >
       <Box
         ref={containerRef}
@@ -104,9 +100,6 @@ export default function MapCanvas() {
           '&[hidden]': { display: 'none' },
         }}
       />
-      <div aria-live="polite">
-        {panel && <MunicipalityPanel municipality={panel} place={place.data} onClose={close} />}
-      </div>
       {status === 'ready' && (
         <>
           <CameraControls onCommand={command}>
