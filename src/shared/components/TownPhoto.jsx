@@ -2,7 +2,6 @@
 
 import ImageNotSupportedOutlinedIcon from '@mui/icons-material/ImageNotSupportedOutlined';
 import Box from '@mui/material/Box';
-import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 import { useState } from 'react';
 
@@ -11,7 +10,7 @@ import data from '@/shared/data/municipalityPhotos.json';
 const muted = { color: 'text.secondary' };
 
 /**
- * Foto libre de un municipio, alojada en nuestro sitio (RF-18), con su crédito.
+ * Foto libre de un municipio, alojada en nuestro sitio (RF-18). El crédito está en «Créditos de fotos».
  * `note` aclara que es del municipio cuando acompaña a un lugar sin foto propia.
  */
 export default function TownPhoto({ id, name, height = 160, note }) {
@@ -39,13 +38,11 @@ export default function TownPhoto({ id, name, height = 160, note }) {
         onError={() => setBroken(id)}
         sx={{ ...frame, objectFit: 'cover' }}
       />
-      <Typography component="figcaption" variant="body2" sx={{ ...muted, px: 0.5 }}>
-        {note && `${note} `}
-        {photo.author}, {photo.license},{' '}
-        <Link href={photo.photo_url} target="_blank" rel="noopener noreferrer">
-          Wikimedia Commons
-        </Link>
-      </Typography>
+      {note && (
+        <Typography component="figcaption" variant="body2" sx={{ ...muted, px: 0.5 }}>
+          {note}
+        </Typography>
+      )}
     </Box>
   );
 }

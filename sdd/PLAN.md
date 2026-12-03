@@ -272,7 +272,10 @@ Entrada del usuario → validación de parámetros en la vista → servicio lee 
 | D-35 | Fotos del resto: archivos libres de Wikimedia Commons enlazados desde OSM (`build_photos`). Toda foto se sirve por `photos/<clave>/` del backend, sin guardarla en Git | P2 y CA-11 | 03/12/2026 |
 | D-36 | Se retiran los moteles. Opción A del responsable: las 100 filas de alojamiento se conservan para CA-10 y la regla de 3 a 5 por subregión es la selección destacada de la interfaz | Pedido del responsable | 03/12/2026 |
 | D-37 | Una foto libre por municipio (imagen principal de Wikidata), revisada a ojo y guardada en `public/municipios/` | No depende de terceros durante la demostración; los lugares casi no tienen fotos libres | 03/12/2026 |
-| D-38 | El carrusel avanza cada 5 s; se detiene con cursor, foco, toque o botón «Pausar», y con movimiento reducido empieza detenido | Pedido del responsable y WCAG 2.2.2 | 03/12/2026 |
+| D-38 | El carrusel avanza cada 4 s, sin botones ni barra; se detiene con cursor, foco o dedo, y con movimiento reducido no avanza y muestra todas las tarjetas | Pedido del responsable. **Se aparta de WCAG 2.2.2**, que pide un control para detenerlo | 03/12/2026 |
+| D-39 | Platos e imágenes por categoría: archivos libres de Commons elegidos a mano (`data/seed/gallery.json`), alojados en `public/galeria/`; créditos reunidos y plegados | Casi ningún lugar tiene foto libre propia | 03/12/2026 |
+| D-40 | Se retira la reseña propia; la calificación sale de `featured.json` solo para lugares emparejados con el catálogo | Pedido del responsable; sin gastar más cuota | 03/12/2026 |
+| D-41 | El mapa no muestra pantalla de carga: aviso pequeño en una esquina, y Inicio pide antes relieve y límites | Pedido del responsable | 03/12/2026 |
 
 ## 17. Resultado esperado
 

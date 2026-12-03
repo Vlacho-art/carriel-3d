@@ -4,20 +4,20 @@ import Typography from '@mui/material/Typography';
 
 import { formatDate } from '@/shared/utils/format';
 
-import { average } from '../services/localReviews';
+/** Promedio sin contar las reseñas DEMO; null si no queda ninguna. */
+function average(reviews) {
+  const real = reviews.filter((review) => !review.is_demo);
+  return real.length ? real.reduce((sum, review) => sum + review.rating, 0) / real.length : null;
+}
 
 const stars = (value) => `${value} de 5 estrellas`;
 
 function origin(review) {
-  if (review.is_demo) return 'DEMO';
-  return review.source === 'local' ? 'local, solo en este navegador' : review.source;
+  return review.is_demo ? 'DEMO' : review.source;
 }
 
 /** Reseñas con promedio; cada una dice de dónde viene (RN-07). */
 export default function ReviewList({ reviews }) {
-  if (!reviews.length) {
-    return <Typography>Todavía no hay reseñas de este hospedaje.</Typography>;
-  }
   const counted = reviews.filter((review) => !review.is_demo).length;
   const mean = average(reviews)?.toLocaleString('es-CO', { maximumFractionDigits: 1 });
   return (

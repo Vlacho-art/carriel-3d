@@ -1,106 +1,67 @@
 'use client';
 
-import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
-import ChevronRightIcon from '@mui/icons-material/ChevronRight';
-import PauseIcon from '@mui/icons-material/Pause';
-import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
-import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-import Image from 'next/image';
 import { useRef } from 'react';
 
-import { landmarks } from '../places';
-import PlaceText from './PlaceText';
+import { emblems } from '../places';
+import PhotoTile from './PhotoTile';
 import { useAutoplay } from './useAutoplay';
 
-const arrow = {
-  width: 48,
-  height: 48,
-  border: 2,
-  borderColor: 'primary.main',
-  color: 'primary.main',
-  '&:active': { transform: 'scale(0.97)' },
-  '&.Mui-focusVisible': { outline: '3px solid', outlineColor: 'primary.main', outlineOffset: 2 },
-};
-
-/** Carrusel de lugares emblemáticos (RF-16): avanza solo y la persona puede detenerlo. */
+/** Carrusel que avanza solo (RF-16). Se detiene con el cursor, el foco o el dedo encima. */
 export default function EmblemCarousel() {
   const trackRef = useRef(null);
-  const { playing, setPlaying, setHeld, move } = useAutoplay(trackRef);
-
-  // Con teclado salta sin animar. Moverlo a mano detiene el avance.
-  const step = (direction, event) => {
-    setPlaying(false);
-    move(direction, event.detail !== 0);
-  };
+  const setHeld = useAutoplay(trackRef);
+  const hold = () => setHeld(true);
+  const release = () => setHeld(false);
 
   return (
-    <Box component="section" aria-labelledby="emblematicos" sx={{ py: { xs: 4, md: 5 } }}>
+    <Box component="section" aria-labelledby="emblematicos" sx={{ py: { xs: 5, md: 7 } }}>
       <Container maxWidth="lg">
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap' }}>
-          <Typography id="emblematicos" variant="h2" sx={{ flex: 1 }}>
-            Lugares emblemáticos
-          </Typography>
-          <IconButton
-            aria-label={playing ? 'Pausar el carrusel' : 'Reanudar el carrusel'}
-            onClick={() => setPlaying(!playing)}
-            sx={arrow}
-          >
-            {playing ? <PauseIcon /> : <PlayArrowIcon />}
-          </IconButton>
-          <IconButton aria-label="Lugar anterior" onClick={(e) => step(-1, e)} sx={arrow}>
-            <ChevronLeftIcon />
-          </IconButton>
-          <IconButton aria-label="Lugar siguiente" onClick={(e) => step(1, e)} sx={arrow}>
-            <ChevronRightIcon />
-          </IconButton>
-        </Box>
+        <Typography id="emblematicos" variant="h2" sx={{ mb: 3 }}>
+          Lugares emblemáticos
+        </Typography>
         <Box
           component="ul"
           ref={trackRef}
-          onMouseEnter={() => setHeld(true)}
-          onMouseLeave={() => setHeld(false)}
-          onFocus={() => setHeld(true)}
-          onBlur={() => setHeld(false)}
-          onTouchStart={() => setPlaying(false)}
-          tabIndex={0}
-          aria-label="Carrusel de lugares emblemáticos; desplázalo con las flechas"
+          aria-label="Carrusel de lugares emblemáticos"
+          onMouseEnter={hold}
+          onMouseLeave={release}
+          onFocus={hold}
+          onBlur={release}
+          onTouchStart={hold}
+          onTouchEnd={release}
           sx={{
             display: 'flex',
-            gap: 3,
+            gap: 2.5,
             m: 0,
-            mt: 3,
-            p: 0,
-            pb: 2,
+            p: 0.5,
             listStyle: 'none',
             overflowX: 'auto',
             scrollSnapType: 'x mandatory',
+            scrollbarWidth: 'none',
+            '&::-webkit-scrollbar': { display: 'none' },
+            // Sin movimiento automático ni barra, se muestran todas a la vez.
+            '@media (prefers-reduced-motion: reduce)': { flexWrap: 'wrap' },
           }}
         >
-          {landmarks.map((place) => (
+          {emblems.map((place) => (
             <Box
               component="li"
               key={place.id}
-              sx={{ flex: { xs: '0 0 88%', md: '0 0 62%' }, scrollSnapAlign: 'start' }}
+              sx={{
+                flex: { xs: '0 0 80%', sm: '0 0 45%', md: '0 0 31%' },
+                scrollSnapAlign: 'start',
+              }}
             >
-              <Box
-                sx={{
-                  position: 'relative',
-                  aspectRatio: { xs: '4 / 3', md: '16 / 10' },
-                  border: '6px double',
-                }}
-              >
-                <Image
-                  src={place.image}
-                  alt={place.name}
-                  fill
-                  sizes="(max-width: 900px) 88vw, 700px"
-                  style={{ objectFit: 'cover' }}
-                />
-              </Box>
-              <PlaceText place={place} />
+              <PhotoTile
+                href={`/mapa?m=${place.municipality_id}`}
+                image={place.image}
+                name={place.name}
+                text={place.description}
+                sizes="(max-width: 600px) 80vw, (max-width: 900px) 45vw, 360px"
+              />
             </Box>
           ))}
         </Box>

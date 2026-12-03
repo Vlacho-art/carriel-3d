@@ -2,44 +2,55 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
+import Image from 'next/image';
 
 import LinkButton from '@/shared/components/LinkButton';
 
-import AntioquiaMap from './AntioquiaMap';
-
+/** Portada: una foto grande, para qué sirve y la entrada al mapa. */
 export default function Hero() {
   return (
-    <Container
-      maxWidth="lg"
+    <Box
       sx={{
-        display: 'grid',
-        gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 6fr) minmax(0, 5fr)' },
-        gap: { xs: 5, md: 8 },
-        alignItems: 'center',
-        py: { xs: 4, md: 5 },
+        position: 'relative',
+        minHeight: { xs: '70dvh', md: '76dvh' },
+        display: 'flex',
+        alignItems: 'flex-end',
+        color: 'common.white',
       }}
     >
-      <Box>
-        <Typography variant="h1">Antioquia, puerta por puerta</Typography>
-        <Typography sx={{ mt: 3, maxWidth: '48ch', fontSize: '1.25rem' }}>
-          Carriel 3D es un atlas turístico en 3D para planear un viaje por Antioquia.
+      <Image
+        src="/emblematicos/jardin.webp"
+        alt="El pueblo de Jardín entre montañas verdes"
+        fill
+        preload
+        sizes="100vw"
+        style={{ objectFit: 'cover' }}
+      />
+      <Box
+        sx={{
+          position: 'absolute',
+          inset: 0,
+          background: 'linear-gradient(rgba(10,20,18,0.15) 20%, rgba(10,20,18,0.85))',
+        }}
+      />
+      <Container maxWidth="lg" sx={{ position: 'relative', py: { xs: 5, md: 8 } }}>
+        <Typography variant="h1" sx={{ color: 'inherit' }}>
+          Antioquia, puerta por puerta
         </Typography>
-        <Typography sx={{ mt: 1.5, maxWidth: '54ch' }}>
-          Elige uno de sus 125 municipios y mira dónde dormir, qué visitar, qué hacer, qué comer, su
-          cultura, el clima y un presupuesto estimado. Es un proyecto académico: no vende ni
-          reserva.
+        <Typography sx={{ mt: 2, maxWidth: '44ch', fontSize: '1.25rem' }}>
+          Tu atlas en 3D para planear el viaje: dónde dormir, qué ver, qué hacer y qué comer en 125
+          municipios.
         </Typography>
         <LinkButton
           href="/mapa"
           variant="contained"
           size="large"
           endIcon={<ArrowForwardIcon />}
-          sx={{ mt: 4, minHeight: 52, px: 3.5, fontSize: '1.0625rem' }}
+          sx={{ mt: 3, minHeight: 52, px: 3.5, fontSize: '1.0625rem' }}
         >
           Explorar el mapa 3D
         </LinkButton>
-      </Box>
-      <AntioquiaMap />
-    </Container>
+      </Container>
+    </Box>
   );
 }

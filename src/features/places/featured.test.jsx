@@ -31,25 +31,29 @@ describe('destacados', () => {
         <FeaturedPlaces subregionId="suroeste" type="lodging" onOpen={onOpen} />
       </MapStateProvider>,
     );
-    expect(await screen.findByText(/9 de febrero de 2027/)).toBeInTheDocument();
+    expect(await screen.findByText(/noche del 9 de febrero de 2027/)).toBeInTheDocument();
+    expect(screen.getByText(/517 reseñas/)).toBeInTheDocument();
     expect(screen.getByText(/vía SerpApi/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Ver ficha de Hotel La Casona' }));
     expect(onOpen).toHaveBeenCalledWith('osm:node/1', expect.anything());
   });
 
-  it('usa un respaldo si la foto falla', () => {
-    render(<PlacePhoto src="https://example.com/x.jpg" alt="Foto de X" />);
+  it('si la foto falla usa una ilustrativa rotulada, o dice que no hay', () => {
+    const { rerender } = render(
+      <PlacePhoto src="https://example.com/x.jpg" fallback="/galeria/y.webp" alt="Foto de X" />,
+    );
     fireEvent.error(screen.getByRole('img', { name: 'Foto de X' }));
+    expect(screen.getByText('Imagen ilustrativa')).toBeInTheDocument();
+    rerender(<PlacePhoto alt="" />);
     expect(screen.getByText('Sin foto disponible')).toBeInTheDocument();
   });
 
-  it('muestra la foto del municipio con su crédito, o lo dice si no hay (RF-18)', () => {
+  it('muestra la foto del municipio o lo dice si no hay (RF-18)', () => {
     const { rerender } = render(<TownPhoto id="jardin" name="Jardín" />);
     expect(screen.getByRole('img', { name: 'Vista de Jardín' })).toHaveAttribute(
       'src',
       '/municipios/jardin.webp',
     );
-    expect(screen.getByRole('link', { name: 'Wikimedia Commons' })).toBeInTheDocument();
     rerender(<TownPhoto id="narino" name="Nariño" />);
     expect(screen.getByText('Sin foto disponible')).toBeInTheDocument();
   });

@@ -4,57 +4,36 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
-import TownPhoto from '@/shared/components/TownPhoto';
+import PublicRating from '@/shared/components/PublicRating';
 import { useMapState } from '@/shared/contexts/MapStateContext';
 import { useApi } from '@/shared/hooks/useApi';
 import { apiUrl } from '@/shared/services/apiClient';
-import { formatCop, formatDate } from '@/shared/utils/format';
+import { formatDate } from '@/shared/utils/format';
+import { galleryPhoto } from '@/shared/utils/gallery';
 
 import PlacePhoto from './PlacePhoto';
 
 const muted = { color: 'text.secondary' };
 
-function FeaturedCard({ place, checkIn, onOpen }) {
+function FeaturedCard({ place, index, onOpen }) {
   const { state } = useMapState();
   // Sin ficha propia solo queda ir a su municipio; si ya estamos en él, no hay botón.
   const canOpen = place.place_id || place.municipality_id !== state.municipalityId;
-  const price = formatCop(place.price_cop);
   return (
     <Box component="li" sx={{ flex: '0 0 80%', scrollSnapAlign: 'start', minWidth: 0 }}>
-      {place.image ? (
-        <>
-          <PlacePhoto src={apiUrl(place.image)} alt={`Foto de ${place.name}`} height={140} />
-          {place.photo && (
-            <Typography variant="body2" sx={muted}>
-              Foto: {place.photo.author}, {place.photo.license}, Wikimedia Commons
-            </Typography>
-          )}
-        </>
-      ) : place.municipality_id === state.municipalityId ? (
-        // La foto de este municipio ya está arriba: no se repite en cada tarjeta.
-        <PlacePhoto alt="" height={56} />
-      ) : (
-        <TownPhoto
-          id={place.municipality_id}
-          name={place.municipality_name}
-          height={140}
-          note={`Foto de ${place.municipality_name}, no del lugar.`}
-        />
-      )}
+      <PlacePhoto
+        src={apiUrl(place.image)}
+        fallback={galleryPhoto(place.place_type, index)}
+        alt={`Foto de ${place.name}`}
+        height={140}
+      />
       <Typography variant="h3" component="h4" sx={{ mt: 1, overflowWrap: 'anywhere' }}>
         {place.name}
       </Typography>
       <Typography variant="body2" sx={muted}>
         {place.municipality_name}
-        {place.rating &&
-          ` · ${place.rating.toLocaleString('es-CO', { maximumFractionDigits: 1 })} de 5`}
-        {` · ${place.reviews.toLocaleString('es-CO')} reseñas en Google`}
       </Typography>
-      {price && (
-        <Typography variant="body2">
-          Referencia: {price} la noche del {formatDate(checkIn)}
-        </Typography>
-      )}
+      <PublicRating rating={place} />
       <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1, mt: 1 }}>
         {canOpen && (
           <Button
@@ -103,13 +82,13 @@ export default function FeaturedPlaces({ subregionId, type, onOpen }) {
           py: 1,
         }}
       >
-        {places.map((place) => (
-          <FeaturedCard key={place.name} place={place} checkIn={data.check_in} onOpen={open} />
+        {places.map((place, index) => (
+          <FeaturedCard key={place.name} place={place} index={index} onOpen={open} />
         ))}
       </Box>
       <Typography variant="body2" sx={muted}>
-        Calificaciones y precios de Google (vía SerpApi), consultados el {formatDate(data.as_of)}.
-        Los precios cambian.
+        Google (vía SerpApi), {formatDate(data.as_of)}.
+        {type === 'lodging' && ` Precios de la noche del ${formatDate(data.check_in)}.`}
       </Typography>
     </Box>
   );

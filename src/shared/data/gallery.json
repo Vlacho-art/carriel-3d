@@ -1,0 +1,198 @@
+{
+ "dish-bandeja-paisa": [
+  {
+   "src": "/galeria/dish-bandeja-paisa-0.webp",
+   "author": "Edgar Zuniga Jr.",
+   "license": "CC BY 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Bandeja_Paisa_(Bogot%C3%A1).jpg"
+  }
+ ],
+ "dish-arepa": [
+  {
+   "src": "/galeria/dish-arepa-0.webp",
+   "author": "Fora do Eixo",
+   "license": "CC BY-SA 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Arepas_3.jpg"
+  }
+ ],
+ "dish-sancocho": [
+  {
+   "src": "/galeria/dish-sancocho-0.webp",
+   "author": "Xemenendura",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Sancocho_de_Espinazo.jpg"
+  }
+ ],
+ "dish-mazamorra": [
+  {
+   "src": "/galeria/dish-mazamorra-0.webp",
+   "author": "Futbolero",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Mote_de_queso_con_chicharr%C3%B3n_en_Monter%C3%ADa.jpg"
+  }
+ ],
+ "dish-empanada": [
+  {
+   "src": "/galeria/dish-empanada-0.webp",
+   "author": "Francesc Fort",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Empanada_colombiana.jpg"
+  }
+ ],
+ "dish-morcilla": [
+  {
+   "src": "/galeria/dish-morcilla-0.webp",
+   "author": "Javier Lastras from España/Spain",
+   "license": "CC BY 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Morcilla_de_Burgos_(4006205518).jpg"
+  }
+ ],
+ "dish-chicharron": [
+  {
+   "src": "/galeria/dish-chicharron-0.webp",
+   "author": "Holstein",
+   "license": "CC BY 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Chicharron_paisa.jpg"
+  }
+ ],
+ "lodging": [
+  {
+   "src": "/galeria/lodging-0.webp",
+   "author": "Ridiculopathy",
+   "license": "CC0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Nov2023._The_village_of_Puente_Linda,_Antioquia,_Colombia_07.jpg"
+  },
+  {
+   "src": "/galeria/lodging-1.webp",
+   "author": "XalD",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Hotel_Lago_La_Valdivia,_Jard%C3%ADn_(Antioquia)_-_02.jpg"
+  },
+  {
+   "src": "/galeria/lodging-2.webp",
+   "author": "Kamilokardona",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Vista_norte._Estaci%C3%B3n_del_Ferrocarril_El_Lim%C3%B3n._Antiguo_Hotel_de_El_Lim%C3%B3n._Cisneros_(Antioquia)._Colombia.JPG"
+  },
+  {
+   "src": "/galeria/lodging-3.webp",
+   "author": "laloking97",
+   "license": "CC BY-SA 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Sons%C3%B3n-Hotel_Imperio.jpg"
+  },
+  {
+   "src": "/galeria/lodging-4.webp",
+   "author": "Jhysus",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Finca_cafetera_en_Pitalito,_Huila,_Colombia.jpg"
+  }
+ ],
+ "attraction": [
+  {
+   "src": "/galeria/attraction-0.webp",
+   "author": "Nesper94",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Cascada_en_Alejandr%C3%ADa,_Antioquia,_Colombia.jpg"
+  },
+  {
+   "src": "/galeria/attraction-1.webp",
+   "author": "Hypopyrrhus pyrohypogaster",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Cascada_de_Las_Dantas.jpg"
+  },
+  {
+   "src": "/galeria/attraction-2.webp",
+   "author": "Yeison Medina Medina",
+   "license": "CC BY 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Cascada_Santa_Elena.jpg"
+  },
+  {
+   "src": "/galeria/attraction-5.webp",
+   "author": "Gabriel Illescas",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Guatap%C3%A9_40.jpg"
+  }
+ ],
+ "activity": [
+  {
+   "src": "/galeria/activity-0.webp",
+   "author": "Duvanp6",
+   "license": "CC BY 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Parapente_en_Santa_Fe_de_Antioquia.jpg"
+  },
+  {
+   "src": "/galeria/activity-1.webp",
+   "author": "D.Medin",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Cascada_Principal_De_La_Quebrada_Orobajo.jpg"
+  },
+  {
+   "src": "/galeria/activity-3.webp",
+   "author": "FotosNorteAntioquia",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Cascada_del_r%C3%ADo_Guadalupe_en_Santa_Rosa_de_Osos_(Antioquia).jpg"
+  }
+ ],
+ "restaurant": [
+  {
+   "src": "/galeria/restaurant-0.webp",
+   "author": "Dtarazona",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Bandeja_paisa_30062011.jpg"
+  },
+  {
+   "src": "/galeria/restaurant-1.webp",
+   "author": "Dtarazona",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Bandeja_paisa_del_Chocolos_30062011.jpg"
+  },
+  {
+   "src": "/galeria/restaurant-2.webp",
+   "author": "Jdvillalobos",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Sancocho-hueso.JPG"
+  },
+  {
+   "src": "/galeria/restaurant-3.webp",
+   "author": "Caldobasico",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Empanadas_1.jpg"
+  },
+  {
+   "src": "/galeria/restaurant-5.webp",
+   "author": "Xemenendura",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Ceviche_de_Chicharr%C3%B3n.jpg"
+  }
+ ],
+ "culture": [
+  {
+   "src": "/galeria/culture-1.webp",
+   "author": "Mariaalejandragallego",
+   "license": "CC0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Cuando_pasa_un_silletero,_es_medellin_el_que_pasa.jpg"
+  }
+ ],
+ "weather": [
+  {
+   "src": "/galeria/weather-0.webp",
+   "author": "Diego Tirira from Quito, Ecuador",
+   "license": "CC BY-SA 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:CO_El_Ocaso_(finca_cafetera)_(7)_(17060930100).jpg"
+  },
+  {
+   "src": "/galeria/weather-1.webp",
+   "author": "Diego Tirira from Quito, Ecuador",
+   "license": "CC BY-SA 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:CO_El_Ocaso_(finca_cafetera)_(35)_(17060922100).jpg"
+  }
+ ],
+ "budget": [
+  {
+   "src": "/galeria/budget-0.webp",
+   "author": "Diego Tirira from Quito, Ecuador",
+   "license": "CC BY-SA 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:CO_El_Ocaso_(finca_cafetera)_(33)_(17248479845).jpg"
+  }
+ ]
+}

@@ -39,7 +39,7 @@ describe('tarjeta', () => {
   });
 
   it('no inventa precios ni enlaces', () => {
-    expect(priceText(place)).toBe('Precio estimado: aún no disponible');
+    expect(priceText(place)).toBeNull();
     expect(osmUrl('javascript:alert(1)')).toBeNull();
   });
 });

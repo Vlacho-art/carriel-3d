@@ -36,7 +36,7 @@
 
 | ID | Descripción | Entrada | Resultado |
 |---|---|---|---|
-| RF-01 | Pantalla *Inicio* que explica de qué trata la página y cómo usarla | Visita a `/` | Texto explicativo, qué incluye, botón «Explorar el mapa 3D» |
+| RF-01 | Mostrar la pantalla Inicio con para qué sirve la página y acceso al mapa | Carga de `/` | Portada con foto, una frase y botón «Explorar el mapa 3D» |
 | RF-02 | Cargar el mapa 3D con relieve real y límites de subregiones y municipios | Visita a `/mapa` | Escena 3D interactiva con barra de progreso de carga |
 | RF-03 | Navegar el mapa: rotar, acercar, desplazar (ratón, táctil y teclado) y reiniciar vista | Gestos, teclas o botón | Cámara se mueve con suavidad; «Reiniciar» vuelve a la vista inicial |
 | RF-04 | Seleccionar un municipio (clic en el mapa, lista o buscador) | Clic o elección | Municipio resaltado, cámara vuela hacia él y se abre el panel con su ficha |
@@ -46,7 +46,7 @@
 | RF-08 | Mostrar tarjetas (cards) de lugares con datos esenciales | Municipio o búsqueda | Card con nombre, tipo, municipio, descripción, precio estimado, puntaje y vigencia |
 | RF-09 | Ficha del municipio con pestañas: Hospedaje, Sitios, Actividades, Gastronomía, Cultura, Clima, Presupuesto | Municipio seleccionado | Contenido de cada pestaña en tarjetas; los restaurantes van en «Gastronomía», junto a los platos |
 | RF-10 | Mostrar cultura y platos típicos del municipio o su subregión | Municipio | Resumen cultural con fuente y lista de platos con descripción |
-| RF-11 | Mostrar reseñas de hospedajes con promedio y permitir añadir una reseña propia | Card de hospedaje; formulario | Lista con fuente y fecha; la reseña propia se guarda solo en el navegador |
+| RF-11 | Mostrar, solo para lectura, la calificación, el número de reseñas y el precio público de referencia de un hospedaje | Card y ficha | Con fuente y fecha; sin formulario. Sin dato: «Sin calificaciones públicas disponibles» |
 | RF-12 | Calcular presupuesto estimado del viaje | Municipio, días, personas, nivel | Rango en COP desglosado (alojamiento, comida, actividades, transporte), rotulado «Estimado» |
 | RF-13 | Recomendar lugares similares o según intereses | Lugar o intereses elegidos | Lista de lugares con motivo de la recomendación |
 | RF-14 | Actualizar datos y señalar vigencia; excluir lugares cerrados | Consulta de un municipio | Datos recientes o snapshot con fecha; insignia «Verificar vigencia» cuando aplique |
@@ -54,6 +54,7 @@
 | RF-16 | Mostrar en Inicio un carrusel de lugares emblemáticos y una galería de pueblos | Pantalla Inicio | Fotos reales con autor y licencia, descripción breve con fuente y acceso al mapa |
 | RF-17 | Destacar de 3 a 5 hospedajes y sitios más reseñados de cada subregión y mostrar fotos de los lugares | Panel del municipio (Hospedaje y Sitios) | Hasta 5 por tipo, con fuente y fecha; foto o respaldo «Sin foto disponible». Si la fuente trae menos de 3, se muestran las que haya |
 | RF-18 | Mostrar una foto libre de cada municipio en su panel, y como apoyo rotulado en lugares sin foto propia | Panel del municipio, ficha, destacados | Foto alojada en nuestro sitio con autor y licencia, o «Sin foto disponible» |
+| RF-19 | Mostrar fotos de los platos típicos e imágenes ilustrativas por categoría | Tarjetas y pestañas | Toda imagen que no sea del lugar se rotula «Imagen ilustrativa»; créditos en «Créditos de fotos y textos» |
 
 ## 6. Requisitos no funcionales
 
@@ -138,7 +139,7 @@ El árbol detallado archivo por archivo está en [PLAN.md §5](PLAN.md). No exis
 | FM-03 `search` | Buscador y filtros | Autocompletado, filtros combinables, estado en URL | RF-06, RF-07 |
 | FM-04 `places` | Tarjetas y ficha | Cards, pestañas, recomendaciones, insignias de vigencia | RF-08, RF-09, RF-13, RF-14 |
 | FM-05 `culture` | Cultura y platos | Resumen cultural y lista de platos | RF-10 |
-| FM-06 `reviews` | Reseñas | Lista, promedio, reseña propia local | RF-11 |
+| FM-06 `reviews` | Reseñas | Calificación pública y reseñas publicadas (solo lectura) | RF-11 |
 | FM-07 `budget` | Presupuesto | Formulario y desglose estimado | RF-12 |
 | FM-08 `shared` | Transversal | Cliente API, contextos, tema, atribuciones, estados | RF-14, RF-15 |
 | BM-01 `core` | Infraestructura | Cliente HTTP, caché, errores, salud, página de estado | RF-14 |
@@ -166,13 +167,13 @@ Intereses permitidos: `nature`, `culture`, `gastronomy`, `adventure`, `relax`. E
 
 ## 12. Gestión de estado
 
-**Cambia durante la ejecución:** municipio seleccionado, lugar seleccionado, texto de búsqueda, filtros activos, capas visibles, pestaña de la ficha, estado de carga/error de cada petición, reseñas propias.
+**Cambia durante la ejecución:** municipio seleccionado, lugar seleccionado, texto de búsqueda, filtros activos, capas visibles, pestaña de la ficha, estado de carga/error de cada petición.
 **Cómo se administra:** `React Context + useReducer` (`MapStateContext` en `shared/contexts`); el municipio y los filtros se reflejan en la URL (`/mapa?m=medellin&tipo=lodging`) para compartir; datos remotos con caché en memoria del cliente; reseñas propias y capas en `localStorage`. No se usa Redux (no hay `slices`).
 
 ## 13. Interfaz de usuario
 
 **Tipo de aplicación:** web responsive (escritorio y móvil). Exactamente dos pantallas (NN-03).
-**Pantalla 1 — Inicio (`/`):** nombre y lema; explicación de qué es y cómo se usa en 3 pasos; qué incluye (hospedaje, sitios, actividades, platos, cultura, reseñas, presupuesto); fuentes y atribuciones; acción: botón **«Explorar el mapa 3D»**.
+**Pantalla 1 — Inicio (`/`):** portada con foto, para qué sirve la página y botón **«Explorar el mapa 3D»**; carrusel automático de lugares emblemáticos; galería de pueblos; nota académica, fuentes y créditos plegados.
 **Pantalla 2 — Mapa 3D (`/mapa`):** lienzo 3D a pantalla completa; barra superior con buscador y filtros; panel lateral (en móvil, hoja inferior) con tarjetas y ficha por pestañas; controles de cámara y capas; leyenda de tipos; insignia de frescura de datos; pie de atribuciones; acciones: seleccionar, buscar, filtrar, abrir tarjeta, reiniciar vista, volver a Inicio.
 Los paneles, fichas y ventanas son parte de la pantalla Mapa, no pantallas nuevas. Cualquier otra ruta redirige a `/`.
 
@@ -185,7 +186,7 @@ Abrir `/` → leer la explicación → «Explorar el mapa 3D» → `/mapa` carga
 | Pregunta | Respuesta |
 |---|---|
 | ¿Qué se almacena? | Datos curados (subregiones, gastronomía, cultura de respaldo, reseñas semilla, tarifas de referencia), snapshots procesados (límites, terreno, lugares) y modelos ML entrenados |
-| ¿Dónde? | Servidor: `backend/data/seed/` y `backend/data/processed/` (archivos versionados) + caché en memoria. Cliente: `localStorage` (reseñas propias, capas) |
+| ¿Dónde? | Servidor: `backend/data/seed/` y `backend/data/processed/` (archivos versionados) + caché en memoria. Cliente: `localStorage` (capas) |
 | ¿Cuánto tiempo? | Caché: lugares y límites 24 h; cultura 7 días; clima 1 h. Snapshot: hasta el próximo `build`. `localStorage`: hasta que el usuario lo borre |
 | Base de datos | **No aplica** (NN-01) |
 
@@ -218,7 +219,7 @@ El sistema **NO** debe: usar base de datos (NN-01); mostrar otros departamentos 
 | Parámetro inválido o municipio inexistente | API responde 400/404 con `{"error": {"code", "message"}}`; la UI no se rompe |
 | Terreno no disponible | Malla plana con límites y aviso; el resto sigue funcionando |
 | Municipio sin artículo de Wikipedia | Se usa el texto de `culture_seed.json` rotulado con su fuente |
-| `localStorage` bloqueado o lleno | Las reseñas propias viven solo en la sesión; se avisa al usuario |
+| `localStorage` bloqueado o lleno | La elección de capas vive solo en la sesión |
 
 ## 19. Criterios de aceptación
 
@@ -249,7 +250,7 @@ El sistema **NO** debe: usar base de datos (NN-01); mostrar otros departamentos 
 | CP-08 | RF-08 | Abrir tarjeta de un hospedaje | Muestra nombre, tipo, precio estimado, puntaje y vigencia |
 | CP-09 | RF-09 | Recorrer las 7 pestañas de Medellín | Todas muestran contenido o mensaje de vacío |
 | CP-10 | RF-10 | Pestaña Gastronomía de Medellín | Incluye bandeja paisa con descripción y fuente |
-| CP-11 | RF-11 | Añadir una reseña propia y recargar | La reseña persiste en el navegador y se rotula «local» |
+| CP-11 | RF-11 | Abrir un hospedaje con calificación pública | Muestra calificación, reseñas y fuente; no hay campos para escribir |
 | CP-12 | RF-12 | 3 días, 2 personas, nivel estándar | Rango COP desglosado y rotulado «Estimado» |
 | CP-13 | RF-13 | Pedir similares a un sitio natural | ≥3 resultados con motivo |
 | CP-14 | RF-14 | Simular caída de Overpass | Responde con snapshot y aviso de fecha |
@@ -301,4 +302,5 @@ Al terminar, Carriel 3D abre en una página de bienvenida y, desde ella, en un m
 | 1.4 | 03/12/2026 | RF-16 (carrusel y galería). Excepción a NN-04 para Google Places y Booking. Regla de 3 a 5 establecimientos representativos por subregión (CSV). Decisiones D-31 a D-33 | Vladimir Durango Vargas |
 | 1.5 | 03/12/2026 | RF-17 (destacados y fotos). SerpApi como fuente de enriquecimiento (CONSTITUTION 1.3). Se retiran los moteles. CA-11 precisado. Decisiones D-34 a D-36 | Vladimir Durango Vargas |
 | 1.6 | 03/12/2026 | RF-18 (fotos de municipios). El carrusel de Inicio avanza solo, con pausa. Decisiones D-37 y D-38 | Vladimir Durango Vargas |
+| 1.7 | 03/12/2026 | RF-11 pasa a solo lectura (CP-11). RF-19. Inicio rediseñado (se retiran «cómo se usa» y «cómo leer los datos» de RF-01). Decisiones D-39 a D-41 | Vladimir Durango Vargas |
 | 1.2 | 02/12/2026 | El monorepo se separa en dos repositorios (CONSTITUTION 1.1 §8, PLAN D-19) | Vladimir Durango Vargas |
