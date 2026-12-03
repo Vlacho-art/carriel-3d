@@ -127,6 +127,9 @@ Radio de 4 px en controles. Los tableros son rectos con marco `6px double`.
 - **Buscador y filtros:** franja de papel bajo el encabezado; campo con borde y botón «Filtros (n)»
   con «Limpiar» visible solo si hay filtros. Un filtro sin datos se desactiva y dice por qué.
 
+- **Cultura, platos y clima:** texto de lectura con fuente y licencia justo debajo; platos como
+  desplegables nativos; el pronóstico es una tabla, sin iconografía decorativa.
+
 ## Do's and Don'ts
 
 - Sí: decir con texto lo que falta; el color nunca es la única señal.
