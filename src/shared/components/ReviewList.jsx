@@ -2,7 +2,7 @@ import Box from '@mui/material/Box';
 import Rating from '@mui/material/Rating';
 import Typography from '@mui/material/Typography';
 
-import { formatDate } from '@/shared/utils/format';
+import { formatAgo } from '@/shared/utils/format';
 
 /** Promedio sin contar las reseñas DEMO; null si no queda ninguna. */
 function average(reviews) {
@@ -38,12 +38,18 @@ export default function ReviewList({ reviews }) {
             key={review.id}
             sx={{ py: 1, borderBottom: 1, borderColor: 'divider' }}
           >
-            <Rating value={review.rating} readOnly size="small" getLabelText={stars} />
+            <Typography sx={{ fontWeight: 700 }}>{review.author_alias}</Typography>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+              <Rating value={review.rating} readOnly size="small" getLabelText={stars} />
+              <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+                {formatAgo(review.date)}
+              </Typography>
+            </Box>
             <Typography sx={{ whiteSpace: 'pre-line', overflowWrap: 'anywhere' }}>
               {review.text}
             </Typography>
             <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-              {review.author_alias} · {formatDate(review.date)} · Fuente: {origin(review)}
+              Fuente: {origin(review)}
             </Typography>
           </Box>
         ))}
