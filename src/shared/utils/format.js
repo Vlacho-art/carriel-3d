@@ -18,3 +18,22 @@ export function formatDate(iso) {
     Date.UTC(year, month - 1, day),
   );
 }
+
+const UNITS = [
+  ['year', 365],
+  ['month', 30],
+  ['week', 7],
+  ['day', 1],
+];
+
+/** «hace 3 semanas», contado desde hoy. */
+export function formatAgo(iso, now = Date.now()) {
+  const then = Date.parse(iso ?? '');
+  if (Number.isNaN(then)) return null;
+  const days = Math.max(0, Math.floor((now - then) / 86400000));
+  const [unit, size] = UNITS.find(([, length]) => days >= length) ?? UNITS[3];
+  return new Intl.RelativeTimeFormat('es-CO', { numeric: 'auto' }).format(
+    -Math.floor(days / size),
+    unit,
+  );
+}

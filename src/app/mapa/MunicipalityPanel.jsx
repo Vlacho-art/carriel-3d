@@ -31,9 +31,11 @@ const EXTRAS = {
   ),
 };
 
-// Las reseñas son de hospedajes (RF-11).
+// Opiniones de hoteles y sitios (RF-11).
 const reviewsFor = (place) =>
-  place.place_type === 'lodging' ? <PlaceReviews key={place.id} place={place} /> : null;
+  ['lodging', 'attraction'].includes(place.place_type) ? (
+    <PlaceReviews key={place.id} place={place} />
+  ) : null;
 
 export default function MunicipalityPanel() {
   return <PlacePanel extras={EXTRAS} detailExtra={reviewsFor} />;

@@ -339,3 +339,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 ### T37. Reseñas públicas, hospedaje en el presupuesto y tarjetas limpias
 **Requisitos:** RF-11, RF-12, RF-19 · **Archivos:** `BE/apps/places/services/extras.py`, `BE/apps/recommender/services/lodging.py`, `FE/features/budget/components/LodgingSelect.jsx`
 **Evidencia:** pruebas y capturas · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
+
+### T38. Opiniones públicas visibles en hoteles y sitios
+**Requisitos:** RF-11 · **Archivos:** `BE/apps/places/management/commands/build_reviews.py`, `FE/features/reviews/`, `FE/features/places/components/FeaturedPlaces.jsx`
+**Evidencia:** pruebas y capturas · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
