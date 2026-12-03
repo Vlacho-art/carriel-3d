@@ -3,6 +3,9 @@ import { render, screen } from '@testing-library/react';
 import HomePage from './page';
 import MapRoute from './mapa/page';
 
+// El lienzo 3D necesita WebGL y datos; se prueba aparte.
+jest.mock('@/features/map3d/components/MapCanvas', () => () => null);
+
 describe('rutas base', () => {
   it('Inicio lleva al mapa (CP-01)', () => {
     render(<HomePage />);

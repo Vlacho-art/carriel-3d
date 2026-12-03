@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { apiGet } from '@/shared/services/apiClient';
 
 /** Estado de una consulta al API. Con `path` nulo no consulta. */
-export function useApi(path, params) {
+export function useApi(path, params, { ttl } = {}) {
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState({ key: null });
   const query = JSON.stringify(params ?? {});
@@ -14,12 +14,12 @@ export function useApi(path, params) {
   useEffect(() => {
     if (key === null) return undefined;
     const controller = new AbortController();
-    apiGet(path, { params: JSON.parse(query), signal: controller.signal }).then(
+    apiGet(path, { params: JSON.parse(query), ttl, signal: controller.signal }).then(
       (data) => !controller.signal.aborted && setResult({ key, data }),
       (error) => !controller.signal.aborted && setResult({ key, error }),
     );
     return () => controller.abort();
-  }, [key, path, query]);
+  }, [key, path, query, ttl]);
 
   const retry = useCallback(() => setAttempt((value) => value + 1), []);
   const current = result.key === key ? result : {};
