@@ -113,6 +113,9 @@ Radio de 4 px en controles. Los tableros son rectos con marco `6px double`.
   texto. La cámara se mueve con suavizado también con teclado (continuidad espacial); con
   movimiento reducido salta directo.
 
+- **Municipio elegido:** aclarado, con doble contorno tinta y ocre sobre el terreno; encabezado en
+  un tablero de marco doble del color de su subregión. El nombre sigue al cursor.
+
 ## Do's and Don'ts
 
 - Sí: decir con texto lo que falta; el color nunca es la única señal.
