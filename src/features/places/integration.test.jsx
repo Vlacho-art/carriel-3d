@@ -7,7 +7,7 @@ import { apiGet } from '@/shared/services/apiClient';
 
 import SimilarPlaces from './components/SimilarPlaces';
 
-jest.mock('@/shared/services/apiClient', () => ({ apiGet: jest.fn() }));
+jest.mock('@/shared/services/apiClient', () => ({ apiGet: jest.fn(), apiUrl: (path) => path }));
 
 const results = (count) =>
   Array.from({ length: count }, (_, i) => ({ place_id: `osm:node/${i}`, reason: `Motivo ${i}.` }));

@@ -142,6 +142,9 @@ Radio de 4 px en controles. Los tableros son rectos con marco `6px double`.
 - **Lugares parecidos:** lista bajo la ficha, cada uno con su motivo. **Sin WebGL:** lista de
   municipios por subregión en el lugar del mapa.
 
+- **Destacados:** fila deslizable de tarjetas (con foto libre si la hay) sobre la lista de Hospedaje y Sitios, con fuente
+  y fecha. Sin foto, respaldo bajo que dice «Sin foto disponible».
+
 ## Do's and Don'ts
 
 - Sí: decir con texto lo que falta; el color nunca es la única señal.

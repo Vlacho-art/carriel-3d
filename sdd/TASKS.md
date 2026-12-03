@@ -315,3 +315,10 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Finalización:** toda foto muestra autor, licencia y origen; el navegador solo consulta nuestro sitio.
 **Evidencia:** prueba y capturas · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
 
+### T33. Destacados, fotos y motivos de similitud
+**Objetivo:** mostrar lo más conocido de cada subregión con fotos, sin gastar cuota por visita.
+**Requisitos:** RF-17, RF-13, CA-11 · **Archivos:** `BE/apps/places/services/{serpapi,featured,photos,media}.py`, `FE/features/places/components/{FeaturedPlaces,PlacePhoto}.jsx`
+**Actividades:** carga con caché; fotos libres desde OSM; proxy de fotos; retirar moteles; motivos con categoría, intereses y distancia.
+**Finalización:** ninguna visita consulta SerpApi; el navegador solo habla con el backend.
+**Evidencia:** pruebas y capturas · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
+
