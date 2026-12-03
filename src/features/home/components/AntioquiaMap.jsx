@@ -1,17 +1,7 @@
 import Box from '@mui/material/Box';
 import Image from 'next/image';
 
-const SUBREGIONS = [
-  ['Urabá', '#4a7fc1'],
-  ['Bajo Cauca', '#e2a31b'],
-  ['Norte', '#4f9a84'],
-  ['Nordeste', '#b4342b'],
-  ['Magdalena Medio', '#1f4e9c'],
-  ['Occidente', '#d9793a'],
-  ['Valle de Aburrá', '#14231f'],
-  ['Oriente', '#0f6b5c'],
-  ['Suroeste', '#8c2f3d'],
-];
+import { SUBREGIONS } from '@/shared/styles/colors';
 
 /** Silueta real de los 125 municipios (OpenStreetMap), coloreada por subregión. */
 export default function AntioquiaMap() {
@@ -53,7 +43,7 @@ export default function AntioquiaMap() {
             p: 0,
           }}
         >
-          {SUBREGIONS.map(([name, color]) => (
+          {Object.values(SUBREGIONS).map(([name, color]) => (
             <Box
               component="li"
               key={name}
