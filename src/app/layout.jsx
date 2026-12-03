@@ -2,6 +2,7 @@ import { AppRouterCacheProvider } from '@mui/material-nextjs/v16-appRouter';
 import CssBaseline from '@mui/material/CssBaseline';
 import { ThemeProvider } from '@mui/material/styles';
 
+import AttributionFooter from '@/shared/components/AttributionFooter';
 import theme from '@/shared/styles/theme';
 
 export const metadata = {
@@ -19,6 +20,7 @@ export default function RootLayout({ children }) {
           <ThemeProvider theme={theme}>
             <CssBaseline />
             {children}
+            <AttributionFooter />
           </ThemeProvider>
         </AppRouterCacheProvider>
       </body>
