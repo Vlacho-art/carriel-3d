@@ -143,7 +143,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RF-02, RNF-01 · **Archivos:** `FE/features/map3d/engine/{sceneSetup,terrainMesh,regionTexture,boundaries}.js`, `FE/features/map3d/components/MapCanvas.jsx`, `FE/features/map3d/hooks/useThreeScene.js`
 **Actividades:** montar escena y luces; desplazar la malla con la rejilla; pintar textura de subregiones y límites; barra de progreso; liberar recursos al desmontar.
 **Finalización:** el mapa carga ≤5 s mostrando 9 subregiones y relieve.
-**Evidencia:** captura y medición de tiempo (CP-02) · **Responsable:** Vladimir Durango Vargas · **Estado:** Pendiente
+**Evidencia:** captura y medición de tiempo (CP-02) · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
 
 ### T18. Map3d: cámara y controles
 **Objetivo:** rotar, acercar, desplazar, teclado, táctil, vuelo y reinicio.
@@ -275,7 +275,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 | T14 | ML-02 tarifas y presupuesto | 2 | Bloqueada | Camino 1 aprobado: reunir 30 filas de alojamiento comparables y medir antes de rehacer las 100 |
 | T15 | Shared: API, estado, UI | 3 | Completada | Jest 20 pruebas; lint y build; contraste AA y detector de Impeccable sin hallazgos |
 | T16 | Home | 3 | Completada | CP-01 con prueba; capturas 1440, 390 y 360 px; auditoría 16/20 |
-| T17 | Map3d: escena y terreno | 3 | Pendiente | — |
+| T17 | Map3d: escena y terreno | 3 | Completada | CP-02 local con GPU integrada: 1,6 s en computador (backend local); falta medir en producción (T29) |
 | T18 | Map3d: cámara | 3 | Pendiente | — |
 | T19 | Map3d: selección | 3 | Pendiente | — |
 | T20 | Map3d: marcadores y capas | 3 | Pendiente | — |
