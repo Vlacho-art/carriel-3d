@@ -52,7 +52,7 @@ Definir **cómo** se construye Carriel 3D respetando lo aprobado: qué se hace e
 | `GET municipalities/` · `GET municipalities/{id}/` | Lista ligera · ficha con conteos por tipo | RF-04, RF-09 |
 | `GET municipalities/{id}/weather/` | Clima actual y 7 días | RF-09 |
 | `GET municipalities/{id}/culture/` | `CultureNote` + lista de `Dish` | RF-10 |
-| `GET places/?municipality&type&subregion&q&price_min&price_max&score_min&interests&view=map\|card&page&page_size≤100` | Lugares filtrados (`view=map` = campos mínimos) con `data_status` y `as_of` | RF-05 a RF-08, RF-14 |
+| `GET places/?municipality&type&subregion&q&price_min&price_max&score_min&interests&view=map\|card&page&page_size≤100` (≤2000 con `view=map`) | Lugares filtrados (`view=map` = campos mínimos) con `data_status` y `as_of` | RF-05 a RF-08, RF-14 |
 | `GET places/{id}/` · `GET places/{id}/reviews/` | Detalle · reseñas con promedio | RF-08, RF-11 |
 | `GET places/{id}/similar/` · `GET recommendations/?interests&municipality` | `Recommendation[]` con motivo | RF-13 |
 | `GET budget/estimate/?municipality&days&people&level` | `BudgetEstimate` | RF-12 |
@@ -145,7 +145,7 @@ Entrada del usuario → validación de parámetros en la vista → servicio lee 
 | Tarifas | CSV (≥100 filas con fecha y fuente) | Equipo (`seed/`) | Modelo Ridge `.joblib` |
 
 **Persistencia:** archivos en `data/seed/` y `data/processed/`, caché en memoria (LocMem) y `localStorage`; sin BD (NN-01).
-**Validaciones:** tipos y rangos (`days` 1-30, `people` 1-20, `page_size` ≤100); listas permitidas (`type`, `level`, `interests`); coordenadas dentro del polígono de Antioquia (RN-01); lugar sin nombre o coordenadas se descarta (RN-09); toda fila con `source`.
+**Validaciones:** tipos y rangos (`days` 1-30, `people` 1-20, `page_size` ≤100, o ≤2000 con `view=map`); listas permitidas (`type`, `level`, `interests`); coordenadas dentro del polígono de Antioquia (RN-01); lugar sin nombre o coordenadas se descarta (RN-09); toda fila con `source`.
 
 ## 9. Diseño de interfaz
 
@@ -261,6 +261,8 @@ Entrada del usuario → validación de parámetros en la vista → servicio lee 
 | D-24 | Los datos que requieren pandas o scikit-learn se generan con el flujo `Generar datos` (GitHub Actions, rama `data-build`) y se revisan antes de integrarlos | Windows bloquea esas librerías en el equipo de desarrollo (BUG-03); aprobado por el responsable | 02/12/2026 |
 | D-25 | ML-02 estima solo alojamiento; comida, actividades y transporte usan la mediana de referencia | En esos rubros no hay variables que expliquen el precio; aprobado por el responsable | 02/12/2026 |
 | D-26 | ML-01 ordena por similitud coseno más puntaje de información disponible | Solo con similitud encabezaban lugares sin datos y mal etiquetados en OpenStreetMap | 02/12/2026 |
+| D-27 | `places/` admite `page_size` hasta 2000 solo con `view=map` (campos mínimos); las tarjetas siguen en 100 y el mapa agrupa marcadores cercanos (T20) | Medellín tiene 1808 lugares; aprobado por el responsable | 02/12/2026 |
+| D-28 | Dirección visual «Puertas y balcones de Jardín»; `DESIGN.md` se genera desde la primera interfaz construida | Elegida por el responsable entre las propuestas, antes de T16 | 02/12/2026 |
 
 ## 17. Resultado esperado
 

@@ -3,14 +3,37 @@
 import { createTheme } from '@mui/material/styles';
 
 /*
- * Tema provisional y neutro: la dirección visual aún no está aprobada (no hay DESIGN.md).
- * Lo estable son las reglas de interacción: foco visible, respuesta al presionar y
- * movimiento reducido.
+ * Dirección visual «Puertas y balcones de Jardín» (PLAN D-28). La tipografía propia llega
+ * con Inicio (T16); DESIGN.md se genera a partir de la primera interfaz construida.
  */
 export const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
 export const EASE_IN_OUT = 'cubic-bezier(0.77, 0, 0.175, 1)';
 
+export const colors = {
+  door: '#0f6b5c', // verde: barra y acciones principales
+  shutter: '#1f4e9c', // azul: enlaces e información
+  ochre: '#e2a31b', // solo fondos y adornos: no alcanza contraste como texto
+  red: '#b4342b',
+  amber: '#8a5a00', // avisos de vigencia
+  wall: '#f4f6f2',
+  paper: '#fbfcfa',
+  ink: '#14231f',
+  muted: '#47594f',
+  line: '#c9d5cd',
+};
+
 const theme = createTheme({
+  palette: {
+    primary: { main: colors.door, contrastText: '#ffffff' },
+    secondary: { main: colors.shutter },
+    error: { main: colors.red },
+    warning: { main: colors.amber },
+    info: { main: colors.shutter },
+    background: { default: colors.wall, paper: colors.paper },
+    text: { primary: colors.ink, secondary: colors.muted },
+    divider: colors.line,
+  },
+  shape: { borderRadius: 4 },
   typography: {
     fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
     h1: { fontSize: 'clamp(2.25rem, 5vw, 3.5rem)', fontWeight: 700, lineHeight: 1.1 },
@@ -21,6 +44,8 @@ const theme = createTheme({
   components: {
     MuiCssBaseline: {
       styleOverrides: (current) => ({
+        // El pie con las atribuciones queda abajo aunque la pantalla tenga poco contenido.
+        body: { display: 'flex', flexDirection: 'column', minHeight: '100dvh' },
         'h1, h2, h3': { textWrap: 'balance' },
         '::selection': {
           background: current.palette.primary.main,
@@ -55,7 +80,10 @@ const theme = createTheme({
         outlined: { borderColor: 'currentColor' },
       },
     },
-    MuiLink: { styleOverrides: { root: { textUnderlineOffset: '0.2em' } } },
+    MuiLink: {
+      defaultProps: { color: 'secondary' },
+      styleOverrides: { root: { textUnderlineOffset: '0.2em' } },
+    },
   },
 });
 
