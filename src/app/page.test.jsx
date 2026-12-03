@@ -13,12 +13,11 @@ describe('rutas base', () => {
     expect(link.getAttribute('href')).toBe('/mapa');
   });
 
-  it('Inicio explica qué incluye y cómo se usa (RF-01)', () => {
+  it('Inicio dice para qué es y muestra portada (RF-01)', () => {
     render(<HomePage />);
-    ['Lo que guarda cada municipio', 'Cómo se usa', 'Cómo leer los datos'].forEach((name) => {
-      expect(screen.getByRole('heading', { level: 2, name })).toBeTruthy();
-    });
-    expect(screen.getByRole('img', { name: /125 municipios/ })).toBeTruthy();
+    expect(screen.getByText(/atlas en 3D para planear el viaje/)).toBeTruthy();
+    expect(screen.getByRole('img', { name: /Jardín entre montañas/ })).toBeTruthy();
+    expect(screen.queryByText('Cómo se usa')).toBeNull();
   });
 
   it('el mapa permite volver a Inicio', () => {
@@ -28,7 +27,7 @@ describe('rutas base', () => {
 });
 
 describe('Inicio con imágenes', () => {
-  it('dice para qué es y el carrusel avanza solo y se puede pausar (RF-16)', () => {
+  it('el carrusel avanza solo, sin botones, y se detiene con el cursor (RF-16)', () => {
     jest.useFakeTimers();
     const scrollTo = jest.fn();
     HTMLElement.prototype.scrollTo = scrollTo;
@@ -36,25 +35,21 @@ describe('Inicio con imágenes', () => {
       .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
       .mockReturnValue({ width: 300 });
     render(<HomePage />);
-    expect(screen.getByText(/atlas turístico en 3D para planear un viaje/)).toBeTruthy();
-    act(() => jest.advanceTimersByTime(5000));
+    act(() => jest.advanceTimersByTime(4000));
     expect(scrollTo).toHaveBeenCalledTimes(1);
-    fireEvent.click(screen.getByRole('button', { name: 'Pausar el carrusel' }));
+    expect(screen.queryByRole('button')).toBeNull();
+    fireEvent.mouseEnter(screen.getByRole('list', { name: 'Carrusel de lugares emblemáticos' }));
     act(() => jest.advanceTimersByTime(20000));
     expect(scrollTo).toHaveBeenCalledTimes(1);
-    expect(screen.getByRole('button', { name: 'Reanudar el carrusel' })).toBeTruthy();
     size.mockRestore();
     jest.useRealTimers();
   });
 
-  it('muestra carrusel y galería con foto, descripción y créditos (RF-16)', () => {
+  it('muestra emblemáticos y pueblos con enlace al mapa (RF-16)', () => {
     render(<HomePage />);
-    ['Lugares emblemáticos', 'Pueblos para empezar'].forEach((name) => {
-      expect(screen.getByRole('heading', { level: 2, name })).toBeTruthy();
-    });
     expect(screen.getByRole('img', { name: 'Piedra del Peñol' })).toBeTruthy();
-    expect(screen.getByRole('img', { name: 'Jardín' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Lugar siguiente' })).toBeTruthy();
-    expect(screen.getAllByText(/Wikimedia Commons/).length).toBeGreaterThanOrEqual(6);
+    expect(screen.getByRole('link', { name: /Jericó/ }).getAttribute('href')).toBe(
+      '/mapa?m=jerico',
+    );
   });
 });

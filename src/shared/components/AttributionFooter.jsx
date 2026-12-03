@@ -1,6 +1,8 @@
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
 
+import PhotoCredits from './PhotoCredits';
+
 const SOURCES = [
   ['© colaboradores de OpenStreetMap (ODbL)', 'https://www.openstreetmap.org/copyright'],
   ['Wikipedia (CC BY-SA)', 'https://es.wikipedia.org/wiki/Wikipedia:Derechos_de_autor'],
@@ -17,6 +19,7 @@ export default function AttributionFooter() {
         display: 'flex',
         flexWrap: 'wrap',
         alignItems: 'baseline',
+        justifyContent: 'center',
         columnGap: 1,
         mt: 'auto',
         borderTop: 1,
@@ -35,6 +38,7 @@ export default function AttributionFooter() {
         sx={{
           display: 'flex',
           flexWrap: 'wrap',
+          justifyContent: 'center',
           columnGap: 2,
           m: 0,
           p: 0,
@@ -53,6 +57,9 @@ export default function AttributionFooter() {
             </Link>
           </li>
         ))}
+      </Box>
+      <Box sx={{ flexBasis: '100%' }}>
+        <PhotoCredits />
       </Box>
     </Box>
   );

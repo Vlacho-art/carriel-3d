@@ -4,8 +4,9 @@ import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
 
 import DataFreshnessBadge from '@/shared/components/DataFreshnessBadge';
-import TownPhoto from '@/shared/components/TownPhoto';
+import PublicRating from '@/shared/components/PublicRating';
 import { apiUrl } from '@/shared/services/apiClient';
+import { galleryPhoto } from '@/shared/utils/gallery';
 
 import { osmUrl, priceText, TYPE_LABELS } from '../placeText';
 import PlacePhoto from './PlacePhoto';
@@ -18,37 +19,27 @@ export default function PlaceCard({
   municipalityName,
   onOpen,
   headingLevel = 'h3',
-  townFallback,
+  index = 0,
 }) {
   const url = osmUrl(place.id);
   return (
     <Box component="article" sx={{ py: 1.5, borderBottom: 1, borderColor: 'divider' }}>
       {/* Sin foto, el respaldo es bajo para no alargar la lista. */}
-      {townFallback && !place.photo ? (
-        <Box sx={{ mb: 1 }}>
-          <TownPhoto
-            id={place.municipality_id}
-            name={municipalityName}
-            note={`Foto de ${municipalityName}, no del lugar.`}
-          />
-        </Box>
-      ) : (
-        <Box sx={{ mb: 1 }}>
-          <PlacePhoto
-            src={apiUrl(place.photo?.url)}
-            alt={`Foto de ${place.name}`}
-            height={place.photo ? 160 : 56}
-          />
-          {place.photo && (
-            <Typography variant="body2" sx={muted}>
-              Foto: {place.photo.author}, {place.photo.license},{' '}
-              <Link href={place.photo.photo_url} target="_blank" rel="noopener noreferrer">
-                Wikimedia Commons
-              </Link>
-            </Typography>
-          )}
-        </Box>
-      )}
+      <Box sx={{ mb: 1 }}>
+        <PlacePhoto
+          src={apiUrl(place.photo?.url)}
+          fallback={galleryPhoto(place.place_type, index)}
+          alt={`Foto de ${place.name}`}
+        />
+        {place.photo && (
+          <Typography variant="body2" sx={muted}>
+            {place.photo.author}, {place.photo.license},{' '}
+            <Link href={place.photo.photo_url} target="_blank" rel="noopener noreferrer">
+              Wikimedia Commons
+            </Link>
+          </Typography>
+        )}
+      </Box>
       <Typography variant="h3" component={headingLevel} sx={{ overflowWrap: 'anywhere' }}>
         {place.name}
       </Typography>
@@ -56,10 +47,8 @@ export default function PlaceCard({
         {place.category || TYPE_LABELS[place.place_type]} · {municipalityName}
       </Typography>
       {place.description && <Typography sx={{ mt: 0.5 }}>{place.description}</Typography>}
-      <Typography sx={{ mt: 0.5 }}>{priceText(place)}</Typography>
-      <Typography variant="body2" sx={muted}>
-        Información disponible: {place.score} de 100
-      </Typography>
+      <PublicRating rating={place.public_rating} />
+      {priceText(place) && <Typography>{priceText(place)}</Typography>}
       <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 1.5 }}>
         <Typography variant="body2" sx={muted}>
           Fuente:{' '}

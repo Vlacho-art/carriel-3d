@@ -2,10 +2,8 @@ import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
-import Compartments from '../components/Compartments';
 import EmblemCarousel from '../components/EmblemCarousel';
 import Hero from '../components/Hero';
-import Steps from '../components/Steps';
 import TownGallery from '../components/TownGallery';
 
 /** Pantalla Inicio (RF-01). */
@@ -22,10 +20,13 @@ export default function HomePage() {
       <main>
         <Hero />
         <EmblemCarousel />
-        <Compartments />
         <TownGallery />
-        <Steps />
       </main>
+      <Container maxWidth="lg" sx={{ pb: 2, color: 'text.secondary' }}>
+        <Typography variant="body2" sx={{ textAlign: 'center' }}>
+          Proyecto académico: no vende ni reserva. Precios y calificaciones son de referencia.
+        </Typography>
+      </Container>
     </>
   );
 }

@@ -9,7 +9,7 @@ export const TYPE_LABELS = {
 
 /** Nunca presenta un precio como tarifa real (RN-06). */
 export function priceText({ price_min: low, price_max: high }) {
-  if (!formatCop(low) || !formatCop(high)) return 'Precio estimado: aún no disponible';
+  if (!formatCop(low) || !formatCop(high)) return null;
   const range = low === high ? formatCop(low) : `${formatCop(low)} a ${formatCop(high)}`;
   return `Estimado: ${range}`;
 }

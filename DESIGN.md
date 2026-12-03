@@ -147,6 +147,8 @@ Radio de 4 px en controles. Los tableros son rectos con marco `6px double`.
 
 - **Foto del municipio:** bajo el encabezado del panel, con crédito; si acompaña a un lugar, dice que no es del lugar.
 
+- **Inicio (v2):** portada con foto, tarjetas de foto con el nombre encima y créditos plegados. Reemplaza las reglas anteriores de Inicio.
+
 ## Do's and Don'ts
 
 - Sí: decir con texto lo que falta; el color nunca es la única señal.

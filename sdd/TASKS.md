@@ -327,3 +327,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RF-16, RF-18, CA-11 · **Archivos:** `BE/apps/culture/management/commands/build_town_photos.py`, `FE/shared/components/TownPhoto.jsx`, `FE/features/home/components/useAutoplay.js`
 **Finalización:** foto con crédito o respaldo; el carrusel se puede detener.
 **Evidencia:** pruebas y capturas · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
+
+### T35. Rediseño de Inicio, imágenes por categoría y calificaciones de solo lectura
+**Requisitos:** RF-01, RF-11, RF-16, RF-19 · **Reemplaza:** la reseña propia de T24
+**Evidencia:** pruebas y capturas en 1440 y 390 px · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada

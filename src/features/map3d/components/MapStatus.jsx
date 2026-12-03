@@ -27,21 +27,29 @@ export default function MapStatus({ failed, status, steps }) {
     );
   }
   if (status !== 'waiting') return null;
+  // Aviso pequeño en una esquina: no tapa ni bloquea la vista.
   return (
-    <Overlay>
-      <Box sx={{ p: 3 }}>
-        <Typography id="cargando-mapa">Cargando el relieve de Antioquia…</Typography>
-        <LinearProgress
-          aria-labelledby="cargando-mapa"
-          variant="determinate"
-          value={(steps / 3) * 100}
-          sx={{ mt: 2 }}
-        />
-        <Typography variant="body2" sx={{ mt: 1, color: 'text.secondary' }}>
-          La primera visita puede tardar hasta un minuto mientras despierta el servidor.
-        </Typography>
-      </Box>
-    </Overlay>
+    <Box
+      sx={{
+        position: 'absolute',
+        left: 8,
+        top: 8,
+        width: 160,
+        pointerEvents: 'none',
+        bgcolor: 'background.paper',
+        p: 1,
+      }}
+    >
+      <Typography id="cargando-mapa" variant="body2">
+        Cargando mapa…
+      </Typography>
+      <LinearProgress
+        aria-labelledby="cargando-mapa"
+        variant="determinate"
+        value={(steps / 3) * 100}
+        sx={{ mt: 0.5 }}
+      />
+    </Box>
   );
 }
 

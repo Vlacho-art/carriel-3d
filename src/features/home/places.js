@@ -1,11 +1,16 @@
-/** Lugares emblemáticos: fotos de Wikimedia Commons y textos de Wikipedia, ya alojados aquí. */
-import data from './data/emblematic.json';
+/** Lugares emblemáticos y pueblos de Inicio; las fotos ya están alojadas aquí. */
+import data from '@/shared/data/emblematic.json';
 
-const LANDMARKS = ['penol', 'puente-occidente', 'plaza-botero'];
+export const emblems = data.places.map((place) => ({
+  ...place,
+  name: place.name.replace(/ \(.*\)$/, ''),
+}));
 
-const clean = (place) => ({ ...place, name: place.name.replace(/ \(.*\)$/, '') });
-const all = data.places.map(clean);
-
-export const landmarks = all.filter((place) => LANDMARKS.includes(place.id));
-export const towns = all.filter((place) => !LANDMARKS.includes(place.id));
-export const asOf = data.as_of;
+export const towns = [
+  ['jerico', 'Jericó', 'Suroeste'],
+  ['marinilla', 'Marinilla', 'Oriente'],
+  ['el-retiro', 'El Retiro', 'Oriente'],
+  ['la-pintada', 'La Pintada', 'Suroeste'],
+  ['san-luis', 'San Luis', 'Oriente'],
+  ['necocli', 'Necoclí', 'Urabá'],
+].map(([id, name, region]) => ({ id, name, region, image: `/municipios/${id}.webp` }));

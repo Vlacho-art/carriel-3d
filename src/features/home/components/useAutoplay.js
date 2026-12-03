@@ -1,45 +1,27 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
-const DELAY = 5000;
+const DELAY = 4000;
 
 /**
- * Avanza el carrusel solo. Se detiene con el cursor encima, con el foco dentro, con la
- * pestaña oculta o al pulsar «Pausar»; con movimiento reducido empieza detenido.
+ * Avanza una tarjeta cada pocos segundos y vuelve al inicio. Se detiene mientras se
+ * sostiene (cursor, foco o dedo), con la pestaña oculta o con movimiento reducido.
  */
 export function useAutoplay(trackRef) {
-  const [playing, setPlaying] = useState(true);
   const [held, setHeld] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- la preferencia solo existe en el navegador
-      setPlaying(false);
-    }
-  }, []);
-
-  /** Mueve una diapositiva y da la vuelta en los extremos. */
-  const move = useCallback(
-    (step, smooth = true) => {
+    if (held || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const timer = setInterval(() => {
       const track = trackRef.current;
       const slide = track?.firstElementChild?.getBoundingClientRect().width;
-      if (!slide) return;
-      const end = track.scrollWidth - track.clientWidth;
-      let left = track.scrollLeft + step * slide;
-      if (step > 0 && track.scrollLeft >= end - 4) left = 0;
-      if (step < 0 && track.scrollLeft <= 4) left = end;
-      const still = !smooth || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-      track.scrollTo({ left, behavior: still ? 'auto' : 'smooth' });
-    },
-    [trackRef],
-  );
-
-  useEffect(() => {
-    if (!playing || held) return undefined;
-    const timer = setInterval(() => !document.hidden && move(1), DELAY);
+      if (document.hidden || !slide) return;
+      const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+      track.scrollTo({ left: atEnd ? 0 : track.scrollLeft + slide, behavior: 'smooth' });
+    }, DELAY);
     return () => clearInterval(timer);
-  }, [playing, held, move]);
+  }, [held, trackRef]);
 
-  return { playing, setPlaying, setHeld, move };
+  return setHeld;
 }

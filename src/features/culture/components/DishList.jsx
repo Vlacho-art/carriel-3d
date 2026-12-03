@@ -6,12 +6,14 @@ import Typography from '@mui/material/Typography';
 import ErrorState from '@/shared/components/ErrorState';
 import LoadingState from '@/shared/components/LoadingState';
 
+import { galleryPhoto } from '@/shared/utils/gallery';
+
 import { useCulture } from '../hooks/useCulture';
 import Source from './Source';
 
 const isRegional = (dish) => !dish.municipality_id && !dish.subregion_id;
 
-/** Platos típicos: se despliegan de a uno para no tapar la lista de restaurantes. */
+/** Platos típicos con su foto (RF-10, RF-19). */
 export default function DishList({ municipality }) {
   const { status, data, error, retry } = useCulture(municipality.id);
   if (status === 'error') return <ErrorState message={error.message} onRetry={retry} />;
@@ -30,23 +32,31 @@ export default function DishList({ municipality }) {
           De toda Antioquia; no hay platos registrados solo para {municipality.name}.
         </Typography>
       )}
-      {dishes.map((dish, position) => (
-        <Box
-          component="details"
-          key={dish.id}
-          open={position === 0}
-          sx={{ borderBottom: 1, borderColor: 'divider' }}
-        >
-          <Box
-            component="summary"
-            sx={{ minHeight: 44, display: 'list-item', py: 1.25, cursor: 'pointer' }}
-          >
+      {dishes.map((dish) => (
+        <Box component="article" key={dish.id} sx={{ py: 1.5 }}>
+          {galleryPhoto(`dish-${dish.id}`) && (
+            <Box
+              component="img"
+              src={galleryPhoto(`dish-${dish.id}`)}
+              alt={dish.name}
+              loading="lazy"
+              sx={{ width: '100%', height: 170, objectFit: 'cover', borderRadius: 2 }}
+            />
+          )}
+          <Typography variant="h3" component="h4" sx={{ mt: 0.5 }}>
             {dish.name}
-          </Box>
-          <Box sx={{ pb: 1.5 }}>
-            <Typography>{dish.description}</Typography>
-            <Source url={dish.source} license={dish.license} />
-          </Box>
+          </Typography>
+          <Typography
+            sx={{
+              display: '-webkit-box',
+              WebkitLineClamp: 2,
+              WebkitBoxOrient: 'vertical',
+              overflow: 'hidden',
+            }}
+          >
+            {dish.description}
+          </Typography>
+          <Source url={dish.source} license={dish.license} />
         </Box>
       ))}
     </Box>
