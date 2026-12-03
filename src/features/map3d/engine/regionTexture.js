@@ -1,0 +1,44 @@
+import { colors, SUBREGIONS } from '@/shared/styles/colors';
+
+import { featuresOf, rings } from './boundaries';
+
+export const TEXTURE_WIDTH = 2048;
+const OUTSIDE = '#dfe6df'; // terreno fuera de Antioquia
+
+function trace(context, geometry, projection, width, height) {
+  context.beginPath();
+  rings(geometry).forEach((ring) => {
+    ring.forEach(([lon, lat], index) => {
+      const [u, v] = projection.toUv(lon, lat);
+      context[index ? 'lineTo' : 'moveTo'](u * width, v * height);
+    });
+    context.closePath();
+  });
+}
+
+/** Pinta subregiones y límites; T19 repintará aquí el municipio resaltado. */
+export function paintRegions(canvas, collection, projection) {
+  const width = TEXTURE_WIDTH;
+  const height = Math.round((width * projection.depth) / projection.width);
+  Object.assign(canvas, { width, height });
+  const context = canvas.getContext('2d');
+  context.fillStyle = OUTSIDE;
+  context.fillRect(0, 0, width, height);
+  context.lineJoin = 'round';
+
+  featuresOf(collection, 'municipality').forEach(({ geometry, properties }) => {
+    trace(context, geometry, projection, width, height);
+    context.fillStyle = SUBREGIONS[properties.subregion_id]?.[1] ?? colors.muted;
+    context.fill();
+    context.strokeStyle = 'rgba(251, 252, 250, 0.75)';
+    context.lineWidth = 2;
+    context.stroke();
+  });
+  context.strokeStyle = colors.paper;
+  context.lineWidth = 7;
+  featuresOf(collection, 'subregion').forEach(({ geometry }) => {
+    trace(context, geometry, projection, width, height);
+    context.stroke();
+  });
+  return canvas;
+}

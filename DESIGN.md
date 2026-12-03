@@ -34,6 +34,12 @@ typography:
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.55
+  small:
+    fontFamily: "Alegreya Sans, system-ui, sans-serif"
+    fontSize: "0.875rem"
+  footnote:
+    fontFamily: "Alegreya Sans, system-ui, sans-serif"
+    fontSize: "0.8125rem"
 rounded:
   sm: "4px"
 spacing:
@@ -71,8 +77,8 @@ No es un panel de datos frío, un videojuego ni una agencia de viajes genérica.
 - **Neutros:** muro `#f4f6f2`, papel `#fbfcfa`, tinta `#14231f`, secundario `#47594f`,
   línea `#c9d5cd`.
 
-La paleta vive en `src/shared/styles/colors.js`. El mapa de Inicio usa además nueve tonos por
-subregión, definidos en `features/home/components/AntioquiaMap.jsx` y en su SVG.
+La paleta vive en `src/shared/styles/colors.js`, incluidos los nueve tonos por subregión
+(`SUBREGIONS`) que usan el mapa de Inicio (también grabados en su SVG) y el mapa 3D.
 
 ## Typography
 
@@ -99,6 +105,9 @@ Radio de 4 px en controles. Los tableros son rectos con marco `6px double`.
 - **Estados:** `LoadingState`, `ErrorState`, `EmptyState` y `DataFreshnessBadge` en `shared`.
 - **Movimiento:** una entrada del mapa (600 ms, solo opacidad y escala); se omite con movimiento
   reducido. Sin animación para acciones de teclado.
+
+- **Mapa 3D:** subregiones pintadas sobre el relieve, límites en papel, terreno vecino en gris
+  verdoso, luz del noroeste; leyenda con texto debajo.
 
 ## Do's and Don'ts
 
