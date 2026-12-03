@@ -253,7 +253,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 |---|---|---|---|
 | BUG-01 | Anillo de foco invisible en el botón relleno | T05 | Corregido |
 | BUG-02 | `color="text.secondary"` ignorado por MUI 9 | T05 | Corregido |
-| BUG-03 | Control de aplicaciones de Windows bloquea las DLL de pandas y scikit-learn | T08, T13, T14 | Pendiente |
+| BUG-03 | Control de aplicaciones de Windows bloqueó las DLL de pandas y scikit-learn; horas después cargaban, sin causa conocida (puede repetirse; alternativa D-24) | T08, T13, T14 | En observación |
 
 ## 10. Registro de avance
 
