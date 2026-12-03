@@ -133,6 +133,9 @@ Radio de 4 px en controles. Los tableros son rectos con marco `6px double`.
 - **Reseñas:** dentro de la ficha de un hospedaje; lista plana con estrellas, texto y origen en
   palabras; el formulario avisa que se guarda solo en el navegador.
 
+- **Presupuesto:** formulario corto y desglose en lista; «Estimado» en cada cifra, la base del
+  cálculo en letra secundaria y, en negrita, lo que el total no incluye.
+
 ## Do's and Don'ts
 
 - Sí: decir con texto lo que falta; el color nunca es la única señal.
