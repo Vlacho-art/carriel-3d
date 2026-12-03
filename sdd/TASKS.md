@@ -150,7 +150,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RF-03 · **Archivos:** `FE/features/map3d/engine/cameraRig.js`, `FE/features/map3d/components/CameraControls.jsx`
 **Actividades:** controles con amortiguación; límites de distancia y ángulo; teclas y gestos táctiles; función `flyTo`; botón «Reiniciar».
 **Finalización:** CP-03 se cumple sin saltos de cámara.
-**Evidencia:** video corto o captura · **Responsable:** Vladimir Durango Vargas · **Estado:** Pendiente
+**Evidencia:** video corto o captura · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
 
 ### T19. Map3d: selección de municipios
 **Objetivo:** seleccionar y resaltar municipios con el mapa.
@@ -276,7 +276,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 | T15 | Shared: API, estado, UI | 3 | Completada | Jest 20 pruebas; lint y build; contraste AA y detector de Impeccable sin hallazgos |
 | T16 | Home | 3 | Completada | CP-01 con prueba; capturas 1440, 390 y 360 px; auditoría 16/20 |
 | T17 | Map3d: escena y terreno | 3 | Completada | CP-02 local con GPU integrada: 1,6 s en computador (backend local); falta medir en producción (T29) |
-| T18 | Map3d: cámara | 3 | Pendiente | — |
+| T18 | Map3d: cámara | 3 | Completada | CP-03 en Chrome (arrastre, rueda, flechas, pellizco emulado, «Reiniciar»), 60 FPS en GPU integrada; falta celular real |
 | T19 | Map3d: selección | 3 | Pendiente | — |
 | T20 | Map3d: marcadores y capas | 3 | Pendiente | — |
 | T21 | Search: buscador y filtros | 3 | Pendiente | — |
