@@ -16,14 +16,18 @@ export default function Hero() {
         gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 6fr) minmax(0, 5fr)' },
         gap: { xs: 5, md: 8 },
         alignItems: 'center',
-        py: { xs: 5, md: 8 },
+        py: { xs: 4, md: 5 },
       }}
     >
       <Box>
         <Typography variant="h1">Antioquia, puerta por puerta</Typography>
         <Typography sx={{ mt: 3, maxWidth: '48ch', fontSize: '1.25rem' }}>
-          Un atlas turístico para planear tu viaje: elige uno de los 125 municipios y abre lo que
-          guarda, desde dónde dormir hasta qué comer.
+          Carriel 3D es un atlas turístico en 3D para planear un viaje por Antioquia.
+        </Typography>
+        <Typography sx={{ mt: 1.5, maxWidth: '54ch' }}>
+          Elige uno de sus 125 municipios y mira dónde dormir, qué visitar, qué hacer, qué comer, su
+          cultura, el clima y un presupuesto estimado. Es un proyecto académico: no vende ni
+          reserva.
         </Typography>
         <LinkButton
           href="/mapa"

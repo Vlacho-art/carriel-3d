@@ -8,6 +8,7 @@ import { useRef } from 'react';
 
 import ErrorState from '@/shared/components/ErrorState';
 import LoadingState from '@/shared/components/LoadingState';
+import TownPhoto from '@/shared/components/TownPhoto';
 import { initialFilters } from '@/shared/contexts/mapState';
 import { useMapState } from '@/shared/contexts/MapStateContext';
 import { useApi } from '@/shared/hooks/useApi';
@@ -112,6 +113,9 @@ export default function PlacePanel({ extras = {}, detailExtra }) {
             />
           )}
           <Box hidden={Boolean(state.placeId)}>
+            <Box sx={{ px: 1, pb: 1 }}>
+              <TownPhoto id={id} name={municipality.name} height={{ xs: 120, md: 180 }} />
+            </Box>
             <MunicipalityTabs
               key={municipality.id}
               municipality={municipality}

@@ -4,6 +4,7 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
+import TownPhoto from '@/shared/components/TownPhoto';
 import { useMapState } from '@/shared/contexts/MapStateContext';
 import { useApi } from '@/shared/hooks/useApi';
 import { apiUrl } from '@/shared/services/apiClient';
@@ -20,11 +21,25 @@ function FeaturedCard({ place, checkIn, onOpen }) {
   const price = formatCop(place.price_cop);
   return (
     <Box component="li" sx={{ flex: '0 0 80%', scrollSnapAlign: 'start', minWidth: 0 }}>
-      <PlacePhoto src={apiUrl(place.image)} alt={`Foto de ${place.name}`} height={140} />
-      {place.photo && (
-        <Typography variant="body2" sx={muted}>
-          Foto: {place.photo.author}, {place.photo.license}, Wikimedia Commons
-        </Typography>
+      {place.image ? (
+        <>
+          <PlacePhoto src={apiUrl(place.image)} alt={`Foto de ${place.name}`} height={140} />
+          {place.photo && (
+            <Typography variant="body2" sx={muted}>
+              Foto: {place.photo.author}, {place.photo.license}, Wikimedia Commons
+            </Typography>
+          )}
+        </>
+      ) : place.municipality_id === state.municipalityId ? (
+        // La foto de este municipio ya está arriba: no se repite en cada tarjeta.
+        <PlacePhoto alt="" height={56} />
+      ) : (
+        <TownPhoto
+          id={place.municipality_id}
+          name={place.municipality_name}
+          height={140}
+          note={`Foto de ${place.municipality_name}, no del lugar.`}
+        />
       )}
       <Typography variant="h3" component="h4" sx={{ mt: 1, overflowWrap: 'anywhere' }}>
         {place.name}

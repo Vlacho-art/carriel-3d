@@ -136,7 +136,7 @@ Radio de 4 px en controles. Los tableros son rectos con marco `6px double`.
 - **Presupuesto:** formulario corto y desglose en lista; «Estimado» en cada cifra, la base del
   cálculo en letra secundaria y, en negrita, lo que el total no incluye.
 
-- **Inicio con fotos:** carrusel que solo avanza por la persona y galería de tres pueblos; cada foto
+- **Inicio con fotos:** carrusel que avanza solo y se puede pausar y galería de tres pueblos; cada foto
   con su crédito en letra secundaria.
 
 - **Lugares parecidos:** lista bajo la ficha, cada uno con su motivo. **Sin WebGL:** lista de
@@ -144,6 +144,8 @@ Radio de 4 px en controles. Los tableros son rectos con marco `6px double`.
 
 - **Destacados:** fila deslizable de tarjetas (con foto libre si la hay) sobre la lista de Hospedaje y Sitios, con fuente
   y fecha. Sin foto, respaldo bajo que dice «Sin foto disponible».
+
+- **Foto del municipio:** bajo el encabezado del panel, con crédito; si acompaña a un lugar, dice que no es del lugar.
 
 ## Do's and Don'ts
 

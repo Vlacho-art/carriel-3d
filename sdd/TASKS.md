@@ -322,3 +322,8 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Finalización:** ninguna visita consulta SerpApi; el navegador solo habla con el backend.
 **Evidencia:** pruebas y capturas · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
 
+### T34. Fotos de municipios y carrusel automático
+**Objetivo:** imágenes visibles en Inicio y en el panel del mapa.
+**Requisitos:** RF-16, RF-18, CA-11 · **Archivos:** `BE/apps/culture/management/commands/build_town_photos.py`, `FE/shared/components/TownPhoto.jsx`, `FE/features/home/components/useAutoplay.js`
+**Finalización:** foto con crédito o respaldo; el carrusel se puede detener.
+**Evidencia:** pruebas y capturas · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
