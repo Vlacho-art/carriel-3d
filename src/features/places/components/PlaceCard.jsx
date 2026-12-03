@@ -33,10 +33,16 @@ export default function PlaceCard({
         />
         {place.photo && (
           <Typography variant="body2" sx={muted}>
-            {place.photo.author}, {place.photo.license},{' '}
-            <Link href={place.photo.photo_url} target="_blank" rel="noopener noreferrer">
-              Wikimedia Commons
-            </Link>
+            {place.photo.license ? (
+              <>
+                {place.photo.author}, {place.photo.license},{' '}
+                <Link href={place.photo.photo_url} target="_blank" rel="noopener noreferrer">
+                  Wikimedia Commons
+                </Link>
+              </>
+            ) : (
+              `Foto: ${place.photo.author}`
+            )}
           </Typography>
         )}
       </Box>

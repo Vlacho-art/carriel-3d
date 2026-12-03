@@ -87,7 +87,7 @@ export default function FeaturedPlaces({ subregionId, type, onOpen }) {
         ))}
       </Box>
       <Typography variant="body2" sx={muted}>
-        Google (vía SerpApi), {formatDate(data.as_of)}.
+        Calificaciones, precios y fotos: Google (vía SerpApi y SearchApi), {formatDate(data.as_of)}.
         {type === 'lodging' && ` Precios de la noche del ${formatDate(data.check_in)}.`}
       </Typography>
     </Box>

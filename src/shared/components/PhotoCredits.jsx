@@ -29,6 +29,9 @@ export default function PhotoCredits() {
       <Box component="summary" sx={{ cursor: 'pointer', py: 0.5 }}>
         Créditos de fotos y textos
       </Box>
+      <Box component="p" sx={{ my: 0.5 }}>
+        En las tarjetas sin foto propia, la imagen es de la categoría y no del lugar.
+      </Box>
       <Box
         component="ul"
         sx={{ maxHeight: 200, overflow: 'auto', textAlign: 'left', m: 0, columnWidth: 280 }}
