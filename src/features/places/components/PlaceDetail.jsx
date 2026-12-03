@@ -35,7 +35,7 @@ export default function PlaceDetail({ placeId, municipalityName, onBack, renderE
       )}
       {place.data && (
         <>
-          <PlaceCard place={place.data} municipalityName={municipalityName} />
+          <PlaceCard place={place.data} municipalityName={municipalityName} townFallback />
           {checked && (
             <Typography variant="body2" sx={{ mt: 1, color: 'text.secondary' }}>
               Última actualización en OpenStreetMap: {checked}

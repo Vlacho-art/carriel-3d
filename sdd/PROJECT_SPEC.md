@@ -53,6 +53,7 @@
 | RF-15 | Controlar capas (límites, marcadores, etiquetas, relieve exagerado) y mostrar atribuciones | Interruptores | Capas visibles u ocultas; atribuciones siempre visibles |
 | RF-16 | Mostrar en Inicio un carrusel de lugares emblemáticos y una galería de pueblos | Pantalla Inicio | Fotos reales con autor y licencia, descripción breve con fuente y acceso al mapa |
 | RF-17 | Destacar de 3 a 5 hospedajes y sitios más reseñados de cada subregión y mostrar fotos de los lugares | Panel del municipio (Hospedaje y Sitios) | Hasta 5 por tipo, con fuente y fecha; foto o respaldo «Sin foto disponible». Si la fuente trae menos de 3, se muestran las que haya |
+| RF-18 | Mostrar una foto libre de cada municipio en su panel, y como apoyo rotulado en lugares sin foto propia | Panel del municipio, ficha, destacados | Foto alojada en nuestro sitio con autor y licencia, o «Sin foto disponible» |
 
 ## 6. Requisitos no funcionales
 
@@ -299,4 +300,5 @@ Al terminar, Carriel 3D abre en una página de bienvenida y, desde ella, en un m
 | 1.3 | 02/12/2026 | ML-02 solo estima alojamiento; los demás rubros usan la mediana de referencia (CA-10, PLAN D-25) | Vladimir Durango Vargas |
 | 1.4 | 03/12/2026 | RF-16 (carrusel y galería). Excepción a NN-04 para Google Places y Booking. Regla de 3 a 5 establecimientos representativos por subregión (CSV). Decisiones D-31 a D-33 | Vladimir Durango Vargas |
 | 1.5 | 03/12/2026 | RF-17 (destacados y fotos). SerpApi como fuente de enriquecimiento (CONSTITUTION 1.3). Se retiran los moteles. CA-11 precisado. Decisiones D-34 a D-36 | Vladimir Durango Vargas |
+| 1.6 | 03/12/2026 | RF-18 (fotos de municipios). El carrusel de Inicio avanza solo, con pausa. Decisiones D-37 y D-38 | Vladimir Durango Vargas |
 | 1.2 | 02/12/2026 | El monorepo se separa en dos repositorios (CONSTITUTION 1.1 §8, PLAN D-19) | Vladimir Durango Vargas |

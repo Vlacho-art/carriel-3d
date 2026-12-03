@@ -271,6 +271,8 @@ Entrada del usuario → validación de parámetros en la vista → servicio lee 
 | D-34 | SerpApi (`build_featured`): 18 consultas por carga (2 por subregión, ancladas en su pueblo turístico principal), caché en `data/cache/` fuera de Git y tope de 20 nuevas. «Más conocidos» = más reseñas en Google. Los precios son referencias de una noche y no entran en el modelo | Plan gratis de 250 al mes. Solo se publican hechos (nombre, calificación, reseñas, precio); sin textos, fotos ni enlaces de terceros | 03/12/2026 |
 | D-35 | Fotos del resto: archivos libres de Wikimedia Commons enlazados desde OSM (`build_photos`). Toda foto se sirve por `photos/<clave>/` del backend, sin guardarla en Git | P2 y CA-11 | 03/12/2026 |
 | D-36 | Se retiran los moteles. Opción A del responsable: las 100 filas de alojamiento se conservan para CA-10 y la regla de 3 a 5 por subregión es la selección destacada de la interfaz | Pedido del responsable | 03/12/2026 |
+| D-37 | Una foto libre por municipio (imagen principal de Wikidata), revisada a ojo y guardada en `public/municipios/` | No depende de terceros durante la demostración; los lugares casi no tienen fotos libres | 03/12/2026 |
+| D-38 | El carrusel avanza cada 5 s; se detiene con cursor, foco, toque o botón «Pausar», y con movimiento reducido empieza detenido | Pedido del responsable y WCAG 2.2.2 | 03/12/2026 |
 
 ## 17. Resultado esperado
 
