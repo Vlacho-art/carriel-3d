@@ -42,3 +42,24 @@ export function paintRegions(canvas, collection, projection) {
   });
   return canvas;
 }
+
+/** Repinta la copia base con el municipio elegido aclarado y con doble contorno. */
+export function paintSelection(canvas, base, entry, projection) {
+  const context = canvas.getContext('2d');
+  context.drawImage(base, 0, 0);
+  if (!entry) return;
+  const geometry = { type: 'Polygon', coordinates: entry.rings };
+  trace(context, geometry, projection, canvas.width, canvas.height);
+  context.fillStyle = 'rgba(251, 252, 250, 0.78)';
+  context.fill();
+  context.lineJoin = 'round';
+  // Doble contorno: se distingue sobre cualquier color de subregión.
+  [
+    [colors.ink, 18],
+    [colors.ochre, 8],
+  ].forEach(([color, lineWidth]) => {
+    context.strokeStyle = color;
+    context.lineWidth = lineWidth;
+    context.stroke();
+  });
+}

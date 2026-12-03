@@ -34,3 +34,25 @@ export function decodeElevations({ elevations, width, height }) {
   }
   return grid;
 }
+
+/** Regla par-impar: dentro del anillo exterior y fuera de los huecos. */
+export function pointInRings(lon, lat, ringList) {
+  let inside = false;
+  ringList.forEach((ring) => {
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i, i += 1) {
+      const [x1, y1] = ring[i];
+      const [x2, y2] = ring[j];
+      if (y1 > lat !== y2 > lat && lon < ((x2 - x1) * (lat - y1)) / (y2 - y1) + x1) {
+        inside = !inside;
+      }
+    }
+  });
+  return inside;
+}
+
+export function boundsOf(ringList) {
+  const points = ringList.flat();
+  const lons = points.map((point) => point[0]);
+  const lats = points.map((point) => point[1]);
+  return [Math.min(...lons), Math.min(...lats), Math.max(...lons), Math.max(...lats)];
+}
