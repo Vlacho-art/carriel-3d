@@ -34,9 +34,6 @@ export default function Hero() {
         >
           Explorar el mapa 3D
         </LinkButton>
-        <Typography variant="body2" sx={{ mt: 2, color: 'text.secondary' }}>
-          En construcción: el mapa 3D y las consultas todavía no están disponibles.
-        </Typography>
       </Box>
       <AntioquiaMap />
     </Container>

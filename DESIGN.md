@@ -136,6 +136,9 @@ Radio de 4 px en controles. Los tableros son rectos con marco `6px double`.
 - **Presupuesto:** formulario corto y desglose en lista; «Estimado» en cada cifra, la base del
   cálculo en letra secundaria y, en negrita, lo que el total no incluye.
 
+- **Inicio con fotos:** carrusel que solo avanza por la persona y galería de tres pueblos; cada foto
+  con su crédito en letra secundaria.
+
 ## Do's and Don'ts
 
 - Sí: decir con texto lo que falta; el color nunca es la única señal.

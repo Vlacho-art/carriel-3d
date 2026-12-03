@@ -306,3 +306,11 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 
 **Estado del proyecto:** Pendiente · **Funcionalidades completadas:** 0 de 15 · **Pruebas realizadas:** 0 de 16 · **Errores pendientes:** 0
 **Observaciones:** documento listo para iniciar en T01 una vez aprobados CONSTITUTION y PLAN.
+
+### T32. Home: carrusel y galería con fotos libres
+**Objetivo:** imágenes reales de Antioquia en Inicio.
+**Requisitos:** RF-16, P2, NN-09 · **Archivos:** `BE/apps/culture/management/commands/build_emblematic.py`, `FE/features/home/components/{EmblemCarousel,TownGallery,PlaceText,PhotoCredit}.jsx`
+**Actividades:** descargar fotos con licencia libre y su crédito; carrusel sin avance automático; galería; enlaces al mapa.
+**Finalización:** toda foto muestra autor, licencia y origen; el navegador solo consulta nuestro sitio.
+**Evidencia:** prueba y capturas · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
+
