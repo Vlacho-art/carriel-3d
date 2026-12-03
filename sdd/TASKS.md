@@ -85,14 +85,14 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RF-14 · **Módulo:** `places` · **Archivos:** `BE/apps/places/services/live_refresh.py`, `BE/apps/core/cache.py`
 **Actividades:** refresco por municipio con caché 24 h; máximo 1 consulta simultánea y 100/día; ante fallo, snapshot con `data_status` y `as_of`.
 **Finalización:** con Overpass simulado caído, el endpoint responde `snapshot` con fecha.
-**Evidencia:** prueba con mock de fallo (CP-14) · **Responsable:** Vladimir Durango Vargas · **Estado:** Pendiente
+**Evidencia:** prueba con mock de fallo (CP-14) · **Responsable:** Vladimir Durango Vargas · **Estado:** En revisión
 
 ### T10. Culture: cultura y platos típicos
 **Objetivo:** resumen cultural y platos por municipio o subregión.
 **Requisitos:** RF-10, RN-07 · **Módulo:** `culture` · **Archivos:** `BE/apps/culture/services/wikipedia.py`, `BE/data/seed/{gastronomy,culture_seed}.json`, `BE/apps/culture/{models,views,urls}.py`
 **Actividades:** consultar API-02 (es) con User-Agent; usar `culture_seed.json` si no hay artículo; curar `gastronomy.json` con fuente y licencia; exponer `municipalities/{id}/culture/`.
 **Finalización:** los 125 municipios devuelven cultura (Wikipedia o semilla) y platos de su subregión.
-**Evidencia:** prueba que recorre los 125 municipios · **Responsable:** Vladimir Durango Vargas · **Estado:** Pendiente
+**Evidencia:** prueba que recorre los 125 municipios · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
 
 ### T11. Geodata: clima y ficha del municipio
 **Objetivo:** clima actual y de 7 días, y ficha con conteos por tipo de lugar.
@@ -113,14 +113,14 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RF-13, RN-10, RN-11 · **Módulo:** `recommender` · **Archivos:** `BE/apps/recommender/ml/{features,content_based}.py`, `…/management/commands/train_models.py`, `BE/apps/recommender/views.py`
 **Actividades:** construir texto por lugar (nombre, categoría, etiquetas); entrenar TF-IDF y similitud coseno; mapear intereses a etiquetas; devolver motivo; guardar `.joblib`.
 **Finalización:** para «naturaleza», ≥3 de los 5 primeros tienen esa etiqueta (CA-09).
-**Evidencia:** prueba de CA-09 y salida de `train_models` · **Responsable:** Vladimir Durango Vargas · **Estado:** Pendiente
+**Evidencia:** prueba de CA-09 y salida de `train_models` · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
 
 ### T14. Recommender: ML-02 tarifas y presupuesto
 **Objetivo:** estimar tarifas y presupuesto en COP, rotulados «Estimado».
 **Requisitos:** RF-12, RN-06, CA-10 · **Módulo:** `recommender` · **Archivos:** `BE/data/seed/tariffs_reference.csv`, `BE/apps/recommender/ml/tariff_model.py`, `BE/apps/recommender/services/budget.py`
 **Actividades:** reunir ≥100 tarifas con fecha y fuente; entrenar Ridge solo para alojamiento (tipo, estrellas, subregión, temporada); mediana de referencia para comida, actividades y transporte (D-25); validación cruzada de 5 particiones; calcular `price_min/max` en `places.json`; exponer `budget/estimate/`.
 **Finalización:** error relativo medio de alojamiento ≤25 % y el desglose suma el total.
-**Evidencia:** MAPE impreso y pruebas de `budget` · **Responsable:** Vladimir Durango Vargas · **Estado:** Pendiente
+**Evidencia:** MAPE impreso y pruebas de `budget` · **Responsable:** Vladimir Durango Vargas · **Estado:** Bloqueada
 
 ## 6. Fase 3. Interfaz e integración
 
@@ -267,12 +267,12 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 | T06 | Geodata: límites | 2 | Completada | 125 municipios, 9 subregiones, 317 KB comprimidos; en `develop` |
 | T07 | Geodata: terreno | 2 | Completada | Rejilla 256×256, 175 KB, −507 a 3785 m; en `develop` |
 | T08 | Places: ETL y filtros | 2 | En revisión | 4275 lugares; pruebas OK en Linux (Actions). Falta precio (T14) para cerrar |
-| T09 | Places: refresco en vivo | 2 | Pendiente | — |
-| T10 | Culture: cultura y platos | 2 | Pendiente | — |
+| T09 | Places: refresco en vivo | 2 | En revisión | CP-14 y límites probados con Overpass simulado; falta ver una respuesta en vivo real |
+| T10 | Culture: cultura y platos | 2 | Completada | Prueba de los 125 municipios; platos de todo Antioquia (sin distinción por subregión) |
 | T11 | Geodata: clima y ficha | 2 | Completada | Pruebas con respuesta simulada OK y consulta real de Medellín; local, sin subir |
 | T12 | Reviews: semilla | 2 | Pendiente | — |
-| T13 | ML-01 por contenido | 2 | Pendiente | — |
-| T14 | ML-02 tarifas y presupuesto | 2 | Pendiente | — |
+| T13 | ML-01 por contenido | 2 | Completada | CA-09 probada; `train_models`: 4275 lugares |
+| T14 | ML-02 tarifas y presupuesto | 2 | Bloqueada | 186 tarifas (100 de alojamiento); mejor MAPE de alojamiento en pruebas ~50 % (CA-10 pide ≤25 %) |
 | T15 | Shared: API, estado, UI | 3 | Pendiente | — |
 | T16 | Home | 3 | Pendiente | — |
 | T17 | Map3d: escena y terreno | 3 | Pendiente | — |
