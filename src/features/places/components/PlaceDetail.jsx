@@ -35,7 +35,12 @@ export default function PlaceDetail({ placeId, municipalityName, onBack, renderE
       )}
       {place.data && (
         <>
-          <PlaceCard place={place.data} municipalityName={municipalityName} townFallback />
+          <PlaceCard
+            place={place.data}
+            municipalityName={municipalityName}
+            // La misma ficha muestra siempre la misma imagen ilustrativa.
+            index={[...placeId].reduce((sum, char) => sum + char.charCodeAt(0), 0)}
+          />
           {checked && (
             <Typography variant="body2" sx={{ mt: 1, color: 'text.secondary' }}>
               Última actualización en OpenStreetMap: {checked}

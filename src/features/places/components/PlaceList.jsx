@@ -36,9 +36,10 @@ export default function PlaceList({ filters, municipality, type, filtered, onOpe
         </Typography>
         <DataFreshnessBadge dataStatus={data.data_status} asOf={data.as_of} />
       </Box>
-      {data.results.map((place) => (
+      {data.results.map((place, index) => (
         <PlaceCard
           key={place.id}
+          index={index}
           place={place}
           municipalityName={municipality.name}
           onOpen={onOpen}
