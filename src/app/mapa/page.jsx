@@ -1,5 +1,6 @@
 import MapPage from '@/features/map3d/pages/MapPage';
 import SearchToolbar from '@/features/search/components/SearchToolbar';
+import ErrorBoundary from '@/shared/components/ErrorBoundary';
 import { MapStateProvider } from '@/shared/contexts/MapStateContext';
 
 import MunicipalityPanel from './MunicipalityPanel';
@@ -10,7 +11,18 @@ export const metadata = { title: 'Mapa 3D · Carriel 3D' };
 export default function MapRoute() {
   return (
     <MapStateProvider>
-      <MapPage toolbar={<SearchToolbar />} panel={<MunicipalityPanel />} />
+      <MapPage
+        toolbar={
+          <ErrorBoundary name="el buscador">
+            <SearchToolbar />
+          </ErrorBoundary>
+        }
+        panel={
+          <ErrorBoundary name="la ficha">
+            <MunicipalityPanel />
+          </ErrorBoundary>
+        }
+      />
     </MapStateProvider>
   );
 }
