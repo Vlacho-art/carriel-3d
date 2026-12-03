@@ -129,7 +129,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RF-14, RF-15 · **Archivos:** `FE/shared/services/apiClient.js`, `FE/shared/contexts/MapStateContext.jsx`, `FE/shared/hooks/useApi.js`, `FE/shared/components/{LoadingState,ErrorState,EmptyState,AttributionFooter,DataFreshnessBadge}.jsx`
 **Actividades:** cliente con reintentos y caché en memoria; contexto con `useReducer`; componentes de estado; pie de atribuciones; utilidades `normalizeText` y `formatCop`.
 **Finalización:** componentes y utilidades con pruebas verdes.
-**Evidencia:** salida de Jest · **Responsable:** Vladimir Durango Vargas · **Estado:** Pendiente
+**Evidencia:** salida de Jest · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
 
 ### T16. Home: pantalla Inicio
 **Objetivo:** explicar la página y llevar al mapa.
@@ -272,8 +272,8 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 | T11 | Geodata: clima y ficha | 2 | Completada | Pruebas con respuesta simulada OK y consulta real de Medellín; local, sin subir |
 | T12 | Reviews: semilla | 2 | Pendiente | — |
 | T13 | ML-01 por contenido | 2 | Completada | CA-09 probada; `train_models`: 4275 lugares |
-| T14 | ML-02 tarifas y presupuesto | 2 | Bloqueada | 186 tarifas (100 de alojamiento); mejor MAPE de alojamiento en pruebas ~50 % (CA-10 pide ≤25 %) |
-| T15 | Shared: API, estado, UI | 3 | Pendiente | — |
+| T14 | ML-02 tarifas y presupuesto | 2 | Bloqueada | Camino 1 aprobado: reunir 30 filas de alojamiento comparables y medir antes de rehacer las 100 |
+| T15 | Shared: API, estado, UI | 3 | Completada | Jest 20 pruebas; lint y build; contraste AA y detector de Impeccable sin hallazgos |
 | T16 | Home | 3 | Pendiente | — |
 | T17 | Map3d: escena y terreno | 3 | Pendiente | — |
 | T18 | Map3d: cámara | 3 | Pendiente | — |
