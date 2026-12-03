@@ -26,3 +26,16 @@ describe('rutas base', () => {
     expect(screen.getByRole('link', { name: 'Volver a Inicio' }).getAttribute('href')).toBe('/');
   });
 });
+
+describe('Inicio con imágenes', () => {
+  it('muestra carrusel y galería con foto, descripción y créditos (RF-16)', () => {
+    render(<HomePage />);
+    ['Lugares emblemáticos', 'Pueblos para empezar'].forEach((name) => {
+      expect(screen.getByRole('heading', { level: 2, name })).toBeTruthy();
+    });
+    expect(screen.getByRole('img', { name: 'Piedra del Peñol' })).toBeTruthy();
+    expect(screen.getByRole('img', { name: 'Jardín' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Lugar siguiente' })).toBeTruthy();
+    expect(screen.getAllByText(/Wikimedia Commons/).length).toBeGreaterThanOrEqual(6);
+  });
+});
