@@ -279,6 +279,9 @@ Entrada del usuario → validación de parámetros en la vista → servicio lee 
 | D-42 | SearchApi (`build_ratings`): una consulta `google_hotels` por cada uno de los 24 municipios con más hospedajes, con caché y tope. Solo se guardan hechos en `ratings.json`; sin fotos ni textos | 100 consultas de cortesía; las fotos son de terceros | 03/12/2026 |
 | D-43 | El carrusel avanza cada 3,5 s también con «reducir movimiento» (sin deslizar) y con el cursor encima; reemplaza a D-38 | Pedido del responsable para la sustentación. **Se aparta de WCAG 2.2.2** | 03/12/2026 |
 | D-44 | Sin franja bajo el mapa: botón «Leyenda y créditos» y «© OpenStreetMap» visible en una esquina | Más altura de mapa y RN-08 | 03/12/2026 |
+| D-45 | Fotos y fragmentos de reseñas de hoteles desde Google vía SearchApi, solo en `google_extras.json`: sin autor, 4 y 5 estrellas, máximo 200 caracteres | Pedido del responsable. Las reseñas negativas pueden acusar a personas identificables. **Riesgo:** contenido de terceros en un repositorio público; borrar el archivo lo retira. Reemplaza en esto a D-42 | 03/12/2026 |
+| D-46 | El presupuesto suma el hospedaje elegido: precio × (días − 1, mínimo 1) × habitaciones de 2 | El precio es de una sola noche de referencia | 03/12/2026 |
+| D-47 | Se quita el rótulo «Imagen ilustrativa»; la aclaración queda en los créditos | Pedido del responsable. **Riesgo:** la imagen puede parecer del lugar | 03/12/2026 |
 
 ## 17. Resultado esperado
 

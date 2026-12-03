@@ -46,9 +46,7 @@ export default function BudgetForm({ values, errors, onChange, onSubmit }) {
             </option>
           ))}
         </TextField>
-        <FormHelperText>
-          El nivel cambiará el alojamiento, que todavía no se puede estimar.
-        </FormHelperText>
+        <FormHelperText>El alojamiento lo define el hospedaje que elijas.</FormHelperText>
       </Box>
       <Button type="submit" variant="contained" sx={{ gridColumn: '1 / -1' }}>
         Calcular presupuesto

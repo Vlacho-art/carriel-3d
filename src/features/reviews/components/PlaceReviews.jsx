@@ -16,12 +16,18 @@ export default function PlaceReviews({ place }) {
   return (
     <Box component="section" aria-labelledby="resenas" sx={{ mt: 2 }}>
       <Typography id="resenas" variant="h3" component="h3">
-        Calificaciones
+        Calificaciones y reseñas
       </Typography>
       <PublicRating rating={place.public_rating} detailed />
+      {!place.public_rating && <Typography>Sin calificación pública disponible.</Typography>}
+      {reviews.some((review) => review.source.startsWith('Google')) && (
+        <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          Fragmentos de reseñas de 4 y 5 estrellas; la calificación incluye todas.
+        </Typography>
+      )}
       {reviews.length > 0 && <ReviewList reviews={reviews} />}
-      {!place.public_rating && !reviews.length && (
-        <Typography>Sin calificaciones públicas disponibles.</Typography>
+      {server.status === 'success' && !reviews.length && (
+        <Typography>No hay reseñas públicas disponibles.</Typography>
       )}
     </Box>
   );

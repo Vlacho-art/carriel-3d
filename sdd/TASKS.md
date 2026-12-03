@@ -335,3 +335,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 ### T36. Mapa sin franja, carrusel continuo y SearchApi
 **Requisitos:** RF-11, RF-16, RN-08 · **Archivos:** `BE/apps/places/services/searchapi.py`, `FE/features/map3d/components/MapInfo.jsx`
 **Evidencia:** pruebas y capturas · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
+
+### T37. Reseñas públicas, hospedaje en el presupuesto y tarjetas limpias
+**Requisitos:** RF-11, RF-12, RF-19 · **Archivos:** `BE/apps/places/services/extras.py`, `BE/apps/recommender/services/lodging.py`, `FE/features/budget/components/LodgingSelect.jsx`
+**Evidencia:** pruebas y capturas · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada

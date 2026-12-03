@@ -39,3 +39,30 @@ describe('calificación pública, solo lectura (CP-11)', () => {
     expect(screen.queryByRole('button')).toBeNull();
   });
 });
+
+describe('reseñas públicas de hoteles', () => {
+  it('muestra fragmentos con su fuente y sin promedio propio', async () => {
+    apiGet.mockResolvedValue({
+      results: [
+        {
+          id: 'g',
+          rating: 5,
+          text: 'Muy limpio y tranquilo.',
+          author_alias: 'Huésped',
+          date: '2026-11-01',
+          source: 'Google (vía SearchApi)',
+          is_demo: false,
+        },
+      ],
+    });
+    render(<PlaceReviews place={{ id: 'osm:node/1' }} />);
+    expect(await screen.findByText('Muy limpio y tranquilo.')).toBeInTheDocument();
+    expect(screen.getByText(/4 y 5 estrellas/)).toBeInTheDocument();
+    expect(screen.queryByRole('status')).toBeNull();
+  });
+
+  it('si no hay, lo dice', async () => {
+    render(<PlaceReviews place={{ id: 'osm:node/2' }} />);
+    expect(await screen.findByText('No hay reseñas públicas disponibles.')).toBeInTheDocument();
+  });
+});

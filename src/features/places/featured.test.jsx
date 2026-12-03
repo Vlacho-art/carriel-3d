@@ -38,12 +38,13 @@ describe('destacados', () => {
     expect(onOpen).toHaveBeenCalledWith('osm:node/1', expect.anything());
   });
 
-  it('si la foto falla usa una ilustrativa rotulada, o dice que no hay', () => {
+  it('si la foto falla usa la de la categoría sin rótulo, o dice que no hay', () => {
     const { rerender } = render(
       <PlacePhoto src="https://example.com/x.jpg" fallback="/galeria/y.webp" alt="Foto de X" />,
     );
     fireEvent.error(screen.getByRole('img', { name: 'Foto de X' }));
-    expect(screen.getByText('Imagen ilustrativa')).toBeInTheDocument();
+    expect(screen.queryByText('Imagen ilustrativa')).toBeNull();
+    expect(document.querySelector('img')).toHaveAttribute('src', '/galeria/y.webp');
     rerender(<PlacePhoto alt="" />);
     expect(screen.getByText('Sin foto disponible')).toBeInTheDocument();
   });
