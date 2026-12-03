@@ -16,8 +16,8 @@ function trace(context, geometry, projection, width, height) {
   });
 }
 
-/** Pinta subregiones y límites; T19 repintará aquí el municipio resaltado. */
-export function paintRegions(canvas, collection, projection) {
+/** Pinta las subregiones y, si se piden, los límites. */
+export function paintRegions(canvas, collection, projection, { borders = true } = {}) {
   const width = TEXTURE_WIDTH;
   const height = Math.round((width * projection.depth) / projection.width);
   Object.assign(canvas, { width, height });
@@ -30,10 +30,12 @@ export function paintRegions(canvas, collection, projection) {
     trace(context, geometry, projection, width, height);
     context.fillStyle = SUBREGIONS[properties.subregion_id]?.[1] ?? colors.muted;
     context.fill();
+    if (!borders) return;
     context.strokeStyle = 'rgba(251, 252, 250, 0.75)';
     context.lineWidth = 2;
     context.stroke();
   });
+  if (!borders) return canvas;
   context.strokeStyle = colors.paper;
   context.lineWidth = 7;
   featuresOf(collection, 'subregion').forEach(({ geometry }) => {

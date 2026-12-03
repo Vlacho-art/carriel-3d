@@ -164,7 +164,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RF-05, RF-15 · **Archivos:** `FE/features/map3d/engine/markers.js`, `FE/features/map3d/components/{LayersPanel,Legend}.jsx`
 **Actividades:** `InstancedMesh` por tipo con íconos y colores; agrupación por celdas según zoom; etiquetas cercanas; interruptores de capas y relieve exagerado; persistir capas en `localStorage`.
 **Finalización:** CP-05 y CP-15 se cumplen con ≥30 FPS.
-**Evidencia:** medición de FPS y captura · **Responsable:** Vladimir Durango Vargas · **Estado:** Pendiente
+**Evidencia:** medición de FPS y captura · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
 
 ### T21. Search: buscador y filtros
 **Objetivo:** búsqueda con autocompletado y filtros combinables sincronizados con la URL.
@@ -278,7 +278,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 | T17 | Map3d: escena y terreno | 3 | Completada | CP-02 local con GPU integrada: 1,6 s en computador (backend local); falta medir en producción (T29) |
 | T18 | Map3d: cámara | 3 | Completada | CP-03 en Chrome (arrastre, rueda, flechas, pellizco emulado, «Reiniciar»), 60 FPS en GPU integrada; falta celular real |
 | T19 | Map3d: selección | 3 | Completada | Pruebas de geo y selección; CP-04 con clic en Medellín en Chrome; la ficha es de T23 y la elección por teclado llega con el buscador |
-| T20 | Map3d: marcadores y capas | 3 | Pendiente | — |
+| T20 | Map3d: marcadores y capas | 3 | Completada | CP-05 y CP-15 en Chrome con 4.275 lugares; 60 FPS en GPU integrada (computador); celular solo emulado |
 | T21 | Search: buscador y filtros | 3 | Pendiente | — |
 | T22 | Places: tarjetas y ficha | 3 | Pendiente | — |
 | T23 | Culture: UI | 3 | Pendiente | — |

@@ -8,6 +8,7 @@ import {
 } from 'three';
 
 export const EXAGGERATION = 4;
+export const FLAT_EXAGGERATION = 1.5;
 
 /** Un vértice por celda; el mar queda en el nivel 0 (PLAN D-21). */
 export function terrainGeometry(grid, columns, rows, projection, exaggeration = EXAGGERATION) {
@@ -49,4 +50,25 @@ export function createTerrain(geometry, canvas, anisotropy = 1) {
     texture.dispose();
   };
   return mesh;
+}
+
+/** Cambia la exageración del relieve sin reconstruir la malla. */
+export function setExaggeration(geometry, grid, projection, exaggeration) {
+  const position = geometry.getAttribute('position');
+  for (let i = 0; i < position.count; i += 1) {
+    position.setY(i, Math.max(grid[i], 0) * projection.unitsPerMeter * exaggeration);
+  }
+  position.needsUpdate = true;
+  geometry.computeVertexNormals();
+  geometry.computeBoundingSphere();
+}
+
+/** Altura en la escena del punto, según la celda de la rejilla. */
+export function heightLookup(grid, columns, rows, projection, getExaggeration) {
+  const clamp = (value, top) => Math.min(Math.max(Math.floor(value), 0), top);
+  return (lon, lat) => {
+    const [u, v] = projection.toUv(lon, lat);
+    const meters = grid[clamp(v * rows, rows - 1) * columns + clamp(u * columns, columns - 1)];
+    return Math.max(meters, 0) * projection.unitsPerMeter * getExaggeration();
+  };
 }

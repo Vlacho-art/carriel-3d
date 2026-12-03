@@ -16,6 +16,7 @@ export default function MunicipalityPanel({ municipality, onClose }) {
         position: 'absolute',
         top: 8,
         left: 8,
+        zIndex: 1,
         width: 'min(340px, calc(100% - 16px))',
         bgcolor: 'background.paper',
         p: 0.75,

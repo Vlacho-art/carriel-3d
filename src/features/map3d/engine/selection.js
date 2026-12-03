@@ -1,21 +1,29 @@
-/** Resaltado y vuelo hacia un municipio. */
-import { paintSelection } from './regionTexture';
+/** Resaltado, vuelo hacia un municipio y capa de límites. */
+import { paintRegions, paintSelection } from './regionTexture';
 
 const MIN_FLIGHT = 24;
 
-export function createSelection({ view, mesh, index, projection }) {
+export function createSelection({ view, mesh, index, boundaries, projection }) {
   const texture = mesh.material.map;
   const canvas = texture.image;
-  const base = Object.assign(document.createElement('canvas'), {
-    width: canvas.width,
-    height: canvas.height,
-  });
-  base.getContext('2d').drawImage(canvas, 0, 0);
+  const base = document.createElement('canvas');
+  let selected = null;
 
-  return (id) => {
-    const entry = index.byId.get(id) ?? null;
-    paintSelection(canvas, base, entry, projection);
+  const repaint = () => {
+    paintSelection(canvas, base, index.byId.get(selected) ?? null, projection);
     texture.needsUpdate = true;
+    view.render();
+  };
+
+  const setBorders = (borders) => {
+    paintRegions(base, boundaries, projection, { borders });
+    repaint();
+  };
+  paintRegions(base, boundaries, projection);
+
+  const select = (id) => {
+    selected = id;
+    const entry = index.byId.get(id);
     if (entry) {
       const [west, south, east, north] = entry.bounds;
       const low = projection.toScene(west, south);
@@ -23,6 +31,8 @@ export function createSelection({ view, mesh, index, projection }) {
       const size = Math.max(high.x - low.x, low.z - high.z);
       view.rig.flyTo((low.x + high.x) / 2, (low.z + high.z) / 2, Math.max(size * 3.2, MIN_FLIGHT));
     }
-    view.render();
+    repaint();
   };
+
+  return { select, setBorders };
 }

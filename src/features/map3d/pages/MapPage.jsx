@@ -4,6 +4,7 @@ import Typography from '@mui/material/Typography';
 
 import LinkButton from '@/shared/components/LinkButton';
 
+import Legend from '../components/Legend';
 import MapCanvas from '../components/MapCanvas';
 import SubregionLegend from '../components/SubregionLegend';
 
@@ -38,6 +39,7 @@ export default function MapPage() {
         </LinkButton>
       </Box>
       <MapCanvas />
+      <Legend />
       <SubregionLegend />
     </Box>
   );
