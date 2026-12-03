@@ -43,7 +43,7 @@ Lo que más lo distingue: **explorar Antioquia en un mapa 3D con relieve real**,
 
 ## Brand Commitments
 
-Solo el nombre «Carriel 3D». No hay logo, lema, colores ni voz definidos. `antioquia_3d_atlas_interactivo.html` se cita en la especificación como guía visual, no como compromiso de marca, y su código no se reutiliza (NN-07).
+Solo el nombre «Carriel 3D». No hay logo, lema, colores ni voz definidos. Debe tener una **identidad auténtica y cuidada, propia del proyecto**. No debe sentirse como un panel de datos frío, un videojuego ni una agencia de viajes genérica. `antioquia_3d_atlas_interactivo.html` se cita en la especificación como guía visual, no como compromiso de marca, y su código no se reutiliza (NN-07).
 
 ## Evidence on Hand
 
