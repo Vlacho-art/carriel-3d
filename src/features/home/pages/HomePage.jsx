@@ -3,8 +3,10 @@ import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
 
 import Compartments from '../components/Compartments';
+import EmblemCarousel from '../components/EmblemCarousel';
 import Hero from '../components/Hero';
 import Steps from '../components/Steps';
+import TownGallery from '../components/TownGallery';
 
 /** Pantalla Inicio (RF-01). */
 export default function HomePage() {
@@ -19,7 +21,9 @@ export default function HomePage() {
       </Box>
       <main>
         <Hero />
+        <EmblemCarousel />
         <Compartments />
+        <TownGallery />
         <Steps />
       </main>
     </>

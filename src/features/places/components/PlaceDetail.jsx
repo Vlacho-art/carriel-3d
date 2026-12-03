@@ -12,6 +12,7 @@ import { useApi } from '@/shared/hooks/useApi';
 import { formatDate } from '@/shared/utils/format';
 
 import PlaceCard from './PlaceCard';
+import SimilarPlaces from './SimilarPlaces';
 
 /** Ficha de un lugar elegido en una tarjeta o en el buscador. */
 export default function PlaceDetail({ placeId, municipalityName, onBack, renderExtra }) {
@@ -41,6 +42,7 @@ export default function PlaceDetail({ placeId, municipalityName, onBack, renderE
             </Typography>
           )}
           {renderExtra?.(place.data)}
+          <SimilarPlaces key={placeId} placeId={placeId} />
         </>
       )}
     </Box>

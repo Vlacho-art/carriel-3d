@@ -15,6 +15,9 @@ export class ApiError extends Error {
 
 export const clearCache = () => cache.clear();
 
+/** Dirección completa de un recurso del API (p. ej. una foto), o null. */
+export const apiUrl = (path) => (path ? new URL(`/api/v1/${path}`, BASE_URL).toString() : null);
+
 function buildUrl(path, params) {
   const url = new URL(`/api/v1/${path}`, BASE_URL);
   Object.entries(params ?? {}).forEach(([key, value]) => {

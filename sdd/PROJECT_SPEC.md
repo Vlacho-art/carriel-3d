@@ -51,6 +51,8 @@
 | RF-13 | Recomendar lugares similares o según intereses | Lugar o intereses elegidos | Lista de lugares con motivo de la recomendación |
 | RF-14 | Actualizar datos y señalar vigencia; excluir lugares cerrados | Consulta de un municipio | Datos recientes o snapshot con fecha; insignia «Verificar vigencia» cuando aplique |
 | RF-15 | Controlar capas (límites, marcadores, etiquetas, relieve exagerado) y mostrar atribuciones | Interruptores | Capas visibles u ocultas; atribuciones siempre visibles |
+| RF-16 | Mostrar en Inicio un carrusel de lugares emblemáticos y una galería de pueblos | Pantalla Inicio | Fotos reales con autor y licencia, descripción breve con fuente y acceso al mapa |
+| RF-17 | Destacar de 3 a 5 hospedajes y sitios más reseñados de cada subregión y mostrar fotos de los lugares | Panel del municipio (Hospedaje y Sitios) | Hasta 5 por tipo, con fuente y fecha; foto o respaldo «Sin foto disponible». Si la fuente trae menos de 3, se muestran las que haya |
 
 ## 6. Requisitos no funcionales
 
@@ -229,7 +231,7 @@ El sistema **NO** debe: usar base de datos (NN-01); mostrar otros departamentos 
 - **CA-08** Con la API externa desconectada, la app sigue funcionando con snapshot y lo indica.
 - **CA-09** Para el interés «naturaleza», al menos 3 de las 5 primeras recomendaciones tienen esa etiqueta, cada una con su motivo.
 - **CA-10** El modelo de tarifas de alojamiento (ML-02) logra error relativo medio ≤25 % en validación cruzada de 5 particiones sobre ≥100 registros de alojamiento. Comida, actividades y transporte no usan modelo: se calculan con la mediana de las tarifas de referencia, rotulada «Estimado».
-- **CA-11** No existen claves, base de datos ni peticiones del navegador a dominios externos (salvo los propios).
+- **CA-11** No hay claves en el repositorio ni en el navegador (solo en el `.env` del backend), no hay base de datos y el navegador no pide recursos a dominios externos (salvo los propios): las fotos pasan por el backend.
 - **CA-12** El mapa cumple RNF-01 en un portátil con GPU integrada y la interfaz es usable en 360 px.
 
 ## 20. Casos de prueba
@@ -295,4 +297,6 @@ Al terminar, Carriel 3D abre en una página de bienvenida y, desde ella, en un m
 | 1.0 | 02/12/2026 | Creación inicial a partir de CONSTITUTION v1.0 | Vladimir Durango Vargas |
 | 1.1 | 02/12/2026 | RF-09: restaurantes en «Gastronomía». Se quita `thumbnail_url` (P2, CA-11). Decisiones D-13 a D-18 en PLAN §16 | Vladimir Durango Vargas |
 | 1.3 | 02/12/2026 | ML-02 solo estima alojamiento; los demás rubros usan la mediana de referencia (CA-10, PLAN D-25) | Vladimir Durango Vargas |
+| 1.4 | 03/12/2026 | RF-16 (carrusel y galería). Excepción a NN-04 para Google Places y Booking. Regla de 3 a 5 establecimientos representativos por subregión (CSV). Decisiones D-31 a D-33 | Vladimir Durango Vargas |
+| 1.5 | 03/12/2026 | RF-17 (destacados y fotos). SerpApi como fuente de enriquecimiento (CONSTITUTION 1.3). Se retiran los moteles. CA-11 precisado. Decisiones D-34 a D-36 | Vladimir Durango Vargas |
 | 1.2 | 02/12/2026 | El monorepo se separa en dos repositorios (CONSTITUTION 1.1 §8, PLAN D-19) | Vladimir Durango Vargas |

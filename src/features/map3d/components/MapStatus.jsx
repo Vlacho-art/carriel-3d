@@ -4,7 +4,6 @@ import Button from '@mui/material/Button';
 import LinearProgress from '@mui/material/LinearProgress';
 import Typography from '@mui/material/Typography';
 
-import EmptyState from '@/shared/components/EmptyState';
 import ErrorState from '@/shared/components/ErrorState';
 
 function Overlay({ children }) {
@@ -15,7 +14,7 @@ function Overlay({ children }) {
   );
 }
 
-/** Carga, error y falta de WebGL del mapa. */
+/** Carga y error del mapa. */
 export default function MapStatus({ failed, status, steps }) {
   if (failed.length > 0) {
     return (
@@ -24,16 +23,6 @@ export default function MapStatus({ failed, status, steps }) {
           message={failed[0].error.message}
           onRetry={() => failed.forEach((query) => query.retry())}
         />
-      </Overlay>
-    );
-  }
-  if (status === 'unsupported') {
-    return (
-      <Overlay>
-        <EmptyState title="No pudimos mostrar el mapa 3D">
-          Tu navegador no tiene WebGL activo. Prueba con una versión reciente de Chrome, Edge,
-          Firefox o Safari.
-        </EmptyState>
       </Overlay>
     );
   }

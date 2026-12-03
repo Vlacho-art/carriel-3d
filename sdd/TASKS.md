@@ -206,7 +206,7 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 **Requisitos:** RF-13, RF-14, RNF-05 · **Archivos:** `FE/features/places/components/SimilarPlaces.jsx`, `FE/features/map3d/pages/MapPage.jsx`, `FE/features/map3d/components/ListFallback.jsx`
 **Actividades:** conectar recomendaciones con su motivo; vista de lista si no hay WebGL; `ErrorBoundary` por feature; aviso de datos en snapshot; reintentos por arranque en frío.
 **Finalización:** CP-13, CP-14 y CP-16 se cumplen.
-**Evidencia:** capturas y pruebas · **Responsable:** Vladimir Durango Vargas · **Estado:** Pendiente
+**Evidencia:** capturas y pruebas · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
 
 ## 7. Fase 4. Pruebas
 
@@ -284,12 +284,13 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 | T23 | Culture: UI | 3 | Completada | CP-10 y clima en vivo en Chrome para Medellín (computador y celular emulado); el navegador solo contacta nuestros dominios |
 | T24 | Reviews: UI | 3 | Completada | Pruebas de localReviews (incluido almacenamiento bloqueado) y CP-11 en Chrome; faltan las reseñas del servidor (T12) |
 | T25 | Budget: UI | 3 | En revisión | CP-12 en Chrome y prueba de validación; el desglose no incluye alojamiento (T14) |
-| T26 | Integración y respaldos | 3 | Pendiente | — |
+| T26 | Integración y respaldos | 3 | Completada | CP-13 y CP-16 en Chrome; CP-14 con la prueba `test_overpass_down_serves_snapshot_with_date`; Safari, Firefox y celular real sin probar |
 | T27 | Pruebas backend | 4 | Pendiente | — |
 | T28 | Pruebas frontend | 4 | Pendiente | — |
 | T29 | Pruebas funcionales | 4 | Pendiente | — |
 | T30 | Documentación | 5 | Pendiente | — |
 | T31 | Entrega final | 5 | Pendiente | — |
+| T32 | Home: carrusel y galería | T05 | Completada | Prueba RF-16 y capturas; el navegador solo consulta nuestro sitio |
 
 ## 11. Checklist final del proyecto
 
@@ -306,3 +307,18 @@ Organizar en 31 tareas (T01–T31) las actividades para desarrollar Carriel 3D, 
 
 **Estado del proyecto:** Pendiente · **Funcionalidades completadas:** 0 de 15 · **Pruebas realizadas:** 0 de 16 · **Errores pendientes:** 0
 **Observaciones:** documento listo para iniciar en T01 una vez aprobados CONSTITUTION y PLAN.
+
+### T32. Home: carrusel y galería con fotos libres
+**Objetivo:** imágenes reales de Antioquia en Inicio.
+**Requisitos:** RF-16, P2, NN-09 · **Archivos:** `BE/apps/culture/management/commands/build_emblematic.py`, `FE/features/home/components/{EmblemCarousel,TownGallery,PlaceText,PhotoCredit}.jsx`
+**Actividades:** descargar fotos con licencia libre y su crédito; carrusel sin avance automático; galería; enlaces al mapa.
+**Finalización:** toda foto muestra autor, licencia y origen; el navegador solo consulta nuestro sitio.
+**Evidencia:** prueba y capturas · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
+
+### T33. Destacados, fotos y motivos de similitud
+**Objetivo:** mostrar lo más conocido de cada subregión con fotos, sin gastar cuota por visita.
+**Requisitos:** RF-17, RF-13, CA-11 · **Archivos:** `BE/apps/places/services/{serpapi,featured,photos,media}.py`, `FE/features/places/components/{FeaturedPlaces,PlacePhoto}.jsx`
+**Actividades:** carga con caché; fotos libres desde OSM; proxy de fotos; retirar moteles; motivos con categoría, intereses y distancia.
+**Finalización:** ninguna visita consulta SerpApi; el navegador solo habla con el backend.
+**Evidencia:** pruebas y capturas · **Responsable:** Vladimir Durango Vargas · **Estado:** Completada
+

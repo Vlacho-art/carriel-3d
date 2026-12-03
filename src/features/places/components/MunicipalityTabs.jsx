@@ -8,6 +8,7 @@ import { useState } from 'react';
 
 import EmptyState from '@/shared/components/EmptyState';
 
+import FeaturedPlaces from './FeaturedPlaces';
 import PlaceList from './PlaceList';
 
 export const TABS = [
@@ -76,6 +77,14 @@ export default function MunicipalityTabs({ municipality, filters, filtered, extr
           <EmptyState title="El filtro de tipo oculta esta pestaña" headingLevel="h3">
             Cambia el tipo en «Filtros» o pulsa «Limpiar».
           </EmptyState>
+        )}
+        {!filtered && ['lodging', 'attraction'].includes(active.type) && (
+          <FeaturedPlaces
+            key={`${municipality.subregion_id}-${active.type}`}
+            subregionId={municipality.subregion_id}
+            type={active.type}
+            onOpen={onOpen}
+          />
         )}
         {active.type && !excluded && (
           <PlaceList

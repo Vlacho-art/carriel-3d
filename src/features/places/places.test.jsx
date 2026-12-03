@@ -10,7 +10,7 @@ import PlacePanel from './components/PlacePanel';
 import { cardParams } from './hooks/usePlaces';
 import { osmUrl, priceText } from './placeText';
 
-jest.mock('@/shared/services/apiClient', () => ({ apiGet: jest.fn() }));
+jest.mock('@/shared/services/apiClient', () => ({ apiGet: jest.fn(), apiUrl: (path) => path }));
 
 const place = {
   id: 'osm:node/7',
