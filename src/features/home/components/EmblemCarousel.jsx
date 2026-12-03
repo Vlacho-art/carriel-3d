@@ -9,7 +9,7 @@ import { emblems } from '../places';
 import PhotoTile from './PhotoTile';
 import { useAutoplay } from './useAutoplay';
 
-/** Carrusel que avanza solo (RF-16). Se detiene con el cursor, el foco o el dedo encima. */
+/** Carrusel que avanza solo (RF-16). Se detiene con el foco del teclado o el dedo. */
 export default function EmblemCarousel() {
   const trackRef = useRef(null);
   const setHeld = useAutoplay(trackRef);
@@ -26,9 +26,8 @@ export default function EmblemCarousel() {
           component="ul"
           ref={trackRef}
           aria-label="Carrusel de lugares emblemáticos"
-          onMouseEnter={hold}
-          onMouseLeave={release}
-          onFocus={hold}
+          // Solo el foco de teclado detiene; un clic no.
+          onFocus={(event) => event.target.matches(':focus-visible') && hold()}
           onBlur={release}
           onTouchStart={hold}
           onTouchEnd={release}
@@ -42,8 +41,6 @@ export default function EmblemCarousel() {
             scrollSnapType: 'x mandatory',
             scrollbarWidth: 'none',
             '&::-webkit-scrollbar': { display: 'none' },
-            // Sin movimiento automático ni barra, se muestran todas a la vez.
-            '@media (prefers-reduced-motion: reduce)': { flexWrap: 'wrap' },
           }}
         >
           {emblems.map((place) => (

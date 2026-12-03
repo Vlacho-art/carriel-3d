@@ -29,11 +29,12 @@ describe('calificación pública, solo lectura (CP-11)', () => {
       price_cop: 93068,
       check_in: '2027-02-02',
       as_of: '2026-12-03',
+      source: 'Google (vía SearchApi)',
     };
     render(<PlaceReviews place={{ id: 'osm:node/1', public_rating }} />);
     expect(screen.getByText('4,6')).toBeInTheDocument();
     expect(screen.getByText(/1\.062 reseñas/)).toBeInTheDocument();
-    expect(screen.getByText(/vía SerpApi/)).toBeInTheDocument();
+    expect(screen.getByText(/vía SearchApi/)).toBeInTheDocument();
     expect(screen.queryByRole('textbox')).toBeNull();
     expect(screen.queryByRole('button')).toBeNull();
   });
