@@ -1,0 +1,530 @@
+{
+ "as_of": "2026-12-03",
+ "photos": {
+  "abejorral": {
+   "author": "Edinson.giraldo",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_de_Abejorral.jpg"
+  },
+  "abriaqui": {
+   "author": "Moterocolombia",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Abriaqu%C3%AD-frontino.jpg"
+  },
+  "alejandria": {
+   "author": "daniel",
+   "license": "CC BY 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Alejandria-iglesia.jpg"
+  },
+  "amaga": {
+   "author": "Kamilokardona",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Perspectiva_de_la_Estaci%C3%B3n_del_Ferrocarril_Camilo_Restrepo._Amag%C3%A1_(Antioquia).JPG"
+  },
+  "amalfi": {
+   "author": "Albeiror24 (según Wikimedia Commons)",
+   "license": "Public domain",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Iglesia_amalfi_antioquia.jpg"
+  },
+  "andes": {
+   "author": "Alejolopezortiz",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Andes_desde_el_estadero_mirador_andino.jpg"
+  },
+  "angelopolis": {
+   "author": "XalD",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Iglesia_de_los_Santos_%C3%81ngeles,_Angel%C3%B3polis_-_fachada_02.jpg"
+  },
+  "angostura": {
+   "author": "Sergio Fajardo Valderrama",
+   "license": "CC BY 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Jos%C3%A9_de_la_Angostura,_2011.jpg"
+  },
+  "anori": {
+   "author": "Sergio Fajardo Valderrama",
+   "license": "CC BY 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Anor%C3%AD_desde_el_aire.jpg"
+  },
+  "anza": {
+   "author": "D.Medin",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Anz%C3%A1_Dese_La_Cruz.jpg"
+  },
+  "apartado": {
+   "author": "Mauricioagudelo",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Apartado_Cll_98.JPG"
+  },
+  "arboletes": {
+   "author": "Hdhdhdybooty",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Arboletestropical.jpg"
+  },
+  "argelia": {
+   "author": "laloking97 [2]",
+   "license": "CC BY-SA 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Vista_de_Argelia-Antioquia.jpg"
+  },
+  "armenia": {
+   "author": "Ruby.romero (según Wikimedia Commons)",
+   "license": "Public domain",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Morr%C3%B3n.jpg"
+  },
+  "barbosa": {
+   "author": "SajoR",
+   "license": "CC BY-SA 2.5",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Parque_Diego_Echavarr%C3%ADa_Misas_-Barbosa.JPG"
+  },
+  "bello": {
+   "author": "Joselph22",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Bello_panoramica.jpg"
+  },
+  "belmira": {
+   "author": "XalD",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Nuestra_Se%C3%B1ora_del_Rosario,_Belmira_-_panor%C3%A1mica_desde_el_viacrucis_1.jpg"
+  },
+  "betania": {
+   "author": "XalD",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Parque_de_Betania_2.JPG"
+  },
+  "betulia": {
+   "author": "Hernando Garro",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Iglesia_de_altamira.JPG"
+  },
+  "caceres": {
+   "author": "daniel",
+   "license": "CC BY-SA 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Iglesia_Caceres_-_Antioquia.jpg"
+  },
+  "caldas": {
+   "author": "\"Pepper\" [2]",
+   "license": "CC BY-SA 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Panoramica_de_Caldas-Antioquia.jpg"
+  },
+  "campamento": {
+   "author": "O.E.B. Tumundovirtual.",
+   "license": "CC BY 2.5 co",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Nuestra_Se%C3%B1ora_del_Rosario-Campamento.jpg"
+  },
+  "caramanta": {
+   "author": "VX Audiovisual",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Panoramica_de_Caramanta.jpg"
+  },
+  "carepa": {
+   "author": "MateoPuertaL",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Aeropuerto-Antonio_Rold%C3%A1n_Betancourt.jpg"
+  },
+  "carolina-del-principe": {
+   "author": "laloking97",
+   "license": "CC BY-SA 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Carolina_del_Pr%C3%ADncipe-Vista.jpg"
+  },
+  "caucasia": {
+   "author": "corazon de melon",
+   "license": "CC BY-SA 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:El_r%C3%ADo_Cauca.jpg"
+  },
+  "chigorodo": {
+   "author": "JOSE DAVID ROMAN RAM…",
+   "license": "CC BY 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Chigorod%C3%B3,_Antioquia,_Colombia_-_panoramio_(7).jpg"
+  },
+  "cisneros": {
+   "author": "laloking97",
+   "license": "CC BY-SA 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Cisneros-Antigua_Estacion-Antioquia.jpg"
+  },
+  "ciudad-bolivar": {
+   "author": "SajoR",
+   "license": "CC BY-SA 2.5",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Ciudad_Bolivar_-_Casa_de_la_Cultura_(Antioquia).JPG"
+  },
+  "cocorna": {
+   "author": "camilogaleano.com",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Cocorn%C3%A1_-Antioquia_-_camilogaleano(.)com.jpg"
+  },
+  "concepcion": {
+   "author": "Luis Pérez",
+   "license": "CC BY 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Concepci%C3%B3n-Antioquia.jpg"
+  },
+  "copacabana": {
+   "author": "XalD",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Copacabana-panor%C3%A1mica.jpg"
+  },
+  "dabeiba": {
+   "author": "Mauricioagudelo",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Lallorona.JPG"
+  },
+  "donmatias": {
+   "author": "~~ ×α£ đ ~~ es",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Parque_de_Donmat%C3%ADas.jpg"
+  },
+  "ebejico": {
+   "author": "Zulucho",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Eb%C3%A9jico.jpg"
+  },
+  "el-bagre": {
+   "author": "JacLds",
+   "license": "CC BY 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:El_Bagre-Antioquia.jpg"
+  },
+  "el-carmen-de-viboral": {
+   "author": "Fernando Gallo B",
+   "license": "CC BY 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Panoramica_del_parque_de_El_Carmen_de_viboral_antioquia_colombia_-_panoramio.jpg"
+  },
+  "el-penol": {
+   "author": "Javadumper",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:El_antiguo_Pe%C3%B1ol_-_Miniatura_(1).JPG"
+  },
+  "el-retiro": {
+   "author": "Andres EM",
+   "license": "CC BY 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:El_Retiro-Antioquia.jpg"
+  },
+  "el-santuario": {
+   "author": "XalD",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:El_Santuario-fuente.jpg"
+  },
+  "entrerrios": {
+   "author": "laloking97",
+   "license": "CC BY-SA 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Entrerrios-Esquina-Antioquia.jpg"
+  },
+  "envigado": {
+   "author": "ChuliPichuli",
+   "license": "CC BY-SA 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Ecoparque_Los_Salados_de_Envigado(4).jpg"
+  },
+  "fredonia": {
+   "author": "George Donnelly",
+   "license": "CC BY 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Parque_e_Iglesia_de_Fredonia.jpg"
+  },
+  "frontino": {
+   "author": "Centro Cultural Frontino",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:SECTOR_URBANO_DE_FRONTINO.JPG"
+  },
+  "girardota": {
+   "author": "XalD",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Girardota-frontis.jpg"
+  },
+  "gomez-plata": {
+   "author": "laloking97",
+   "license": "CC BY-SA 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Iglesia_Gomez_Plata.jpg"
+  },
+  "granada": {
+   "author": "XalD",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_de_Granada.jpg"
+  },
+  "guadalupe": {
+   "author": "XalD",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Guadalupe_-_parque_principal_01.jpg"
+  },
+  "guarne": {
+   "author": "Jukahogo",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Guarne_Antioquia.jpg"
+  },
+  "guatape": {
+   "author": "Allmhurach",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Guatape.jpg"
+  },
+  "hispania": {
+   "author": "Moterocolombia",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Hispania_nuevo_parque.jpg"
+  },
+  "itagui": {
+   "author": "SajoR",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:CAMI-Itagui.JPG"
+  },
+  "ituango": {
+   "author": "Sergio Fajardo Valderrama",
+   "license": "CC BY 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_de_Ituango_-_2.jpg"
+  },
+  "jardin": {
+   "author": "Gary Leavens",
+   "license": "CC BY-SA 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_de_Jard%C3%ADn,_Antioquia,_2022.jpg"
+  },
+  "jerico": {
+   "author": "Melissa Sanchez A.",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Jeric%C3%B3,_Antioquia,_Colombia.JPG"
+  },
+  "la-ceja": {
+   "author": "Jacques Di Saint",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Cejan.jpg"
+  },
+  "la-estrella": {
+   "author": "SajoR",
+   "license": "CC BY-SA 2.5",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:La_Estrella-Geografia.JPG"
+  },
+  "la-pintada": {
+   "author": "XalD",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Puentes_en_La_Pintada_02.jpg"
+  },
+  "la-union": {
+   "author": "\" laloking97 \", subida a commons por ~~ ×α£ đ ~~ es .",
+   "license": "CC BY-SA 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Iglesia-_La_Uni%C3%B3n.jpg"
+  },
+  "liborina": {
+   "author": "Victorcespedesa",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:San_Diego.JPG"
+  },
+  "maceo": {
+   "author": "XalD",
+   "license": "CC BY 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Maceo.JPG"
+  },
+  "marinilla": {
+   "author": "SajoR",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Parque_principal_del_municipio_de_Marinilla.jpg"
+  },
+  "medellin": {
+   "author": "Luis90f",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_de_Medell%C3%ADn_desde_el_Cerro_El_Picacho.jpg"
+  },
+  "montebello": {
+   "author": "Andres Tobon",
+   "license": "CC BY-SA 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Nuestra_Se%C3%B1ora_de_las_Mercedes-Montebello.jpg"
+  },
+  "mutata": {
+   "author": "Mauricioagudelo",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Embera.JPG"
+  },
+  "necocli": {
+   "author": "Motero Colombia",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Necocl%C3%AD_parque_renovado.jpg"
+  },
+  "olaya": {
+   "author": "Mónica Londoño Monsalve",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Calle_principal_Olaya.JPG"
+  },
+  "peque": {
+   "author": "Hidroituango",
+   "license": "CC BY 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Barbacoas,_municipio_de_Peque_01.jpg"
+  },
+  "pueblorrico": {
+   "author": "Misael-901218",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Publorrico_Ant.jpg"
+  },
+  "puerto-berrio": {
+   "author": "Scoelho86",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Puerto_Berr%C3%ADo.jpg"
+  },
+  "puerto-nare": {
+   "author": "Weaagp",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Iglesia_San_Luis_Beltran_Puerto_Nare.jpg"
+  },
+  "puerto-triunfo": {
+   "author": "XalD",
+   "license": "CC BY 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:P%C3%B3rtico_Hacienda_N%C3%A1poles.JPG"
+  },
+  "rionegro": {
+   "author": "Cristian Santiago Gomez Zapata",
+   "license": "CC BY 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Rionegro-Iglesia.jpg"
+  },
+  "sabaneta": {
+   "author": "Jpsalazaro",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_de_Sabaneta.jpg"
+  },
+  "salgar": {
+   "author": "Roserocuesta",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Cadenas_monta%C3%B1osas_que_rodean_al_municipio_de_Salgar.jpg"
+  },
+  "san-andres-de-cuerquia": {
+   "author": "Hidroituango",
+   "license": "CC BY 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Casco_urbano_de_San_Andr%C3%A9s_de_Cuerquia_01.jpg"
+  },
+  "san-jose-de-la-montana": {
+   "author": "Andres Tobon",
+   "license": "CC BY-SA 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Nra_Sra_del_Perpetuo_Socorro-San_Jose_de_la_M.jpg"
+  },
+  "san-juan-de-uraba": {
+   "author": "Jairorene",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Playas_San_juaneras.JPG"
+  },
+  "san-luis": {
+   "author": "CulturaSanLuisAntioquia",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_San_Luis_Antioquia.jpg"
+  },
+  "san-pedro-de-los-milagros": {
+   "author": "~~ ×α£ đ ~~ es",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:San_Pedro_de_los_Milagros-parque.JPG"
+  },
+  "san-rafael": {
+   "author": "Jacques Di Saint",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Sanrafaelant.jpg"
+  },
+  "san-roque": {
+   "author": "Aliman5040",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Parque_de_San_Roque2.JPG"
+  },
+  "san-vicente": {
+   "author": "Motero colombia",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:San_Vicente_parque.jpg"
+  },
+  "santa-barbara": {
+   "author": "XalD",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Santa_B%C3%A1rbara-esquina_parque.JPG"
+  },
+  "santa-fe-de-antioquia": {
+   "author": "laloking97",
+   "license": "CC BY-SA 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:SANTA_FE_DE_ANTIOQUIA-4.jpg"
+  },
+  "santa-rosa-de-osos": {
+   "author": "Estebansro",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Parque_Santa_Rosa_de_Osos.JPG"
+  },
+  "santo-domingo": {
+   "author": "Aliman5040",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Santo_Domingo,_Santo_Domingo.JPG"
+  },
+  "sonson": {
+   "author": "Eospinasr",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Vista_al_P%C3%A1ramo_de_Sons%C3%B3n.jpg"
+  },
+  "sopetran": {
+   "author": "laloking97",
+   "license": "CC BY-SA 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Sopetr%C3%A1n_panor%C3%A1mica.jpg"
+  },
+  "tamesis": {
+   "author": "Micromesistius",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:T%C3%A1mesis,_Parque_Principal.jpg"
+  },
+  "taraza": {
+   "author": "Soy Tarazá soy Colombia",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Taraz%C3%A1_casco_urbano.jpg"
+  },
+  "tarso": {
+   "author": "User: (WT-shared) CONOCER at wts wikivoyage",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Rio_Cauca.JPG"
+  },
+  "titiribi": {
+   "author": "I.D. R.J.",
+   "license": "CC BY-SA 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Titirib%C3%AD-panor%C3%A1mica2.jpg"
+  },
+  "turbo": {
+   "author": "mauricio agudelo",
+   "license": "CC BY 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Turbouraba1.jpg"
+  },
+  "urrao": {
+   "author": "Palaciodiaz (según Wikimedia Commons)",
+   "license": "Public domain",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:URRAO.JPG"
+  },
+  "valdivia": {
+   "author": "Nicgoro",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Valdivia-Antioquia.jpg"
+  },
+  "valparaiso": {
+   "author": "VX Audiovisual",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:VALPARA%C3%8DSO_ANT.jpg"
+  },
+  "vegachi": {
+   "author": "Shadow2401",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Monumento_al_tigre.JPG"
+  },
+  "venecia": {
+   "author": "Kalvinandres",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Jos%C3%A9_(Venecia)_-_fachada.jpg"
+  },
+  "vigia-del-fuerte": {
+   "author": "Luukslegers",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Vig%C3%ADa_del_Fuerte.jpg"
+  },
+  "yali": {
+   "author": "Alexa116",
+   "license": "CC BY-SA 3.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Antonio_de_Padua_de_Yal%C3%AD.jpg"
+  },
+  "yarumal": {
+   "author": "Petruss",
+   "license": "CC BY-SA 4.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Centro_Yarumal.JPG"
+  },
+  "yolombo": {
+   "author": "luis perez , subida a commons por XalD",
+   "license": "CC BY 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Yolomb%C3%B3-iglesia.jpg"
+  },
+  "yondo": {
+   "author": "Jhon Hegel Gutierrez",
+   "license": "CC BY-SA 2.0",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Puente-Rio_Magdalena.jpg"
+  },
+  "zaragoza": {
+   "author": "Fotografía oficial de la Presidencia de Colombia",
+   "license": "Public domain",
+   "photo_url": "https://commons.wikimedia.org/wiki/File:Zaragoza,_Antioquia,_2024_-_vista_a%C3%A9rea.jpg"
+  }
+ }
+}

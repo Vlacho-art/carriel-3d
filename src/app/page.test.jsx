@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, act, fireEvent } from '@testing-library/react';
 
 import HomePage from './page';
 import MapRoute from './mapa/page';
@@ -28,6 +28,25 @@ describe('rutas base', () => {
 });
 
 describe('Inicio con imágenes', () => {
+  it('dice para qué es y el carrusel avanza solo y se puede pausar (RF-16)', () => {
+    jest.useFakeTimers();
+    const scrollTo = jest.fn();
+    HTMLElement.prototype.scrollTo = scrollTo;
+    const size = jest
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockReturnValue({ width: 300 });
+    render(<HomePage />);
+    expect(screen.getByText(/atlas turístico en 3D para planear un viaje/)).toBeTruthy();
+    act(() => jest.advanceTimersByTime(5000));
+    expect(scrollTo).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Pausar el carrusel' }));
+    act(() => jest.advanceTimersByTime(20000));
+    expect(scrollTo).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('button', { name: 'Reanudar el carrusel' })).toBeTruthy();
+    size.mockRestore();
+    jest.useRealTimers();
+  });
+
   it('muestra carrusel y galería con foto, descripción y créditos (RF-16)', () => {
     render(<HomePage />);
     ['Lugares emblemáticos', 'Pueblos para empezar'].forEach((name) => {

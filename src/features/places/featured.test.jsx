@@ -2,6 +2,7 @@ import '@testing-library/jest-dom';
 import { fireEvent, render, screen } from '@testing-library/react';
 
 import { MapStateProvider } from '@/shared/contexts/MapStateContext';
+import TownPhoto from '@/shared/components/TownPhoto';
 import { apiGet } from '@/shared/services/apiClient';
 
 import FeaturedPlaces from './components/FeaturedPlaces';
@@ -39,6 +40,17 @@ describe('destacados', () => {
   it('usa un respaldo si la foto falla', () => {
     render(<PlacePhoto src="https://example.com/x.jpg" alt="Foto de X" />);
     fireEvent.error(screen.getByRole('img', { name: 'Foto de X' }));
+    expect(screen.getByText('Sin foto disponible')).toBeInTheDocument();
+  });
+
+  it('muestra la foto del municipio con su crédito, o lo dice si no hay (RF-18)', () => {
+    const { rerender } = render(<TownPhoto id="jardin" name="Jardín" />);
+    expect(screen.getByRole('img', { name: 'Vista de Jardín' })).toHaveAttribute(
+      'src',
+      '/municipios/jardin.webp',
+    );
+    expect(screen.getByRole('link', { name: 'Wikimedia Commons' })).toBeInTheDocument();
+    rerender(<TownPhoto id="narino" name="Nariño" />);
     expect(screen.getByText('Sin foto disponible')).toBeInTheDocument();
   });
 });
