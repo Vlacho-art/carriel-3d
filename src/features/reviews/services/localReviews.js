@@ -74,8 +74,11 @@ export function addReview(placeId, { rating, text, alias }) {
   }
 }
 
-export const average = (reviews) =>
-  reviews.length ? reviews.reduce((sum, item) => sum + item.rating, 0) / reviews.length : null;
+/** Las DEMO no cuentan: no son opiniones de nadie. */
+export function average(reviews) {
+  const real = reviews.filter((item) => !item.is_demo);
+  return real.length ? real.reduce((sum, item) => sum + item.rating, 0) / real.length : null;
+}
 
 export const resetSession = () => {
   session = [];
