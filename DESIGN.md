@@ -116,6 +116,11 @@ Radio de 4 px en controles. Los tableros son rectos con marco `6px double`.
 - **Municipio elegido:** aclarado, con doble contorno tinta y ocre sobre el terreno; encabezado en
   un tablero de marco doble del color de su subregión. El nombre sigue al cursor.
 
+- **Marcadores:** disco del color del tipo con ícono blanco, de tamaño constante en pantalla; los
+  grupos son discos de papel con su número. Nunca se montan: lo cercano se agrupa y un nombre que
+  choca no se muestra. La leyenda une color, ícono y palabra.
+- **Capas:** menú «Capas» junto a la cámara; en celular, «Reiniciar» y «Capas» quedan solo con ícono.
+
 ## Do's and Don'ts
 
 - Sí: decir con texto lo que falta; el color nunca es la única señal.
